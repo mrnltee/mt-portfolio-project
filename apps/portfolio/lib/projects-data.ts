@@ -172,6 +172,10 @@ export const caseStudies: CaseStudy[] = [
       { label: "First visit", links: { ios: swirlProto("87:4967"), android: swirlProto("105:5490") } },
       { label: "Pay & redeem", links: { ios: swirlProto("92:5407"), android: swirlProto("105:5904") } },
       { label: "Giving finale", links: { ios: swirlProto("113:6570"), android: swirlProto("117:7298") } },
+      { label: "Double Stamp Day", links: { ios: swirlProto("168:10190"), android: swirlProto("179:11591") } },
+      { label: "Rewards", links: { ios: swirlProto("176:11126"), android: swirlProto("179:11873") } },
+      { label: "Wallet", links: { ios: swirlProto("159:9441"), android: swirlProto("179:10856") } },
+      { label: "Account", links: { ios: swirlProto("156:9238"), android: swirlProto("179:10675") } },
       { label: "Edge states", links: { ios: swirlProto("114:6795"), android: swirlProto("117:7807") } },
     ],
     tone: 3,
@@ -180,7 +184,7 @@ export const caseStudies: CaseStudy[] = [
     contribution: [
       "Turned the published program rules (₱195 card, 5 points per ₱100, 1 point = ₱1, 16 + 4 holiday stamps) into the screens that show each one.",
       "Benchmarked the Starbucks® PH app and kept its structure, changing only what Swirl's program does differently.",
-      "Designed 15 iOS screens, an Android set in Material 3 and a floating-dock navigation, on a small token and component library.",
+      "Designed iOS and Android (Material 3) screens with a floating-dock navigation, then wired them into story prototypes whose totals and balances update live through Figma variables.",
       "Built the order flow from the real 2026 CBTL menu, with its sizes, milk swaps and add-ons.",
     ],
     problem: [
