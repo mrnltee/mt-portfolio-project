@@ -26,6 +26,8 @@ import {
   Layers,
   Palette,
   Mail,
+  Eye,
+  Code2,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
@@ -71,28 +73,68 @@ import { Card, CardBody } from "@/components/ui/card";
 import { Tag, FilterTag } from "@/components/ui/tag";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { cn } from "@/lib/utils";
-import { slugify } from "./component-toc";
+import { COMPONENT_TOC, slugify } from "./component-toc";
+import { DEMO_SNIPPETS } from "./demo-snippets";
+import { CodeBlock } from "./code-block";
 
 const focusPreviewStyle: CSSProperties = { outline: "2px solid var(--mt-color-focus-ring)", outlineOffset: "2px" };
 
 function Category({ title, children }: { title: string; children: ReactNode }) {
+  const count = COMPONENT_TOC.find((c) => c.title === title)?.items.length;
   return (
-    <section id={slugify(title)} className="scroll-mt-24 border-t border-border-default pt-10 first:border-t-0 first:pt-0">
-      <h3 className="text-overline text-action-primary">{title}</h3>
-      <div className="mt-1 divide-y divide-border-default">{children}</div>
+    <section id={slugify(title)} aria-labelledby={`${slugify(title)}-heading`} className="scroll-mt-32 pt-6 first:pt-0">
+      <div className="flex items-baseline gap-3">
+        <h3 id={`${slugify(title)}-heading`} className="font-display text-h3 font-bold text-text-primary">
+          {title}
+        </h3>
+        {count !== undefined && <span className="text-body-sm text-text-tertiary">{count} components</span>}
+      </div>
+      <div className="mt-6 space-y-8">{children}</div>
     </section>
   );
 }
 
+/** One component: a framed card with a live Preview and a copyable Code tab (snippets in demo-snippets.ts). */
 function Demo({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+  const id = slugify(title);
+  const code = DEMO_SNIPPETS[title];
+  const preview = <div className="ds-preview-stage flex min-h-40 flex-wrap items-start gap-x-10 gap-y-6 p-6 sm:p-8">{children}</div>;
+
   return (
-    <div id={slugify(title)} className="scroll-mt-24 py-8">
-      <div className="mb-4 flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
-        <h4 className="font-display text-h4 font-semibold text-text-primary">{title}</h4>
-        {note && <code className="text-caption text-text-secondary">{note}</code>}
-      </div>
-      <div className="flex flex-wrap items-start gap-x-10 gap-y-6">{children}</div>
-    </div>
+    <article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-32 overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface">
+      <Tabs defaultValue="preview">
+        <div className="flex flex-col gap-3 border-b border-border-default px-5 pt-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0 pb-1 sm:pb-3">
+            <h4 id={`${id}-title`} className="font-display text-h4 font-semibold text-text-primary">
+              {title}
+            </h4>
+            {note && <p className="mt-0.5 text-body-sm text-text-secondary">{note}</p>}
+          </div>
+          {code && (
+            <TabsList aria-label={`${title} view`} className="shrink-0 gap-4 border-0">
+              <TabsTrigger value="preview" className="gap-1.5 px-0 pb-3 pt-1">
+                <Eye className="h-4 w-4" aria-hidden="true" /> Preview
+              </TabsTrigger>
+              <TabsTrigger value="code" className="gap-1.5 px-0 pb-3 pt-1">
+                <Code2 className="h-4 w-4" aria-hidden="true" /> Code
+              </TabsTrigger>
+            </TabsList>
+          )}
+        </div>
+        {code ? (
+          <>
+            <TabsContent value="preview" className="mt-0 text-body text-text-primary">
+              {preview}
+            </TabsContent>
+            <TabsContent value="code" className="mt-0 bg-background-surface-subtle">
+              <CodeBlock code={code} label={title} />
+            </TabsContent>
+          </>
+        ) : (
+          preview
+        )}
+      </Tabs>
+    </article>
   );
 }
 
@@ -137,7 +179,7 @@ export function ComponentLibrary() {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="space-y-4">
+      <div className="space-y-16">
         {/* ---------------- BUTTONS & ACTIONS ---------------- */}
         <Category title="Buttons & actions">
           <Demo title="Button" note="primary · secondary · tertiary · danger · ghost · link">

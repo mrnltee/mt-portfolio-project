@@ -146,6 +146,12 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
 - **Book a call**: set `BOOKING_URL` in `lib/site.ts` to the Google Calendar booking page link. It adds a
   "Video call" card on Contact and a "Book a call" button in `ContactBand` (two rows of buttons on wide
   screens). Empty hides both. It's a link out to Google's page, not an embed.
+- **/design-system demos**: every `<Demo title="…">` in `components/design-system/component-library.tsx` is a card with
+  Preview and Code tabs. The Code tab shows `DEMO_SNIPPETS[title]` from `demo-snippets.ts` (a short import + usage, not
+  the demo's layout code); a demo without a snippet shows the preview only. Titles must match `component-toc.ts`, which
+  also drives the scroll-spy sidebar, the sticky mobile "On this page" bar and the ⌘K / Ctrl K search
+  (`design-system-nav.tsx`). Search also copies semantic tokens; `page.tsx` builds that list at build time so the
+  browser never loads the full metadata file.
 - **Placeholders**: mark anything to be replaced with a visible `[REPLACE]` prefix in the rendered
   text, not just a code comment.
 - **Images**: `components/ui/image-placeholder.tsx` renders a labeled box; swap each
