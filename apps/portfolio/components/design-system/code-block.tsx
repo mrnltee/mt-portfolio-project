@@ -25,7 +25,7 @@ const TONE: Record<string, string> = {
   brace: "text-text-secondary",
 };
 
-function highlight(code: string) {
+export function highlight(code: string) {
   const out: ReactNode[] = [];
   let last = 0;
   for (const match of code.matchAll(TOKEN)) {

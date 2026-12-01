@@ -86,6 +86,7 @@ app/                        Routes (App Router)
   case-studies/page.tsx     Case study index (filterable grid)
   case-studies/[slug]/      Dynamic case study route, statically generated
   design-system/page.tsx    Live token + component documentation (reads @mt/tokens/metadata)
+  design-system/sandbox/    Live component editor (edit an example, see it render, copy or download it)
   about/page.tsx
   contact/page.tsx
   how-this-was-built/page.tsx
@@ -147,11 +148,19 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
   "Video call" card on Contact and a "Book a call" button in `ContactBand` (two rows of buttons on wide
   screens). Empty hides both. It's a link out to Google's page, not an embed.
 - **/design-system demos**: every `<Demo title="…">` in `components/design-system/component-library.tsx` is a card with
-  Preview and Code tabs. The Code tab shows `DEMO_SNIPPETS[title]` from `demo-snippets.ts` (a short import + usage, not
-  the demo's layout code); a demo without a snippet shows the preview only. Titles must match `component-toc.ts`, which
-  also drives the scroll-spy sidebar, the sticky mobile "On this page" bar and the ⌘K / Ctrl K search
-  (`design-system-nav.tsx`). Search also copies semantic tokens; `page.tsx` builds that list at build time so the
+  Preview and Code tabs and a link to the sandbox. The Code tab shows `DEMO_SNIPPETS[title]` from `demo-snippets.ts`:
+  a complete TSX module whose `export default function Example()` renders the example. The same text runs in the
+  sandbox and downloads as `<Title>Example.tsx`; a demo without a snippet shows the preview only. Titles must match
+  `component-toc.ts`, which also drives the scroll-spy sidebar, the sticky mobile "On this page" bar and the ⌘K / Ctrl K
+  search (`design-system-nav.tsx`). Search also copies semantic tokens; `page.tsx` builds that list at build time so the
   browser never loads the full metadata file.
+- **Sandbox** (`/design-system/sandbox?example=<slug>`, `components/design-system/sandbox/`): a live editor. `compile.ts`
+  lazy-loads `sucrase` to turn the TSX into JS in the browser; imports resolve only against `registry.ts` (React, `cn`,
+  every `components/ui` module and a curated set of Lucide icons; add an icon there to make it importable). Check
+  every snippet still runs after changing a component's API. The preview pane sets its own `data-theme` /
+  `data-accent`, so portalled content (dialogs, menus, toasts) still follows the site theme.
+- **Source downloads**: `scripts/copy-ui-source.mjs` (run by `predev` and `prebuild`) copies `components/ui/*.tsx` and
+  `lib/utils.ts` into `public/source/` (git-ignored). `SourceLinks` lists the files an example imports.
 - **Placeholders**: mark anything to be replaced with a visible `[REPLACE]` prefix in the rendered
   text, not just a code comment.
 - **Images**: `components/ui/image-placeholder.tsx` renders a labeled box; swap each

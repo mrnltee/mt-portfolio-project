@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Command } from "cmdk";
-import { ChevronDown, Copy, CornerDownLeft, Hash, Search } from "lucide-react";
+import Link from "next/link";
+import { ChevronDown, Copy, CornerDownLeft, FlaskConical, Hash, Search } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { useMounted } from "@/lib/use-mounted";
@@ -280,8 +281,8 @@ function Sidebar({ active, onOpenSearch }: { active: string; onOpenSearch: () =>
     if (!nav || !link) return;
     const navBox = nav.getBoundingClientRect();
     const linkBox = link.getBoundingClientRect();
-    // The search box is sticky at the top of the sidebar, so leave room for it above the link.
-    if (linkBox.top < navBox.top + 96) nav.scrollTop -= navBox.top + 96 - linkBox.top;
+    // The search box and sandbox link stick to the top of the sidebar, so leave room for them above the link.
+    if (linkBox.top < navBox.top + 140) nav.scrollTop -= navBox.top + 140 - linkBox.top;
     else if (linkBox.bottom > navBox.bottom - 48) nav.scrollTop += linkBox.bottom - (navBox.bottom - 48);
   }, [active]);
 
@@ -312,6 +313,12 @@ function Sidebar({ active, onOpenSearch }: { active: string; onOpenSearch: () =>
     >
       <div className="sticky top-0 z-10 bg-background-canvas pb-5">
         <SearchTrigger onOpen={onOpenSearch} />
+        <Link
+          href="/design-system/sandbox"
+          className="focus-ring mt-2 flex h-control-md items-center gap-2 rounded-field px-3 text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:bg-background-surface-subtle hover:text-action-primary"
+        >
+          <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" /> Open the sandbox
+        </Link>
       </div>
 
       <p className={headClass}>Foundations</p>
@@ -357,7 +364,7 @@ function MobileBar({ active, onOpen }: { active: string; onOpen: () => void }) {
   const section = SECTIONS.find((s) => s.id === active);
   const where = section?.category && section.category !== section.label ? `${section.category} · ${section.label}` : section?.label;
   return (
-    <div className="sticky top-16 z-30 -mx-4 mb-8 border-b border-border-default bg-background-canvas/90 px-4 py-2 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:hidden">
+    <div className="sticky top-16 z-30 -mx-5 mb-8 border-b border-border-default bg-background-canvas/90 px-5 py-2 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:hidden">
       <button
         type="button"
         onClick={onOpen}

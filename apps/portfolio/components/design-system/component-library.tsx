@@ -28,6 +28,7 @@ import {
   Mail,
   Eye,
   Code2,
+  FlaskConical,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
@@ -74,7 +75,10 @@ import { Tag, FilterTag } from "@/components/ui/tag";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { cn } from "@/lib/utils";
 import { COMPONENT_TOC, slugify } from "./component-toc";
-import { DEMO_SNIPPETS } from "./demo-snippets";
+import Link from "next/link";
+import { DEMO_SNIPPETS, exampleFileName, uiModulesOf } from "./demo-snippets";
+import { downloadText } from "./downloads";
+import { SourceLinks } from "./source-links";
 import { CodeBlock } from "./code-block";
 
 const focusPreviewStyle: CSSProperties = { outline: "2px solid var(--mt-color-focus-ring)", outlineOffset: "2px" };
@@ -111,14 +115,23 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
             {note && <p className="mt-0.5 text-body-sm text-text-secondary">{note}</p>}
           </div>
           {code && (
-            <TabsList aria-label={`${title} view`} className="shrink-0 gap-4 border-0">
-              <TabsTrigger value="preview" className="gap-1.5 px-0 pb-3 pt-1">
-                <Eye className="h-4 w-4" aria-hidden="true" /> Preview
-              </TabsTrigger>
-              <TabsTrigger value="code" className="gap-1.5 px-0 pb-3 pt-1">
-                <Code2 className="h-4 w-4" aria-hidden="true" /> Code
-              </TabsTrigger>
-            </TabsList>
+            <div className="flex shrink-0 items-center gap-4">
+              <TabsList aria-label={`${title} view`} className="gap-4 border-0">
+                <TabsTrigger value="preview" className="gap-1.5 px-0 pb-3 pt-1">
+                  <Eye className="h-4 w-4" aria-hidden="true" /> Preview
+                </TabsTrigger>
+                <TabsTrigger value="code" className="gap-1.5 px-0 pb-3 pt-1">
+                  <Code2 className="h-4 w-4" aria-hidden="true" /> Code
+                </TabsTrigger>
+              </TabsList>
+              <span aria-hidden="true" className="mb-3 h-4 w-px bg-border-default" />
+              <Link
+                href={`/design-system/sandbox?example=${id}`}
+                className="focus-ring mb-3 inline-flex items-center gap-1.5 rounded-control text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:text-action-primary"
+              >
+                <FlaskConical className="h-4 w-4" aria-hidden="true" /> Sandbox
+              </Link>
+            </div>
           )}
         </div>
         {code ? (
@@ -128,6 +141,20 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
             </TabsContent>
             <TabsContent value="code" className="mt-0 bg-background-surface-subtle">
               <CodeBlock code={code} label={title} />
+              <div className="flex flex-col gap-3 border-t border-border-default px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-caption text-text-tertiary">Source</span>
+                  <SourceLinks modules={uiModulesOf(code)} />
+                </div>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="shrink-0 gap-1.5 self-start sm:self-auto"
+                  onClick={() => downloadText(exampleFileName(title), code)}
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" /> {exampleFileName(title)}
+                </Button>
+              </div>
             </TabsContent>
           </>
         ) : (

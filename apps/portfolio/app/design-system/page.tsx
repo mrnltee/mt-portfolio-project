@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Section } from "@/components/layout/section";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -67,7 +68,12 @@ function PortfolioDesignSystem() {
             </h2>
             <p className="mt-3 max-w-2xl text-body text-text-secondary">
               The component library this site runs on — grouped by category, each built on the same tokens and
-              live-rendered from its real source file. Open a component’s Code tab for a snippet you can copy.
+              live-rendered from its real source file. Open a component’s Code tab to copy or download its example, or
+              edit it live in the{" "}
+              <Link href="/design-system/sandbox" className="focus-ring rounded-control font-medium text-text-link underline underline-offset-2">
+                sandbox
+              </Link>
+              .
             </p>
             <div className="mt-6">
               <ComponentLibrary />
