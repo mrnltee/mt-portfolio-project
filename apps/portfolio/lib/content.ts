@@ -124,11 +124,10 @@ export const TOOL_GROUPS: { title: string; tools: Tool[] }[] = [
 ];
 
 /**
- * About → the short "daily tools" row shown before the full list. Names must match a tool in TOOL_GROUPS.
- * Provisional: taken from the Tools section of the owner's CV; the page shows a [REPLACE] note until confirmed.
+ * About → the short "Every day" row shown before the full list. Names must match a tool in TOOL_GROUPS.
+ * Taken from the Tools section of the owner's CV and confirmed by the owner (Dec 2026).
  */
 export const DAILY_TOOLS: string[] = ["Figma", "Framer", "Claude", "Cursor", "VS Code", "GitHub", "React", "Tailwind CSS", "Jira", "LottieFiles"];
-export const DAILY_TOOLS_CONFIRMED = false;
 
 /** About → "Skills", shown as plain labels. Chosen by the owner (Nov 2026). */
 export const SKILLS: string[] = [

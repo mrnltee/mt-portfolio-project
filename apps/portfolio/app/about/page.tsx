@@ -10,7 +10,7 @@ import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { CareerTimeline } from "@/components/sections/career-timeline";
 import { DailyTools, TOOL_COUNT, ToolsGrid } from "@/components/sections/tools-grid";
 import { ContactBand } from "@/components/sections/contact-band";
-import { DAILY_TOOLS_CONFIRMED, SKILLS } from "@/lib/content";
+import { SKILLS } from "@/lib/content";
 import { CV_URL, EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -177,29 +177,21 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Working with engineers: the owner's account, beside room for an attributed recommendation. */}
+      {/* Working with engineers: the owner's account, as a callout at a comfortable reading width. */}
       <Section className={SECTION} aria-labelledby="engineers-heading">
         <h2 id="engineers-heading" className={H2}>
           Working with engineers
         </h2>
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <div className="rounded-card border-l-4 border-action-primary bg-background-surface p-6 shadow-surface sm:p-8">
-            <p className="font-display text-h4 font-semibold text-text-primary">
-              A QA engineer I worked with put it better than I would: I&apos;m reliable to work with because when
-              something blocks on their end, I adjust.
-            </p>
-            <p className="mt-4 text-body text-text-secondary">
-              That&apos;s most of it. I don&apos;t treat a constraint as a betrayal of the design. Sometimes the
-              build comes back close to what I drew rather than identical, and if the behavior is right, close is
-              fine. I&apos;ve been the person on the other end of that conversation. It changes what you fight for.
-            </p>
-          </div>
-          <figure className="flex flex-col justify-center rounded-card border-2 border-dashed border-border-strong p-6 sm:p-8">
-            <blockquote className="text-body text-text-secondary">
-              <Replace>Add a real recommendation here: the quote, plus the person&apos;s name, role and company (a LinkedIn recommendation works well).</Replace>
-            </blockquote>
-            <figcaption className="mt-4 text-body-sm text-text-tertiary">Name · Role, Company</figcaption>
-          </figure>
+        <div className="mt-8 max-w-3xl rounded-card border-l-4 border-action-primary bg-background-surface p-6 shadow-surface sm:p-8">
+          <p className="font-display text-h4 font-semibold text-text-primary">
+            A QA engineer I worked with put it better than I would: I&apos;m reliable to work with because when
+            something blocks on their end, I adjust.
+          </p>
+          <p className="mt-4 text-body text-text-secondary">
+            That&apos;s most of it. I don&apos;t treat a constraint as a betrayal of the design. Sometimes the
+            build comes back close to what I drew rather than identical, and if the behavior is right, close is
+            fine. I&apos;ve been the person on the other end of that conversation. It changes what you fight for.
+          </p>
         </div>
       </Section>
 
@@ -227,11 +219,6 @@ export default function AboutPage() {
         </div>
         <h3 className="mb-3 mt-8 text-overline uppercase text-text-tertiary">Every day</h3>
         <DailyTools />
-        {!DAILY_TOOLS_CONFIRMED && (
-          <p className="mt-3 text-body-sm">
-            <Replace>Confirm these daily tools (taken from your CV), then set DAILY_TOOLS_CONFIRMED in lib/content.ts.</Replace>
-          </p>
-        )}
         <details className="group mt-8 rounded-card border border-border-default bg-background-surface">
           <summary className="focus-ring flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-card px-5 py-3 text-body-sm font-semibold text-text-primary [&::-webkit-details-marker]:hidden">
             Show all {TOOL_COUNT} tools and {SKILLS.length} skills

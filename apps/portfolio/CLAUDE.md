@@ -129,10 +129,9 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
   "What I did" list. Copy shared by pages (What I bring, employers) lives in `lib/content.ts`.
 - **About page** (`app/about/page.tsx`): opening + "At a glance" facts (each restates the page or the owner's CV), Selected
   work cards (dates, a highlight that restates the body, a case-study link where one exists), Working with engineers
-  (callout + a testimonial slot), the career timeline (`EMPLOYERS[].years`, from the CV), Tools, then What I'm looking
+  (a callout), the career timeline (`EMPLOYERS[].years`, from the CV), Tools, then What I'm looking
   for beside Personal. Open owner decisions are shown as visible `[REPLACE]` notes on the page.
-- **About → Tools I use / Skills**: `DAILY_TOOLS` (the short "Every day" row; flip `DAILY_TOOLS_CONFIRMED` once the
-  owner confirms it) is shown first; the full `TOOL_GROUPS` and `SKILLS` in `lib/content.ts` sit behind a "Show all"
+- **About → Tools I use / Skills**: `DAILY_TOOLS` (the short "Every day" row, chosen by the owner) is shown first; the full `TOOL_GROUPS` and `SKILLS` in `lib/content.ts` sit behind a "Show all"
   disclosure, rendered by `ToolsGrid` (static, grouped; it replaced the marquee once the list grew past ~20). A tool's `icon`
   is a `<symbol id>` in `public/tool-logos.svg` (Simple Icons paths, CC0); use `mark` (a short
   monogram) when no logo is available. Only list tools the owner actually uses.
