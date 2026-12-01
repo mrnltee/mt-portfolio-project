@@ -86,6 +86,7 @@ app/                        Routes (App Router)
   case-studies/page.tsx     Case study index (filterable grid)
   case-studies/[slug]/      Dynamic case study route, statically generated
   design-system/page.tsx    Live token + component documentation (reads @mt/tokens/metadata)
+  design-system/sandbox/    Live component editor (edit an example, see it render, copy or download it)
   about/page.tsx
   contact/page.tsx
   how-this-was-built/page.tsx
@@ -106,7 +107,6 @@ components/
 
 lib/
   utils.ts                  cn() class-merge helper
-  color.ts                  hex→HSL formatter (used on /design-system)
   projects-data.ts          All case study content — the single place to edit project copy
   content.ts                Copy shared by pages (What I bring, employers, About tools + skills)
   site.ts                   Site settings: URL, email, CV path, time zone, SITE_ACCENT
@@ -146,6 +146,31 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
 - **Book a call**: set `BOOKING_URL` in `lib/site.ts` to the Google Calendar booking page link. It adds a
   "Video call" card on Contact and a "Book a call" button in `ContactBand` (two rows of buttons on wide
   screens). Empty hides both. It's a link out to Google's page, not an embed.
+- **/design-system demos**: every `<Demo title="…">` in `components/design-system/component-library.tsx` is a card with
+  Preview and Code tabs and a link to the sandbox. The Code tab shows `DEMO_SNIPPETS[title]` from `demo-snippets.ts`:
+  a complete TSX module whose `export default function Example()` renders the example. The same text runs in the
+  sandbox and downloads as `<Title>Example.tsx`; a demo without a snippet shows the preview only. Titles must match
+  `component-toc.ts`, which also drives the scroll-spy sidebar, the sticky mobile "On this page" bar and the ⌘K / Ctrl K
+  search (`design-system-nav.tsx`). Search also copies semantic tokens; `page.tsx` builds that list at build time so the
+  browser never loads the full metadata file.
+- **/design-system extras**: the page opens with `overview.tsx` (figures counted at build time in `page.tsx`, plus a
+  card per section with an `inert` mini preview). Each demo card has a light/dark flip for its preview (sets
+  `data-theme` on the stage only). Button, Badge, Inline alert, Form field and Tag also get a **Playground** tab from
+  `playgrounds.tsx`: a list of controls, a `render` and a `code` function that must stay in step with each other.
+  Colour ramps and the semantic table copy on click (`copy-swatch.tsx`, confirmed by a toast).
+- **Sandbox** (`/design-system/sandbox?example=<slug>`, `components/design-system/sandbox/`): a live editor. `compile.ts`
+  lazy-loads `sucrase` to turn the TSX into JS in the browser; imports resolve only against `registry.ts` (React, `cn`,
+  every `components/ui` module and a curated set of Lucide icons; add an icon there to make it importable). Check
+  every snippet still runs after changing a component's API. The preview pane always sets its own `data-theme` (resolving
+  "Site" to the site theme) plus `data-accent`; portalled content (dialogs, menus, toasts) still follows the site theme.
+- **MT Design tab** (`mt-design-overview.tsx`): facts and the brand comparison come from `@mt/tokens` metadata at build
+  time; `mt-theme-explorer.tsx` re-themes a sample screen by setting `data-brand` + `data-theme` + `data-accent` on its
+  own element. **Any scoped preview must set `data-theme` on the same element as `data-brand`/`data-accent`**: the
+  `[data-theme]` rule is what re-reads the brand values there. Only colour re-resolves that way; radius and fonts are
+  computed once at the page root, which is why the explorer shows them in a table. Figma pages open at their own width in a
+  scrolling dialog (`figma-page-zoom.tsx`); `ZoomableImage` fits to the screen, which shrinks tall text pages.
+- **Source downloads**: `scripts/copy-ui-source.mjs` (run by `predev` and `prebuild`) copies `components/ui/*.tsx` and
+  `lib/utils.ts` into `public/source/` (git-ignored). `SourceLinks` lists the files an example imports.
 - **Placeholders**: mark anything to be replaced with a visible `[REPLACE]` prefix in the rendered
   text, not just a code comment.
 - **Images**: `components/ui/image-placeholder.tsx` renders a labeled box; swap each

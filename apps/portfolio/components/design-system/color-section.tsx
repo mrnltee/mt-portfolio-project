@@ -1,5 +1,5 @@
 import metadata from "@mt/tokens/metadata";
-import { hexToHsl } from "@/lib/color";
+import { CopyValue, RampSwatch } from "./copy-swatch";
 import { SITE_ACCENT } from "@/lib/site";
 
 /**
@@ -19,58 +19,30 @@ interface Tok {
 const tokens = (metadata as { tokens: Tok[] }).tokens;
 const cleanRef = (r?: string) => (r ? r.replace(/[{}]/g, "") : "—");
 
-function PrimitiveRow({ name, hex }: { name: string; hex: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="h-10 w-10 shrink-0 rounded-field border border-border-default" style={{ backgroundColor: hex }} aria-hidden="true" />
-      <div className="min-w-0">
-        <p className="truncate text-caption font-medium text-text-primary">{name}</p>
-        <p className="truncate text-caption text-text-secondary">{hex} · {hexToHsl(hex)}</p>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Compact swatch for narrow, multi-up layouts (e.g. the 3-up status ramps): the
- * step number sits *beneath* the chip instead of beside it, so nothing clips when
- * the column is too narrow to fit a label alongside the swatch. Hex is on hover.
- */
-function PrimitiveChip({ step, hex }: { step: string; hex: string }) {
-  return (
-    <div className="flex flex-col items-center gap-1.5" title={`${hex} · ${hexToHsl(hex)}`}>
-      <div className="aspect-square w-full rounded-field border border-border-default" style={{ backgroundColor: hex }} aria-hidden="true" />
-      <span className="text-caption text-text-secondary">{step}</span>
-    </div>
-  );
-}
-
-function PrimitiveScale({ title, ramp, compact = false }: { title: string; ramp: string; compact?: boolean }) {
+function PrimitiveScale({ title, ramp }: { title: string; ramp: string }) {
   const steps = tokens
     .filter((t) => t.tier === "primitive" && t.type === "color" && t.path[0] === "color" && t.path[1] === ramp && t.path.length === 3)
     .sort((a, b) => Number(a.path[2]) - Number(b.path[2]));
   if (!steps.length) return null;
   return (
     <div>
-      <h3 className="font-display text-h4 font-semibold text-text-primary">{title}</h3>
-      {compact ? (
-        <div className="mt-4 grid grid-cols-5 gap-2">
-          {steps.map((t) => (
-            <PrimitiveChip key={t.name} step={t.path[2]} hex={t.values["a-light"]} />
-          ))}
-        </div>
-      ) : (
-        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {steps.map((t) => (
-            <PrimitiveRow key={t.name} name={`${ramp}-${t.path[2]}`} hex={t.values["a-light"]} />
-          ))}
-        </div>
-      )}
+      <div className="flex items-baseline gap-2">
+        <h3 className="font-display text-h4 font-semibold text-text-primary">{title}</h3>
+        <span className="font-mono text-caption text-text-tertiary">{ramp}</span>
+      </div>
+      {/* One copyable ramp pattern for every palette. 7 columns on phones, one row from sm up. */}
+      <div className="mt-4 grid grid-cols-7 gap-x-1.5 gap-y-3 sm:grid-flow-col sm:grid-cols-none sm:auto-cols-fr">
+        {steps.map((t) => (
+          <RampSwatch key={t.name} ramp={ramp} step={t.path[2]} hex={t.values["a-light"]} />
+        ))}
+      </div>
     </div>
   );
 }
 
-const STATUS: [string, string][] = [
+const RAMPS: [string, string][] = [
+  ["Neutral", "sand"],
+  ["Accent", SITE_ACCENT],
   ["Success", "green"],
   ["Warning", "amber"],
   ["Error", "red"],
@@ -85,18 +57,15 @@ export function ColorSection() {
           Colors follow the <strong className="text-text-primary">Primitive → Brand → Semantic</strong> architecture from{" "}
           <code className="rounded bg-background-surface-subtle px-1.5 py-0.5 text-caption text-text-primary">@mt/tokens</code>. Primitives
           are the raw ramps; semantic tokens map a role to a brand/primitive value per theme, so the same token resolves
-          differently in light and dark. Toggle the theme switcher to see the semantic swatches update live.
+          differently in light and dark. Toggle the theme switcher to see the semantic swatches update live.{" "}
+          <strong className="text-text-primary">Click any swatch or value to copy it.</strong>
         </p>
       </div>
 
       <div className="space-y-10">
-        <PrimitiveScale title="Neutral" ramp="sand" />
-        <PrimitiveScale title="Accent" ramp={SITE_ACCENT} />
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
-          {STATUS.map(([label, ramp]) => (
-            <PrimitiveScale key={ramp} title={label} ramp={ramp} compact />
-          ))}
-        </div>
+        {RAMPS.map(([label, ramp]) => (
+          <PrimitiveScale key={ramp} title={label} ramp={ramp} />
+        ))}
       </div>
 
       <div>
@@ -124,9 +93,17 @@ export function ColorSection() {
                   <td className="py-3 pr-4">
                     <div className="h-8 w-8 rounded-field border border-border-default" style={{ backgroundColor: `var(${t.cssVar})` }} aria-hidden="true" />
                   </td>
-                  <td className="py-3 pr-4 font-mono text-caption text-text-primary">{t.cssVar}</td>
-                  <td className="py-3 pr-4 text-text-secondary">{t.values["a-light"]}</td>
-                  <td className="py-3 pr-4 text-text-secondary">{t.values["a-dark"]}</td>
+                  <td className="py-3 pr-4 font-mono text-caption text-text-primary">
+                    <CopyValue value={`var(${t.cssVar})`} what={t.cssVar}>
+                      {t.cssVar}
+                    </CopyValue>
+                  </td>
+                  <td className="py-3 pr-4 text-text-secondary">
+                    <CopyValue value={t.values["a-light"]} what={`${t.cssVar} (light)`} />
+                  </td>
+                  <td className="py-3 pr-4 text-text-secondary">
+                    <CopyValue value={t.values["a-dark"]} what={`${t.cssVar} (dark)`} />
+                  </td>
                   <td className="py-3 font-mono text-caption text-text-secondary">{cleanRef(t.reference)}</td>
                 </tr>
               ))}

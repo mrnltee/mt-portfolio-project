@@ -108,3 +108,16 @@ body::before {
     }
   }
 }
+
+/* /design-system: the stage a live component preview sits on. A faint dot grid in the border colour,
+   so it reads as "canvas" in light and dark without competing with the component. */
+.ds-preview-stage {
+  background-image: radial-gradient(var(--mt-color-border-default) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+  background-position: 0.5rem 0.5rem;
+}
+
+/* For a control that fills a clipped panel edge to edge (the sandbox editor): draw the same ring inside it. */
+.focus-ring.focus-ring-inset:focus-visible {
+  outline-offset: -2px;
+}
