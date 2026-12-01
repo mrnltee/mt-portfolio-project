@@ -1,4 +1,4 @@
-import { SKILLS, TOOL_GROUPS, type Tool } from "@/lib/content";
+import { DAILY_TOOLS, SKILLS, TOOL_GROUPS, type Tool } from "@/lib/content";
 
 function ToolLogo({ tool }: { tool: Tool }) {
   if (tool.icon) {
@@ -17,6 +17,27 @@ function ToolLogo({ tool }: { tool: Tool }) {
     <span aria-hidden="true" className="flex h-icon-md w-icon-md shrink-0 items-center justify-center font-display text-caption font-bold text-text-primary">
       {tool.mark}
     </span>
+  );
+}
+
+const ALL_TOOLS = TOOL_GROUPS.flatMap((g) => g.tools);
+export const TOOL_COUNT = ALL_TOOLS.length;
+
+/** About → the short row of tools used every day (DAILY_TOOLS), shown before the full list. */
+export function DailyTools() {
+  const tools = DAILY_TOOLS.map((name) => ALL_TOOLS.find((t) => t.name === name)).filter((t): t is Tool => Boolean(t));
+  return (
+    <ul className="flex flex-wrap gap-2.5">
+      {tools.map((tool) => (
+        <li
+          key={tool.name}
+          className="inline-flex items-center gap-2.5 rounded-pill border border-border-default bg-background-surface px-4 py-2 text-body font-medium text-text-primary shadow-surface"
+        >
+          <ToolLogo tool={tool} />
+          {tool.name}
+        </li>
+      ))}
+    </ul>
   );
 }
 

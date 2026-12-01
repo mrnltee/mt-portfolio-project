@@ -4,7 +4,7 @@
 
 export type Principle = { title: string; body: string };
 
-/** "What I bring" — shown on the home page and About. */
+/** "What I bring" — shown on the home page. */
 export const WHAT_I_BRING: Principle[] = [
   {
     title: "I hand over decisions, not possibilities.",
@@ -27,17 +27,19 @@ export type Employer = {
   /** Text shown when there is no logo file yet. */
   wordmark?: string;
   role: string;
+  /** Employment dates, from the owner's CV (public/MTusoy_Product_Designer_CV.pdf). Shown on the About timeline. */
+  years: string;
 };
 
 /** Oldest → newest. Drives the About timeline and the home page teams strip. */
 export const EMPLOYERS: Employer[] = [
-  { name: "Medilink Network Inc.", logo: "/images/employers/medilink.png", role: "Web Designer" },
-  { name: "TalentSource Inc.", logo: "/images/employers/talentsource.png", role: "Jr. Graphic Designer" },
-  { name: "MobileGroup Inc.", logo: "/images/employers/mobilegroup.png", role: "UI/UX Designer" },
-  { name: "HelloMedia Inc.", wordmark: "hellomedia", role: "UI/UX Designer" }, // add /images/employers/hellomedia.png, then set `logo`
-  { name: "Affinity Express Inc.", logo: "/images/employers/affinityx.png", role: "Web Developer (WordPress)" },
-  { name: "IBM", logo: "/images/employers/ibm.svg", role: "User Interface Developer" },
-  { name: "Actimai Philippines, Inc.", logo: "/images/employers/actimai.svg", role: "UI/UX Designer" },
+  { name: "Medilink Network Inc.", logo: "/images/employers/medilink.png", role: "Web Designer", years: "Dec 2014 – Mar 2016" },
+  { name: "TalentSource Inc.", logo: "/images/employers/talentsource.png", role: "Jr. Graphic Designer", years: "Apr – Aug 2016" },
+  { name: "MobileGroup Inc.", logo: "/images/employers/mobilegroup.png", role: "UI/UX Designer", years: "Mar – Sep 2017" },
+  { name: "HelloMedia Inc.", wordmark: "hellomedia", role: "UI/UX Designer", years: "Oct 2018 – Jan 2019" }, // add /images/employers/hellomedia.png, then set `logo`
+  { name: "Affinity Express Inc.", logo: "/images/employers/affinityx.png", role: "Web Developer (WordPress)", years: "Feb – Nov 2019" },
+  { name: "IBM", logo: "/images/employers/ibm.svg", role: "User Interface Developer", years: "Nov 2019 – Apr 2021" },
+  { name: "Actimai Philippines, Inc.", logo: "/images/employers/actimai.svg", role: "UI/UX Designer", years: "Nov 2021 – Jun 2026" },
 ];
 
 /** A tool on the About page: `icon` is a symbol id in /public/tool-logos.svg; `mark` is a short monogram when no logo is licensed. */
@@ -120,6 +122,12 @@ export const TOOL_GROUPS: { title: string; tools: Tool[] }[] = [
     ],
   },
 ];
+
+/**
+ * About → the short "Every day" row shown before the full list. Names must match a tool in TOOL_GROUPS.
+ * Taken from the Tools section of the owner's CV and confirmed by the owner (Dec 2026).
+ */
+export const DAILY_TOOLS: string[] = ["Figma", "Framer", "Claude", "Cursor", "VS Code", "GitHub", "React", "Tailwind CSS", "Jira", "LottieFiles"];
 
 /** About → "Skills", shown as plain labels. Chosen by the owner (Nov 2026). */
 export const SKILLS: string[] = [

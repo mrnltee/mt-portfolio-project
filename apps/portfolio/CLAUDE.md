@@ -127,8 +127,12 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
   to three) puts a project on the home page and needs `band` (media + one `highlight`, which may only
   restate a fact the study makes). `tint` picks the screenshot panel colour; `contribution` adds the
   "What I did" list. Copy shared by pages (What I bring, employers) lives in `lib/content.ts`.
-- **About → Tools I use / Skills**: `TOOL_GROUPS` and `SKILLS` in `lib/content.ts`, rendered by
-  `ToolsGrid` (static, grouped; it replaced the marquee once the list grew past ~20). A tool's `icon`
+- **About page** (`app/about/page.tsx`): opening + "At a glance" facts (each restates the page or the owner's CV), Selected
+  work cards (dates, a highlight that restates the body, a case-study link where one exists), Working with engineers
+  (a callout), the career timeline (`EMPLOYERS[].years`, from the CV), Tools, then What I'm looking
+  for beside Personal. Every fact on the page comes from the owner or their CV; nothing is invented.
+- **About → Tools I use / Skills**: `DAILY_TOOLS` (the short "Every day" row, chosen by the owner) is shown first; the full `TOOL_GROUPS` and `SKILLS` in `lib/content.ts` sit behind a "Show all"
+  disclosure, rendered by `ToolsGrid` (static, grouped; it replaced the marquee once the list grew past ~20). A tool's `icon`
   is a `<symbol id>` in `public/tool-logos.svg` (Simple Icons paths, CC0); use `mark` (a short
   monogram) when no logo is available. Only list tools the owner actually uses.
 - **Page structure**: Home = `Hero` (bento) → `TeamsStrip` → `WorkBand`s → `WhatIBring` → `ContactBand`.
