@@ -47,7 +47,7 @@ const SELECTED_WORK: {
   meta: string;
   highlight: string;
   body: string;
-  caseStudy?: { href: string; label: string; confirmed: boolean };
+  caseStudy?: { href: string; label: string };
   wide?: boolean;
 }[] = [
   {
@@ -55,7 +55,7 @@ const SELECTED_WORK: {
     meta: "Actimai · 2021 – 2026",
     highlight: "Cron scheduling, rebuilt around a calendar people already understand",
     body: "Almost five years as the only designer on an enterprise platform spanning three portals: research, information architecture, workflow design, the design system, usability testing, and handoff. One example. The platform needed scheduled document runs, and the logic underneath was cron: engineer-shaped, not human-shaped. I studied how existing scheduling tools handled it, found that Apple Calendar had the clearest mental model, and rebuilt that logic into something an operations user could set up without thinking about cron at all.",
-    caseStudy: { href: "/case-studies/extractly-document-ai", label: "Extractly — Document AI case study", confirmed: false },
+    caseStudy: { href: "/case-studies/extractly-document-ai", label: "Extractly — Document AI case study" },
     wide: true,
   },
   {
@@ -162,19 +162,12 @@ export default function AboutPage() {
                   <div className="mt-4 flex flex-1 flex-col lg:mt-0">
                     <p className={cn("text-body text-text-secondary", !item.wide && "lg:mt-4")}>{item.body}</p>
                     {item.caseStudy && (
-                      <div className="mt-4 space-y-1.5">
-                        {!item.caseStudy.confirmed && (
-                          <p className="text-body-sm">
-                            <Replace>Confirm this link: is the Extractly case study this work? If not, remove it.</Replace>
-                          </p>
-                        )}
-                        <Link
-                          href={item.caseStudy.href}
-                          className="focus-ring inline-flex items-center gap-1.5 rounded-control text-body-sm font-semibold text-text-link hover:underline"
-                        >
-                          Read the {item.caseStudy.label} <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                        </Link>
-                      </div>
+                      <Link
+                        href={item.caseStudy.href}
+                        className="focus-ring mt-4 inline-flex items-center gap-1.5 self-start rounded-control text-body-sm font-semibold text-text-link hover:underline"
+                      >
+                        Read the {item.caseStudy.label} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      </Link>
                     )}
                   </div>
                 </CardBody>
