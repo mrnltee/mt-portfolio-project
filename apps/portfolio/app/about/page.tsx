@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { ArrowRight, ChevronDown, Download, Mail } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { Avatar } from "@/components/ui/avatar";
@@ -27,11 +26,6 @@ export const metadata: Metadata = {
 const PROSE = "max-w-2xl";
 const H2 = "font-display text-h2 font-bold text-text-primary";
 const SECTION = "border-t border-border-default py-12 sm:py-16";
-
-/** Visible placeholder for content only the owner can supply (see CLAUDE.md → Placeholders). */
-function Replace({ children }: { children: ReactNode }) {
-  return <span className="font-medium text-feedback-warning">[REPLACE] {children}</span>;
-}
 
 /** Quick facts for the opening. Each one restates something the page or the owner's CV already says. */
 const FACTS = [
@@ -253,9 +247,6 @@ export default function AboutPage() {
               <p className="text-body text-text-secondary">
                 What I&apos;d want a team to remember: that there was a designer here who could code a little,
                 spoke the engineers&apos; language, and used it to make their jobs easier.
-              </p>
-              <p className="text-body-sm">
-                <Replace>Optional: one line from outside work (an interest, a hobby, where you are on weekends) so this section feels personal.</Replace>
               </p>
             </div>
           </div>

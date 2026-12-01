@@ -130,7 +130,7 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
 - **About page** (`app/about/page.tsx`): opening + "At a glance" facts (each restates the page or the owner's CV), Selected
   work cards (dates, a highlight that restates the body, a case-study link where one exists), Working with engineers
   (a callout), the career timeline (`EMPLOYERS[].years`, from the CV), Tools, then What I'm looking
-  for beside Personal. Open owner decisions are shown as visible `[REPLACE]` notes on the page.
+  for beside Personal. Every fact on the page comes from the owner or their CV; nothing is invented.
 - **About → Tools I use / Skills**: `DAILY_TOOLS` (the short "Every day" row, chosen by the owner) is shown first; the full `TOOL_GROUPS` and `SKILLS` in `lib/content.ts` sit behind a "Show all"
   disclosure, rendered by `ToolsGrid` (static, grouped; it replaced the marquee once the list grew past ~20). A tool's `icon`
   is a `<symbol id>` in `public/tool-logos.svg` (Simple Icons paths, CC0); use `mark` (a short
