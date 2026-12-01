@@ -3,6 +3,7 @@
 import { Component, useEffect, useMemo, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import { useTheme } from "next-themes";
 import { overlays } from "@mt/tokens";
 import { Download, FileCode2, RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +13,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
+import { useMounted } from "@/lib/use-mounted";
 import { COMPONENT_TOC, slugify } from "../component-toc";
 import { DEMO_SNIPPETS, exampleFileName, uiModulesOf } from "../demo-snippets";
 import { CopyCodeButton } from "../code-block";
@@ -64,6 +66,11 @@ export function Sandbox() {
   const [result, setResult] = useState<{ Component: ComponentType; code: string; version: number } | null>(null);
   const [failure, setFailure] = useState<{ message: string; code: string } | null>(null);
   const [theme, setTheme] = useState<ThemeChoice>("site");
+  const { resolvedTheme } = useTheme();
+  const mounted = useMounted();
+  // Always set data-theme on the pane: the theme rule is what re-reads the brand/accent values there, so an
+  // accent on its own (theme "Site") would otherwise change nothing. "Site" resolves to the site's theme.
+  const paneTheme = theme === "site" ? (mounted ? resolvedTheme : undefined) : theme;
   const [accent, setAccent] = useState<string>("site");
   const [width, setWidth] = useState<WidthChoice>("full");
 
@@ -200,7 +207,7 @@ export function Sandbox() {
           </div>
 
           <div
-            data-theme={theme === "site" ? undefined : theme}
+            data-theme={paneTheme}
             data-accent={accent === "site" ? undefined : accent}
             className="ds-preview-stage min-h-0 flex-1 overflow-auto bg-background-canvas text-text-primary"
           >

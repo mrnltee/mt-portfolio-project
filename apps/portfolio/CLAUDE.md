@@ -161,8 +161,14 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
 - **Sandbox** (`/design-system/sandbox?example=<slug>`, `components/design-system/sandbox/`): a live editor. `compile.ts`
   lazy-loads `sucrase` to turn the TSX into JS in the browser; imports resolve only against `registry.ts` (React, `cn`,
   every `components/ui` module and a curated set of Lucide icons; add an icon there to make it importable). Check
-  every snippet still runs after changing a component's API. The preview pane sets its own `data-theme` /
-  `data-accent`, so portalled content (dialogs, menus, toasts) still follows the site theme.
+  every snippet still runs after changing a component's API. The preview pane always sets its own `data-theme` (resolving
+  "Site" to the site theme) plus `data-accent`; portalled content (dialogs, menus, toasts) still follows the site theme.
+- **MT Design tab** (`mt-design-overview.tsx`): facts and the brand comparison come from `@mt/tokens` metadata at build
+  time; `mt-theme-explorer.tsx` re-themes a sample screen by setting `data-brand` + `data-theme` + `data-accent` on its
+  own element. **Any scoped preview must set `data-theme` on the same element as `data-brand`/`data-accent`**: the
+  `[data-theme]` rule is what re-reads the brand values there. Only colour re-resolves that way; radius and fonts are
+  computed once at the page root, which is why the explorer shows them in a table. Figma pages open at their own width in a
+  scrolling dialog (`figma-page-zoom.tsx`); `ZoomableImage` fits to the screen, which shrinks tall text pages.
 - **Source downloads**: `scripts/copy-ui-source.mjs` (run by `predev` and `prebuild`) copies `components/ui/*.tsx` and
   `lib/utils.ts` into `public/source/` (git-ignored). `SourceLinks` lists the files an example imports.
 - **Placeholders**: mark anything to be replaced with a visible `[REPLACE]` prefix in the rendered
