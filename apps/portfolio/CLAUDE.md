@@ -107,7 +107,6 @@ components/
 
 lib/
   utils.ts                  cn() class-merge helper
-  color.ts                  hex→HSL formatter (used on /design-system)
   projects-data.ts          All case study content — the single place to edit project copy
   content.ts                Copy shared by pages (What I bring, employers, About tools + skills)
   site.ts                   Site settings: URL, email, CV path, time zone, SITE_ACCENT
@@ -154,6 +153,11 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
   `component-toc.ts`, which also drives the scroll-spy sidebar, the sticky mobile "On this page" bar and the ⌘K / Ctrl K
   search (`design-system-nav.tsx`). Search also copies semantic tokens; `page.tsx` builds that list at build time so the
   browser never loads the full metadata file.
+- **/design-system extras**: the page opens with `overview.tsx` (figures counted at build time in `page.tsx`, plus a
+  card per section with an `inert` mini preview). Each demo card has a light/dark flip for its preview (sets
+  `data-theme` on the stage only). Button, Badge, Inline alert, Form field and Tag also get a **Playground** tab from
+  `playgrounds.tsx`: a list of controls, a `render` and a `code` function that must stay in step with each other.
+  Colour ramps and the semantic table copy on click (`copy-swatch.tsx`, confirmed by a toast).
 - **Sandbox** (`/design-system/sandbox?example=<slug>`, `components/design-system/sandbox/`): a live editor. `compile.ts`
   lazy-loads `sucrase` to turn the TSX into JS in the browser; imports resolve only against `registry.ts` (React, `cn`,
   every `components/ui` module and a curated set of Lucide icons; add an icon there to make it importable). Check

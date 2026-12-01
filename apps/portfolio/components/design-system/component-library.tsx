@@ -29,6 +29,9 @@ import {
   Eye,
   Code2,
   FlaskConical,
+  Moon,
+  SlidersHorizontal,
+  Sun,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
@@ -79,6 +82,9 @@ import Link from "next/link";
 import { DEMO_SNIPPETS, exampleFileName, uiModulesOf } from "./demo-snippets";
 import { downloadText } from "./downloads";
 import { SourceLinks } from "./source-links";
+import { PLAYGROUNDS, PlaygroundPanel } from "./playgrounds";
+import { useTheme } from "next-themes";
+import { useMounted } from "@/lib/use-mounted";
 import { CodeBlock } from "./code-block";
 
 const focusPreviewStyle: CSSProperties = { outline: "2px solid var(--mt-color-focus-ring)", outlineOffset: "2px" };
@@ -98,47 +104,93 @@ function Category({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-/** One component: a framed card with a live Preview and a copyable Code tab (snippets in demo-snippets.ts). */
+/** Flip one preview to the other theme without changing the site's. Starts on the site theme. */
+function useStageTheme() {
+  const { resolvedTheme } = useTheme();
+  const mounted = useMounted();
+  const [flipped, setFlipped] = useState(false);
+  const opposite: "light" | "dark" = mounted && resolvedTheme === "dark" ? "light" : "dark";
+  return { stageTheme: flipped ? opposite : undefined, flipped, opposite, toggle: () => setFlipped((f) => !f) };
+}
+
+/**
+ * One component: a framed card with a live Preview, an optional props Playground, a copyable Code tab
+ * (snippets in demo-snippets.ts), a light/dark flip for the preview and a link to the sandbox.
+ */
 function Demo({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   const id = slugify(title);
   const code = DEMO_SNIPPETS[title];
-  const preview = <div className="ds-preview-stage flex min-h-40 flex-wrap items-start gap-x-10 gap-y-6 p-6 sm:p-8">{children}</div>;
+  const hasPlayground = Boolean(PLAYGROUNDS[title]);
+  const { stageTheme, flipped, opposite, toggle } = useStageTheme();
+  const preview = (
+    <div
+      data-theme={stageTheme}
+      className="ds-preview-stage flex min-h-40 flex-wrap items-start gap-x-10 gap-y-6 bg-background-surface p-6 text-body text-text-primary sm:p-8"
+    >
+      {children}
+    </div>
+  );
+  const trigger = "gap-1.5 px-0 pb-3 pt-1";
 
   return (
     <article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-32 overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface">
       <Tabs defaultValue="preview">
-        <div className="flex flex-col gap-3 border-b border-border-default px-5 pt-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0 pb-1 sm:pb-3">
+        <div className="flex flex-col gap-3 border-b border-border-default px-5 pt-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 pb-1 lg:pb-3">
             <h4 id={`${id}-title`} className="font-display text-h4 font-semibold text-text-primary">
               {title}
             </h4>
             {note && <p className="mt-0.5 text-body-sm text-text-secondary">{note}</p>}
           </div>
-          {code && (
-            <div className="flex shrink-0 items-center gap-4">
+          <div className="flex shrink-0 flex-wrap items-center gap-x-4">
+            {code && (
               <TabsList aria-label={`${title} view`} className="gap-4 border-0">
-                <TabsTrigger value="preview" className="gap-1.5 px-0 pb-3 pt-1">
+                <TabsTrigger value="preview" className={trigger}>
                   <Eye className="h-4 w-4" aria-hidden="true" /> Preview
                 </TabsTrigger>
-                <TabsTrigger value="code" className="gap-1.5 px-0 pb-3 pt-1">
+                {hasPlayground && (
+                  <TabsTrigger value="playground" className={trigger}>
+                    <SlidersHorizontal className="h-4 w-4" aria-hidden="true" /> Playground
+                  </TabsTrigger>
+                )}
+                <TabsTrigger value="code" className={trigger}>
                   <Code2 className="h-4 w-4" aria-hidden="true" /> Code
                 </TabsTrigger>
               </TabsList>
-              <span aria-hidden="true" className="mb-3 h-4 w-px bg-border-default" />
-              <Link
-                href={`/design-system/sandbox?example=${id}`}
-                className="focus-ring mb-3 inline-flex items-center gap-1.5 rounded-control text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:text-action-primary"
+            )}
+            <span aria-hidden="true" className="mb-3 hidden h-4 w-px bg-border-default sm:block" />
+            <div className="mb-3 flex items-center gap-3">
+              <IconButton
+                size="sm"
+                variant="ghost"
+                aria-pressed={flipped}
+                aria-label={`Show ${title} preview in ${opposite} mode`}
+                onClick={toggle}
+                className={cn(flipped && "bg-action-accent-subtle text-action-on-accent-subtle")}
               >
-                <FlaskConical className="h-4 w-4" aria-hidden="true" /> Sandbox
-              </Link>
+                {opposite === "dark" ? <Moon className="h-4 w-4" aria-hidden="true" /> : <Sun className="h-4 w-4" aria-hidden="true" />}
+              </IconButton>
+              {code && (
+                <Link
+                  href={`/design-system/sandbox?example=${id}`}
+                  className="focus-ring inline-flex items-center gap-1.5 rounded-control text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:text-action-primary"
+                >
+                  <FlaskConical className="h-4 w-4" aria-hidden="true" /> Sandbox
+                </Link>
+              )}
             </div>
-          )}
+          </div>
         </div>
         {code ? (
           <>
-            <TabsContent value="preview" className="mt-0 text-body text-text-primary">
+            <TabsContent value="preview" className="mt-0">
               {preview}
             </TabsContent>
+            {hasPlayground && (
+              <TabsContent value="playground" className="mt-0 text-body text-text-primary">
+                <PlaygroundPanel title={title} stageTheme={stageTheme} />
+              </TabsContent>
+            )}
             <TabsContent value="code" className="mt-0 bg-background-surface-subtle">
               <CodeBlock code={code} label={title} />
               <div className="flex flex-col gap-3 border-t border-border-default px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -209,7 +261,7 @@ export function ComponentLibrary() {
       <div className="space-y-16">
         {/* ---------------- BUTTONS & ACTIONS ---------------- */}
         <Category title="Buttons & actions">
-          <Demo title="Button" note="primary · secondary · tertiary · danger · ghost · link">
+          <Demo title="Button" note="Six variants, from the main call to action to a quiet text link.">
             <div className="flex flex-col gap-5">
               <div className="flex flex-wrap items-center gap-3">
                 <Button variant="primary">Primary</Button>
@@ -232,7 +284,7 @@ export function ComponentLibrary() {
             </div>
           </Demo>
 
-          <Demo title="Icon button" note="ghost / secondary / primary · requires aria-label">
+          <Demo title="Icon button" note="An icon-only button. Always give it an aria-label so screen readers can name it.">
             <Field label="Ghost">
               <IconButton aria-label="Notifications" variant="ghost">
                 <Bell className="h-5 w-5" />
@@ -250,7 +302,7 @@ export function ComponentLibrary() {
             </Field>
           </Demo>
 
-          <Demo title="Button group" note="Joined related actions">
+          <Demo title="Button group" note="Related actions joined into one control.">
             <ButtonGroup>
               <Button variant="ghost" size="sm">Day</Button>
               <Button variant="ghost" size="sm">Week</Button>
@@ -258,7 +310,7 @@ export function ComponentLibrary() {
             </ButtonGroup>
           </Demo>
 
-          <Demo title="Segmented control" note="Compact single-select (radiogroup)">
+          <Demo title="Segmented control" note="Pick one option from a short set. Works like a radio group.">
             <SegmentedControl
               aria-label="Range"
               value={seg}
@@ -271,7 +323,7 @@ export function ComponentLibrary() {
             />
           </Demo>
 
-          <Demo title="Menu (dropdown)" note="@radix-ui/react-dropdown-menu">
+          <Demo title="Menu (dropdown)" note="A list of actions behind one button. Arrow keys move through it.">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="secondary" size="sm">Actions</Button>
@@ -292,7 +344,7 @@ export function ComponentLibrary() {
             </DropdownMenu>
           </Demo>
 
-          <Demo title="Toolbar" note="@radix-ui/react-toolbar · roving focus">
+          <Demo title="Toolbar" note="A row of tools. Tab enters it once; arrow keys move between tools.">
             <Toolbar aria-label="Formatting">
               <ToolbarButton aria-label="Bold"><Bold className="h-4 w-4" /></ToolbarButton>
               <ToolbarButton aria-label="Italic"><Italic className="h-4 w-4" /></ToolbarButton>
@@ -306,7 +358,7 @@ export function ComponentLibrary() {
 
         {/* ---------------- FORM CONTROLS ---------------- */}
         <Category title="Input & form controls">
-          <Demo title="Text input" note="border-border-default · focus-ring · aria-invalid:border-feedback-error">
+          <Demo title="Text input" note="Default, focus, error and disabled states. The error look comes from aria-invalid.">
             <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <Label htmlFor="ds-input-default">Default</Label>
@@ -327,11 +379,11 @@ export function ComponentLibrary() {
             </div>
           </Demo>
 
-          <Demo title="Textarea">
+          <Demo title="Textarea" note="For longer answers that run over several lines.">
             <Textarea placeholder="Write a message…" className="w-full max-w-md" />
           </Demo>
 
-          <Demo title="Form field" note="label + hint + error + required">
+          <Demo title="Form field" note="Ties a label, hint and error message to any control.">
             <FormField label="Work email" hint="Used only for role inquiries." required className="w-64">
               {(p) => <Input placeholder="you@company.com" {...p} />}
             </FormField>
@@ -340,11 +392,11 @@ export function ComponentLibrary() {
             </FormField>
           </Demo>
 
-          <Demo title="Search field">
+          <Demo title="Search field" note="A text field with a search icon.">
             <SearchField placeholder="Search…" className="w-64" />
           </Demo>
 
-          <Demo title="Select" note="@radix-ui/react-select">
+          <Demo title="Select" note="Pick one option from a list, by mouse, keyboard or screen reader.">
             <FormField label="Design tool" className="w-56">
               {(p) => (
                 <Select defaultValue="figma">
@@ -361,13 +413,13 @@ export function ComponentLibrary() {
             </FormField>
           </Demo>
 
-          <Demo title="Combobox / Autocomplete" note="Radix Popover + cmdk">
+          <Demo title="Combobox / Autocomplete" note="Type to filter a long list, then pick one.">
             <FormField label="Tool" className="w-64">
               {(p) => <Combobox {...p} options={TOOLS} value={combo} onValueChange={setCombo} placeholder="Select a tool" />}
             </FormField>
           </Demo>
 
-          <Demo title="Checkbox · Radio · Switch">
+          <Demo title="Checkbox · Radio · Switch" note="Checkbox for many choices, radio for one, switch for on/off settings.">
             <Field label="Checkbox">
               <div className="flex items-center gap-3">
                 <Checkbox aria-label="Unchecked" />
@@ -390,22 +442,22 @@ export function ComponentLibrary() {
             </Field>
           </Demo>
 
-          <Demo title="Slider" note="@radix-ui/react-slider">
+          <Demo title="Slider" note="Choose a value on a range by dragging or with the arrow keys.">
             <Slider defaultValue={[40]} max={100} step={1} className="w-64" />
           </Demo>
 
-          <Demo title="Date picker" note="react-day-picker in a Popover">
+          <Demo title="Date picker" note="A calendar in a popover for picking one date.">
             <DatePicker value={date} onChange={setDate} />
           </Demo>
 
-          <Demo title="File upload" note="Click or drag & drop">
+          <Demo title="File upload" note="Click to browse, or drop files onto it.">
             <FileUpload className="w-full max-w-md" multiple />
           </Demo>
         </Category>
 
         {/* ---------------- NAVIGATION ---------------- */}
         <Category title="Navigation">
-          <Demo title="Nav link" note="text-text-secondary → text-action-primary (active) · aria-current">
+          <Demo title="Nav link" note="Shows which page you're on, to sighted and screen-reader users alike.">
             <div className="flex flex-wrap items-center gap-6">
               <span className="text-body-sm font-medium text-text-secondary">Default</span>
               <span className="text-body-sm font-medium text-text-primary">Hover</span>
@@ -413,7 +465,7 @@ export function ComponentLibrary() {
             </div>
           </Demo>
 
-          <Demo title="Tabs" note="@radix-ui/react-tabs">
+          <Demo title="Tabs" note="Switch between related panels without leaving the page.">
             <Tabs defaultValue="overview" className="w-full max-w-md">
               <TabsList>
                 <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -426,19 +478,19 @@ export function ComponentLibrary() {
             </Tabs>
           </Demo>
 
-          <Demo title="Breadcrumb">
+          <Demo title="Breadcrumb" note="Shows where a page sits, with links back up.">
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies" }, { label: "Extractly — Document AI" }]} />
           </Demo>
 
-          <Demo title="Pagination">
+          <Demo title="Pagination" note="Move through a long list one page at a time.">
             <Pagination page={page} pageCount={5} onPageChange={setPage} />
           </Demo>
 
-          <Demo title="Stepper">
+          <Demo title="Stepper" note="Shows progress through a task with several steps.">
             <Stepper steps={[{ label: "Account" }, { label: "Profile" }, { label: "Review" }]} current={1} />
           </Demo>
 
-          <Demo title="Side nav" note="Highlights the current route">
+          <Demo title="Side nav" note="Vertical navigation that highlights the current page.">
             <SideNav
               items={[
                 { label: "Home", href: "/", icon: Home },
@@ -449,7 +501,7 @@ export function ComponentLibrary() {
             />
           </Demo>
 
-          <Demo title="Link list">
+          <Demo title="Link list" note="A list of links, each with a short description.">
             <LinkList
               className="w-full max-w-md"
               items={[
@@ -463,7 +515,7 @@ export function ComponentLibrary() {
 
         {/* ---------------- FEEDBACK & STATUS ---------------- */}
         <Category title="Feedback & status">
-          <Demo title="Inline alert" note="role=alert · feedback surface + icon per status">
+          <Demo title="Inline alert" note="A message inside the page, with its own colour and icon for each status.">
             <div className="flex w-full max-w-lg flex-col gap-3">
               <Alert variant="info" title="Heads up">This is an informational message.</Alert>
               <Alert variant="success" title="Saved">Your changes were saved.</Alert>
@@ -472,7 +524,7 @@ export function ComponentLibrary() {
             </div>
           </Demo>
 
-          <Demo title="Banner" note="Full-width contextual message">
+          <Demo title="Banner" note="A full-width message across a section, with an optional action.">
             <div className="w-full max-w-xl overflow-hidden rounded-card">
               <Banner variant="info" action={<Button size="sm" variant="tertiary">Review</Button>}>
                 A new design token release is available.
@@ -480,11 +532,11 @@ export function ComponentLibrary() {
             </div>
           </Demo>
 
-          <Demo title="Toast / Snackbar" note="@radix-ui/react-toast · Toaster mounted app-wide">
+          <Demo title="Toast / Snackbar" note="A brief message in the corner that goes away on its own.">
             <ToastDemo />
           </Demo>
 
-          <Demo title="Progress · Spinner · Skeleton">
+          <Demo title="Progress · Spinner · Skeleton" note="Three ways to show that something is loading.">
             <Field label="Progress (60%)">
               <Progress value={60} label="Upload progress" className="w-56" />
             </Field>
@@ -500,7 +552,7 @@ export function ComponentLibrary() {
             </Field>
           </Demo>
 
-          <Demo title="Empty state">
+          <Demo title="Empty state" note="What to show when there's nothing here yet, and what to do next.">
             <EmptyState
               className="w-full max-w-md"
               icon={<Inbox className="h-6 w-6" />}
@@ -510,7 +562,7 @@ export function ComponentLibrary() {
             />
           </Demo>
 
-          <Demo title="Badge" note="Status label (distinct from Tag)">
+          <Demo title="Badge" note="A short status label. For categories, use Tag.">
             <div className="flex flex-wrap items-center gap-2">
               <Badge>Neutral</Badge>
               <Badge variant="accent">Accent</Badge>
@@ -520,7 +572,7 @@ export function ComponentLibrary() {
             </div>
           </Demo>
 
-          <Demo title="Tooltip" note="@radix-ui/react-tooltip">
+          <Demo title="Tooltip" note="A short hint that appears on hover or keyboard focus.">
             <Tooltip content="More options">
               <IconButton aria-label="More options" variant="secondary">
                 <MoreHorizontal className="h-5 w-5" />
@@ -528,7 +580,7 @@ export function ComponentLibrary() {
             </Tooltip>
           </Demo>
 
-          <Demo title="Dialog / Modal" note="@radix-ui/react-dialog · patterns · sizes · scrolling body">
+          <Demo title="Dialog / Modal" note="Focused tasks and confirmations in several sizes. Focus stays inside until it closes.">
             <div className="flex flex-wrap gap-3">
               {/* Informational */}
               <Dialog>
@@ -682,7 +734,7 @@ export function ComponentLibrary() {
 
         {/* ---------------- CONTENT & LAYOUT ---------------- */}
         <Category title="Content & layout">
-          <Demo title="Card" note="bg-background-surface · border-border-default · shadow-raised → shadow-overlay">
+          <Demo title="Card" note="A surface for grouping content. It lifts on hover.">
             <div className="grid w-full grid-cols-1 gap-6 sm:max-w-xl sm:grid-cols-2">
               <Card>
                 <CardBody>
@@ -697,7 +749,7 @@ export function ComponentLibrary() {
             </div>
           </Demo>
 
-          <Demo title="Tag" note="bg-background-surface-subtle / bg-action-accent-subtle · text-overline">
+          <Demo title="Tag" note="Labels a category. Filter tags switch on and off.">
             <div className="flex flex-wrap items-center gap-3">
               <Tag variant="neutral">Neutral</Tag>
               <Tag variant="accent">Accent</Tag>
@@ -709,7 +761,7 @@ export function ComponentLibrary() {
 
         {/* ---------------- ICONOGRAPHY ---------------- */}
         <Category title="Iconography">
-          <Demo title="Lucide" note="lucide-react — generic set">
+          <Demo title="Lucide" note="The general-purpose icon set (lucide-react).">
             <div className="flex flex-wrap items-center gap-4 text-text-primary">
               {LUCIDE.map((Icon, i) => (
                 <Icon key={i} className="h-5 w-5" aria-hidden="true" />
@@ -717,7 +769,7 @@ export function ComponentLibrary() {
             </div>
           </Demo>
 
-          <Demo title="Material" note="material-symbols (outlined)">
+          <Demo title="Material" note="Material Symbols, outlined, for icons Lucide doesn't have.">
             <div className="flex flex-wrap items-center gap-4 text-text-primary" style={{ fontSize: 24 }}>
               {MATERIAL.map((n) => (
                 <MaterialIcon key={n} name={n} />

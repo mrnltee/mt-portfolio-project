@@ -9,6 +9,9 @@ import { SpacingSection } from "@/components/design-system/spacing-section";
 import { ComponentLibrary } from "@/components/design-system/component-library";
 import tokenMetadata from "@mt/tokens/metadata";
 import { DesignSystemNav, type SearchToken } from "@/components/design-system/design-system-nav";
+import { overlays } from "@mt/tokens";
+import { COMPONENT_TOC } from "@/components/design-system/component-toc";
+import { DesignSystemOverview } from "@/components/design-system/overview";
 import { DesignSystemTabs } from "@/components/design-system/design-system-tabs";
 import { MtDesignOverview } from "@/components/design-system/mt-design-overview";
 
@@ -19,15 +22,27 @@ export const metadata: Metadata = {
 
 interface MetaToken {
   name: string;
+  path: string[];
   tier?: string;
   type?: string;
   cssVar: string;
 }
+const META_TOKENS = (tokenMetadata as { tokens: MetaToken[] }).tokens;
 
 /** Semantic tokens for the page search. Built here, at build time, so the browser never loads the full metadata file. */
-const SEARCH_TOKENS: SearchToken[] = (tokenMetadata as { tokens: MetaToken[] }).tokens
+const SEARCH_TOKENS: SearchToken[] = META_TOKENS
   .filter((t) => t.tier === "semantic" && t.type)
   .map((t) => ({ name: t.name, cssVar: t.cssVar, type: t.type as string }));
+
+/** The overview's figures, counted from the token metadata and the component list at build time. */
+const STATS = [
+  { value: String(COMPONENT_TOC.reduce((n, c) => n + c.items.length, 0)), label: "Components" },
+  { value: String(SEARCH_TOKENS.length), label: "Semantic tokens" },
+  { value: String(META_TOKENS.filter((t) => t.path[0] === "text" && t.path[2] === "font-size").length), label: "Type roles" },
+  { value: String(overlays.accent.values.length), label: "Accent colours" },
+  { value: "2", label: "Themes, light & dark" },
+  { value: "AA", label: "WCAG contrast, checked every build" },
+];
 
 function PortfolioDesignSystem() {
   return (
@@ -35,7 +50,9 @@ function PortfolioDesignSystem() {
         <DesignSystemNav tokens={SEARCH_TOKENS} />
 
         <div className="min-w-0 space-y-16">
-          <section id="colors" aria-labelledby="colors-heading" className="scroll-mt-32">
+          <DesignSystemOverview stats={STATS} />
+
+          <section id="colors" aria-labelledby="colors-heading" className="scroll-mt-32 border-t border-border-default pt-16">
             <h2 id="colors-heading" className="font-display text-h2 font-bold text-text-primary">
               Color
             </h2>
