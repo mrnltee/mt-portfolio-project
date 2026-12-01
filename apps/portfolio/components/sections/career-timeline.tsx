@@ -11,7 +11,7 @@ function Node({ e }: { e: Employer }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={e.logo} alt="" className="max-h-6 w-auto max-w-full object-contain [filter:brightness(0)_invert(1)]" />
         ) : (
-          <span aria-hidden="true" className="font-display text-body font-semibold lowercase text-text-on-logo-plate">
+          <span aria-hidden="true" className="font-display text-body-sm font-semibold lowercase text-text-on-logo-plate">
             {e.wordmark}
           </span>
         )}
@@ -19,6 +19,7 @@ function Node({ e }: { e: Employer }) {
       <div className="min-w-0">
         <p className="text-body-sm font-medium text-text-primary">{e.name}</p>
         <p className="mt-0.5 text-caption text-text-secondary">{e.role}</p>
+        <p className="mt-0.5 text-caption text-text-tertiary lg:whitespace-nowrap">{e.years}</p>
       </div>
     </div>
   );
