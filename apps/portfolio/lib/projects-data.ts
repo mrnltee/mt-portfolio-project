@@ -21,6 +21,7 @@ const HOR = img("house-of-retrievers-ph");
 const HOR_APP = img("house-of-retrievers-ph-app");
 const AUTOSWEEP = img("autosweep-companion-app");
 const SWIRL = img("coffee-bean-swirl-rewards");
+const EPORTAL = img("e-portal-employee-portal");
 
 /** Full-screen and embed links that open the Swirl Rewards Figma prototype on a given start screen. */
 const swirlProto = (nodeId: string) => {
@@ -594,6 +595,101 @@ export const caseStudies: CaseStudy[] = [
     outcome: {
       summary:
         "The result is a product that feels less like a noticeboard and more like a place to belong. A furparent can find their next reason to participate, keep their own dogs close, and see the care behind each initiative. The app makes the community easier to join while keeping its purpose — good dogs, good people, greater good — in view.",
+    },
+  },
+  {
+    slug: "e-portal-employee-portal",
+    title: "E-Portal — Employee Portal",
+    role: "Designer & Developer",
+    timeframe: "2022",
+    category: "Enterprise SaaS",
+    tools: ["Figma", "MongoDB", "Express", "React", "Node.js"],
+    platforms: ["Web", "Mobile web"],
+    summary:
+      "An in-house employee portal for attendance, leave, claims, reviews and documents, with one request model shared by employees, managers and HR.",
+    coverLabel: "E-Portal home — a ranked \"Needs your attention\" card beside the time clock and profile",
+    cover: `${EPORTAL}/dashboard.png`,
+    tone: 1,
+    featured: false,
+    tint: "green",
+    contribution: [
+      "Scoped the portal with HR around four everyday questions, one each for employees, managers and HR admins.",
+      "Designed the information architecture, the permission matrix and a component library with light and dark modes.",
+      "Designed five end-to-end journeys in Figma: attendance correction, reimbursement, leave, peer review and certificate of employment.",
+      "Built the portal on the MERN stack (MongoDB, Express, React, Node.js).",
+    ],
+    problem: [
+      "In 2022 Actimai ran its people processes on spreadsheets, chat threads and email. A missed time-out, a leave request or a taxi receipt each took a different path, and nobody could see where a request stood.",
+      "Off-the-shelf suites like Workday and Sprout HR do all of this, but they are built and priced for larger companies. Actimai wanted its own portal, sized to how a Philippine team actually works.",
+      "I designed and built it. This case study shows it as E-Portal for MERN Tech, Inc., my own fictional brand. Every person, record and policy value on screen is an example.",
+    ],
+    process: [
+      {
+        heading: "Starting from what needs you today",
+        body: "Home ranks work before information. A magenta-bordered card lists what needs you, each item with one action: correct a missing time-out, add a receipt, start a peer review. Balances, requests and the team calendar come after. The time clock stays on the right and shows whether your face was verified.",
+        imageLabel: "E-Portal employee home with the attention card, time clock and profile summary",
+        image: `${EPORTAL}/dashboard.png`,
+      },
+      {
+        heading: "One request model for everything",
+        body: "Attendance corrections, leave, overtime and claims share one set of statuses: Draft, Submitted, Needs information, Approved, Declined, Withdrawn. Every form keeps the original record, previews the result and names the person it goes to. A missing punch is an Incomplete log, never silently an absence.",
+        imageLabel: "Attendance correction drawer showing the original log, the proposed time-out and the approver",
+        image: `${EPORTAL}/attendance-correction.png`,
+      },
+      {
+        heading: "Approvals that show the impact",
+        body: "Approval is a capability HR grants, not a job title, and nobody approves their own request. The inbox shows a different detail panel for each request type. A leave request shows team coverage for each day, so a manager can see who is still available before deciding.",
+        imageLabel: "Manager approvals inbox with a leave request and its team coverage grid",
+        image: `${EPORTAL}/approvals-leave.png`,
+      },
+      {
+        heading: "Claims that start from the receipt",
+        body: "Employees upload the receipt first. The portal fills in vendor, amount and date, and shows how confident it is in each field. Fields it can't read, like a TIN or invoice number, stay empty and are flagged for review. Approval and payment are separate states, so a claim can't be counted as paid before the money moves.",
+        imageLabel: "Reimbursement review with fields extracted from an uploaded receipt and their confidence",
+        image: `${EPORTAL}/reimbursement-review.png`,
+      },
+      {
+        heading: "Giving HR a control room",
+        body: "The admin console opens on risks rather than settings: documents waiting, uploads to verify, a peer group too small to keep reviews anonymous, a team with no approver. Delegations are visible and time-boxed. Every change is recorded in an audit history.",
+        imageLabel: "HR admin console with waiting work, privacy and routing gaps, and active delegations",
+        image: `${EPORTAL}/hr-console.png`,
+      },
+    ],
+    solution: {
+      body: "E-Portal brings attendance, leave, reimbursements, performance, documents and the company directory into one place. Each role has its own entry point, and every request follows the same model from draft to decision. Employees can see where a request stands, managers can see the effect of a decision, and HR controls who can see and approve each record.",
+      gallery: [
+        {
+          label: "My requests",
+          caption: "Every request in one list, with its status, a timeline and the next step.",
+          image: `${EPORTAL}/my-requests.png`,
+        },
+        {
+          label: "Peer review",
+          caption: "Year-end peer reviews save as drafts. Anonymity is only promised once the group is large enough.",
+          image: `${EPORTAL}/peer-review.png`,
+        },
+        {
+          label: "Org chart",
+          caption: "The directory includes an org chart where large teams collapse. Personnel documents never appear here.",
+          image: `${EPORTAL}/org-chart.png`,
+        },
+        {
+          label: "Mobile time clock",
+          caption: "On a phone, the time clock and the attention list come first, with Time out in the thumb zone.",
+          aspect: "portrait",
+          image: `${EPORTAL}/mobile-time-clock.png`,
+        },
+        {
+          label: "Mobile leave decision",
+          caption: "Managers check team coverage before they approve leave from a phone.",
+          aspect: "portrait",
+          image: `${EPORTAL}/mobile-leave-decision.png`,
+        },
+      ],
+    },
+    outcome: {
+      summary:
+        "E-Portal gave Actimai its own portal instead of a patchwork of spreadsheets and chat threads. Each request has one path and one status, and approvals and audit history are visible. It was also where I learned to design the rules behind the screens: who can see, change or approve each record.",
     },
   },
 ];
