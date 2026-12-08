@@ -1,6 +1,6 @@
 # Handover — for the next AI agent (any platform)
 
-Written 26 Nov 2026 (last updated 27 Nov 2026) so another AI agent (or person) can review this repo and carry on with a
+Written 26 Nov 2026 (last updated 8 Dec 2026) so another AI agent (or person) can review this repo and carry on with a
 **refactor**. The owner is a product designer; work with them through plain-language summaries
 and screenshots, not only diffs.
 
@@ -127,6 +127,15 @@ code.** These are what a quick review found, from most to least likely to be wor
 
 ## 7. Recent history (newest first)
 
+- #27 **"View the Figma file" link** on case studies: a new optional `figmaFileUrl` field in `types/project.ts`, rendered
+  in `case-study-template.tsx` beside the website and prototype links. Use it for a Figma design file; `prototypeUrl`
+  always reads "View the Figma prototype". Only the Google Maps PH tolls study sets it. The owner made that file
+  viewable by anyone with the link (8 Dec 2026).
+- #26 **Google Maps PH — Toll Estimates & RFID Readiness** case study (`google-maps-ph-tolls`, Mobile, not featured,
+  placed after Autosweep): an independent concept adding peso toll estimates and Easytrip/Autosweep readiness to Google
+  Maps. Designed May 2025, updated Dec 2026. Copy comes from the Figma file's research page; it states the concept is
+  untested and has no metrics. 17 screenshots at 2x (8 light/dark pairs plus the current Google Maps screen).
+  Separately, the Figma research note was corrected: TPLEX is on Autosweep, not Easytrip (per the TRB RFID list).
 - Per-image **System / Light / Dark switch** on case-study screenshots that have both a light and a dark file
   (cover, Process figures, Solution gallery; the enlarged view follows it). System = the browser/OS colour scheme.
   Files: `lib/image-mode.tsx`, `components/ui/image-mode-toggle.tsx`, `components/ui/themed-image.tsx`,
