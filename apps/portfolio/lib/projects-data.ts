@@ -161,6 +161,7 @@ export const caseStudies: CaseStudy[] = [
       "A concept that adds peso toll estimates to Google Maps in the Philippines, with Easytrip and Autosweep balances checked before you drive.",
     coverLabel: "Route details with an estimated toll card and a toll readiness block, one card per RFID account",
     coverAspect: "portrait",
+    figmaFileUrl: "https://www.figma.com/design/6zJCuPWLImpzy3qkUZxb23/Google-Maps-PH-Tolls-%E2%80%94-Concept-Case-Study?node-id=31-1090",
     cover: `${GMAPS_TOLLS}/route-details-light.png`,
     coverDark: `${GMAPS_TOLLS}/route-details.png`,
     tone: 2,

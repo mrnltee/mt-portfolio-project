@@ -98,7 +98,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                   </div>
                 ))}
               </dl>
-              {(project.websiteUrl || project.prototypeUrl) && (
+              {(project.websiteUrl || project.prototypeUrl || project.figmaFileUrl) && (
                 <div className="flex flex-wrap gap-x-6 gap-y-2">
                   {project.websiteUrl && (
                     <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-1.5 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
@@ -109,6 +109,12 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                   {project.prototypeUrl && (
                     <a href={project.prototypeUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-1.5 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
                       View the Figma prototype <ArrowUpRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  )}
+                  {project.figmaFileUrl && (
+                    <a href={project.figmaFileUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-1.5 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
+                      View the Figma file <ArrowUpRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
                   )}

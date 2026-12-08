@@ -93,6 +93,8 @@ export interface CaseStudy {
   websiteUrl?: string;
   /** Optional Figma file / prototype URL shown in the case-study footer. */
   prototypeUrl?: string;
+  /** Optional Figma design file URL (not a prototype) shown in the case-study footer as "View the Figma file". */
+  figmaFileUrl?: string;
   /** Optional Figma prototype embed URL (embed.figma.com/proto/…). Renders a click-to-load phone frame after the solution. */
   prototypeEmbedUrl?: string;
   /** Optional Android version of the prototype. When set, an iOS / Android switch appears above the embed. */
