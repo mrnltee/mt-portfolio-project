@@ -22,6 +22,7 @@ const HOR_APP = img("house-of-retrievers-ph-app");
 const AUTOSWEEP = img("autosweep-companion-app");
 const SWIRL = img("coffee-bean-swirl-rewards");
 const EPORTAL = img("e-portal-employee-portal");
+const GMAPS_TOLLS = img("google-maps-ph-tolls");
 
 /** Full-screen and embed links that open the Swirl Rewards Figma prototype on a given start screen. */
 const swirlProto = (nodeId: string) => {
@@ -146,6 +147,106 @@ export const caseStudies: CaseStudy[] = [
         { label: "Decisions to complete a reload", value: "7 → 3" },
         { label: "WCAG AA contrast failures", value: "31+ → 0" },
       ],
+    },
+  },
+  {
+    slug: "google-maps-ph-tolls",
+    title: "Google Maps PH — Toll Estimates & RFID Readiness",
+    role: "Product Designer (independent concept)",
+    timeframe: "May 2025 – Dec 2026",
+    category: "Mobile",
+    tools: ["Figma", "Desk research", "Design tokens", "State mapping"],
+    platforms: ["iOS", "Android"],
+    summary:
+      "A concept that adds peso toll estimates to Google Maps in the Philippines, with Easytrip and Autosweep balances checked before you drive.",
+    coverLabel: "Route details with an estimated toll card and a toll readiness block, one card per RFID account",
+    coverAspect: "portrait",
+    cover: `${GMAPS_TOLLS}/route-details-light.png`,
+    coverDark: `${GMAPS_TOLLS}/route-details.png`,
+    tone: 2,
+    featured: false,
+    tint: "blue",
+    contribution: [
+      "Analysed three screenshots of the current Google Maps app, keeping what I observed apart from what I inferred.",
+      "Researched how Philippine tolls are priced and paid: Toll Regulatory Board rate matrices, the Easytrip and Autosweep split, One RFID and reload limits.",
+      "Wrote the calculation rules for totals, per-account shortfalls and reloads, and the cases where a figure must be withheld.",
+      "Designed 31 screens in light and dark across five flows, on shared components and tokens.",
+      "Revisited the concept in December 2026 for One RFID, All Tollways and the 2025–2026 rate changes.",
+    ],
+    problem: [
+      "Plan a drive from Gen. Trias to La Union in Google Maps and it tells you the route has tolls. It doesn't say how much, which RFID account pays for which stretch, or whether either account has enough on it.",
+      "Luzon expressways run on two RFID systems: Easytrip on the MPTC roads and Autosweep on the SMC roads. Finding out means leaving Maps for two apps, checking two balances and reloading in a third, often from the car.",
+      "Google Maps has shown toll prices in other countries since 2022. This concept asks what it would take to bring them to the Philippines with both accounts built in. It is independent and unaffiliated; every peso figure and account is sample data.",
+    ],
+    process: [
+      {
+        heading: "Starting from the screen Maps already has",
+        body: "I worked from three screenshots of the current app and listed what each one shows. Route results and route details both say \"Tolls\" with no amount. That set the first rule: extend the screen, don't invent a new one. The toll card reuses the information row already in the sheet, and account readiness is a list of cards below it.",
+        imageLabel: "The current Google Maps route details: \"This route has tolls.\" with no amount and no account information",
+        aspect: "portrait",
+        image: `${GMAPS_TOLLS}/ref-route-details.png`,
+      },
+      {
+        heading: "Pricing the trip from TRB matrices",
+        body: "Each tolled section is priced from the Toll Regulatory Board's published matrices, for the selected vehicle class and the entry and exit points, and shows the date it was checked. Rates moved several times during this project: SCTEX in September 2025, SLEX and STAR in January 2026, NLEX later that month. So every total says where it came from.",
+        imageLabel: "Toll breakdown with each section, its operator and RFID account, and a subtotal per account",
+        aspect: "portrait",
+        image: `${GMAPS_TOLLS}/toll-breakdown-light.png`,
+        imageDark: `${GMAPS_TOLLS}/toll-breakdown.png`,
+      },
+      {
+        heading: "Two accounts, never one wallet",
+        body: "Totals, shortfalls and reloads are worked out per RFID account, because an Easytrip balance can't pay an Autosweep gantry. \"Autosweep is short ₱500\" is something you can act on; a combined figure isn't. The 2026 update added One RFID, All Tollways, launched in October 2025, as information only: enrolment is opt-in, and two accounts are still the norm.",
+        imageLabel: "Choosing which account to link, with the roads each provider covers and a note on One RFID",
+        aspect: "portrait",
+        image: `${GMAPS_TOLLS}/choose-provider-light.png`,
+        imageDark: `${GMAPS_TOLLS}/choose-provider.png`,
+      },
+      {
+        heading: "Unknown is not zero",
+        body: "A balance that fails to load, or is too old to trust, shows as unknown with its age, and Maps doesn't claim you're ready. The same rule covers money in transit. A reload that's paid but not yet credited by the provider is never added to the usable balance, because a gantry only sees what the provider has confirmed.",
+        imageLabel: "Toll readiness with one stale balance and one provider not responding, shown as unknown rather than zero",
+        aspect: "portrait",
+        image: `${GMAPS_TOLLS}/stale-balance-light.png`,
+        imageDark: `${GMAPS_TOLLS}/stale-balance.png`,
+      },
+    ],
+    solution: {
+      body: "Thirty-one screens in light and dark across five flows: route planning, account linking, balances and route changes, reload, and navigation. Each state that could mislead has its own screen, from a partial rate to a provider outage, a pending credit or a reroute mid-trip. Driving is never blocked: a shortfall gets a plain warning and a one-tap reload, and Start stays available.",
+      gallery: [
+        {
+          label: "Route results",
+          caption: "The bare \"Tolls\" label gains a peso estimate on the route row and on each route callout, so routes compare on cost as well as time.",
+          aspect: "portrait",
+          image: `${GMAPS_TOLLS}/route-results-light.png`,
+          imageDark: `${GMAPS_TOLLS}/route-results.png`,
+        },
+        {
+          label: "Paid, waiting for the provider",
+          caption: "The pending credit sits on its own line and isn't counted as usable until Autosweep confirms it.",
+          aspect: "portrait",
+          image: `${GMAPS_TOLLS}/reload-pending-light.png`,
+          imageDark: `${GMAPS_TOLLS}/reload-pending.png`,
+        },
+        {
+          label: "Partial estimate",
+          caption: "A section with no verified rate is named, and the total becomes \"at least\" a figure rather than a guess.",
+          aspect: "portrait",
+          image: `${GMAPS_TOLLS}/data-incomplete-light.png`,
+          imageDark: `${GMAPS_TOLLS}/data-incomplete.png`,
+        },
+        {
+          label: "Start anyway",
+          caption: "Starting with a shortfall names the plazas affected and offers a reload, then stays quiet once navigation begins.",
+          aspect: "portrait",
+          image: `${GMAPS_TOLLS}/start-shortfall-light.png`,
+          imageDark: `${GMAPS_TOLLS}/start-shortfall.png`,
+        },
+      ],
+    },
+    outcome: {
+      summary:
+        "This is an untested concept, and the research says so: no interviews or analytics were run. Maps already knows a route has tolls, so the estimate is mainly a data question. Reading balances and reloading inside Maps would need agreements with MPTC and SMC, as no public API was found. Without them, a fallback still works: show the estimate, then hand off to the provider's app.",
     },
   },
   {
