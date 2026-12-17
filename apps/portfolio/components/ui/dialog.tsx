@@ -16,7 +16,7 @@ export const DialogContent = forwardRef<
   ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-dialog data-[state=open]:opacity-100" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-overlay-scrim backdrop-blur-dialog data-[state=open]:opacity-100" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(

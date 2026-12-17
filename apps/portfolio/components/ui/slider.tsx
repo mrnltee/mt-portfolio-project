@@ -19,7 +19,7 @@ export const Slider = forwardRef<
     </SliderPrimitive.Track>
     <SliderPrimitive.Thumb
       aria-label="Value"
-      className="focus-ring block h-200 w-200 rounded-pill border-2 border-action-primary bg-background-surface shadow-raised disabled:pointer-events-none"
+      className="focus-ring block h-200 w-200 rounded-pill border-strong border-action-primary bg-background-surface shadow-raised disabled:pointer-events-none"
     />
   </SliderPrimitive.Root>
 ));

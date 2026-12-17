@@ -87,7 +87,7 @@ function PortfolioDesignSystem() {
               The component library this site runs on — grouped by category, each built on the same tokens and
               live-rendered from its real source file. Open a component’s Code tab to copy or download its example, or
               edit it live in the{" "}
-              <Link href="/design-system/sandbox" className="focus-ring rounded-control font-medium text-text-link underline underline-offset-2">
+              <Link href="/design-system/sandbox" className="focus-ring rounded-control font-medium text-text-link underline underline-offset-25">
                 sandbox
               </Link>
               .

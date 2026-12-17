@@ -45,7 +45,7 @@ export function SpacingSection() {
         <div className="mt-300 grid grid-cols-2 gap-300 sm:grid-cols-3 lg:grid-cols-6">
           {radius.map((r) => (
             <div key={r.name} className="flex flex-col items-center gap-100">
-              <div className="h-800 w-800 border-2 border-action-primary bg-action-accent-subtle" style={{ borderRadius: r.values["a-light"] }} aria-hidden="true" />
+              <div className="h-800 w-800 border-strong border-action-primary bg-action-accent-subtle" style={{ borderRadius: r.values["a-light"] }} aria-hidden="true" />
               <span className="font-mono text-caption text-text-secondary">radius-{r.path[2]}</span>
               <span className="text-caption text-text-secondary">{r.values["a-light"]}</span>
             </div>

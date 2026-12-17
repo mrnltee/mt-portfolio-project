@@ -21,11 +21,11 @@ export default function HowThisWasBuiltPage() {
           <p>
             It then grew well past that original prompt. The design tokens were pulled out of the app into a
             standalone, multi-brand token library, authored in the{" "}
-            <a href="https://www.designtokens.org" className="focus-ring rounded underline decoration-border-strong underline-offset-2 hover:text-text-primary" target="_blank" rel="noreferrer">DTCG</a>{" "}
+            <a href="https://www.designtokens.org" className="focus-ring rounded-inline underline decoration-border-strong underline-offset-25 hover:text-text-primary" target="_blank" rel="noreferrer">DTCG</a>{" "}
             standard, shared through an{" "}
-            <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>{" "}
+            <code className="rounded-inline bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>{" "}
             package in a monorepo, and projected back into Figma. That makes the{" "}
-            <a href="/design-system" className="focus-ring rounded underline decoration-border-strong underline-offset-2 hover:text-text-primary">design-system</a>{" "}
+            <a href="/design-system" className="focus-ring rounded-inline underline decoration-border-strong underline-offset-25 hover:text-text-primary">design-system</a>{" "}
             page generate straight from a single source of truth. From there I built a full component library:
             buttons, form controls, navigation, feedback, and interactive pieces like a combobox, date picker,
             and toasts on Radix, plus an interactive 3D brand mark and a subtle honeycomb backdrop. Everything

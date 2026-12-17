@@ -294,7 +294,7 @@ function Sidebar({ active, onOpenSearch }: { active: string; onOpenSearch: () =>
         data-section={id}
         aria-current={isActive ? "location" : undefined}
         className={cn(
-          "focus-ring -ml-px block border-l-2 py-50 pl-150 text-body-sm transition-colors duration-fast",
+          "focus-ring -ml-px block border-l-strong py-50 pl-150 text-body-sm transition-colors duration-fast",
           isActive
             ? "border-action-primary font-medium text-text-primary"
             : "border-transparent text-text-secondary hover:border-border-strong hover:text-text-primary",
@@ -364,7 +364,7 @@ function MobileBar({ active, onOpen }: { active: string; onOpen: () => void }) {
   const section = SECTIONS.find((s) => s.id === active);
   const where = section?.category && section.category !== section.label ? `${section.category} · ${section.label}` : section?.label;
   return (
-    <div className="sticky top-800 z-30 -mx-250 mb-400 border-b border-border-default bg-background-canvas/90 px-250 py-100 backdrop-blur-xl sm:-mx-400 sm:px-400 lg:hidden">
+    <div className="sticky top-800 z-30 -mx-250 mb-400 border-b border-border-default bg-background-canvas/90 px-250 py-100 backdrop-blur-chrome sm:-mx-400 sm:px-400 lg:hidden">
       <button
         type="button"
         onClick={onOpen}

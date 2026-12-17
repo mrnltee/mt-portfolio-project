@@ -42,7 +42,7 @@ export function FigmaPageZoom({
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-150 right-150 inline-flex items-center gap-75 rounded-pill border border-border-default bg-background-surface/90 px-125 py-50 text-caption text-text-primary shadow-raised backdrop-blur"
+            className="absolute bottom-150 right-150 inline-flex items-center gap-75 rounded-pill border border-border-default bg-background-surface/90 px-125 py-50 text-caption text-text-primary shadow-raised backdrop-blur-control"
           >
             <Maximize2 className="h-175 w-175" />
             Open page

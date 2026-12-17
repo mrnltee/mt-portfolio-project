@@ -62,7 +62,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-background-canvas/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border-subtle bg-background-canvas/90 backdrop-blur-chrome">
       <Container className="flex h-800 items-center justify-between gap-150">
         <Link href="/" className="focus-ring shrink-0 rounded-field font-display text-h4 font-bold text-text-primary">
           Mernel Tusoy

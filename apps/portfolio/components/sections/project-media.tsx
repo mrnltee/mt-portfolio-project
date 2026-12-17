@@ -81,7 +81,7 @@ export function MediaPanel({ tint = "neutral", label, className, children }: { t
     <div className={cn("relative flex items-center justify-center overflow-hidden", TINT[tint], className)}>
       {/* Inside an ImageModeScope the label leaves room for the theme switch on the right (and truncates). */}
       {label ? (
-        <div className="absolute left-200 top-200 z-10 flex max-w-[calc(100%-theme(spacing.400))] group-data-[image-mode]/image-mode:max-w-[calc(100%-9.5rem)]">
+        <div className="absolute left-200 top-200 z-10 flex max-w-[calc(100%-theme(spacing.400))] group-data-[image-mode]/image-mode:max-w-[calc(100%-var(--mt-layout-offset-image-mode-toggle))]">
           {label}
         </div>
       ) : null}

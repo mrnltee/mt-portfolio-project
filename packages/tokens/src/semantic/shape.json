@@ -20,6 +20,14 @@
       },
       "pill": {
         "$value": "{brand.radius.full}"
+      },
+      "inline": {
+        "$value": "{radius.sm}",
+        "$description": "Inline chips and text links: inline code, focus outline on links in running text (4px on every brand)."
+      },
+      "mark": {
+        "$value": "{radius.xs}",
+        "$description": "Small square marks, such as the dot in a frame label (2px)."
       }
     },
     "border-width": {
@@ -36,6 +44,10 @@
       "control": {
         "$value": "{border-width.200}",
         "$description": "Checkbox and radio outline (1.5px)."
+      },
+      "accent": {
+        "$value": "{border-width.400}",
+        "$description": "Accent bar on one edge of a callout or toast (4px)."
       }
     }
   }

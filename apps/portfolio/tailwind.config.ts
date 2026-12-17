@@ -20,7 +20,39 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  // Tokens only. These keys REPLACE Tailwind's built-in scales, so p-6, w-64, max-w-2xl, text-sm,
+  // rounded-lg, shadow-md, border-2 or bg-black/50 no longer compile; the preset's `extend` adds the
+  // @mt token steps back (p-300, max-w-measure, text-body, rounded-card, border-strong…). What stays
+  // are keywords that are not design values: 0, auto, full, screen, fit/min/max and fractions
+  // (w-1/2), which width/height/inset define on their own. Durations and easing are untouched until
+  // the motion step. A missing value is a token proposal in packages/tokens/src, never a literal here.
   theme: {
+    // `px` is the default hairline token, so -mb-px / -ml-px overlaps match the border they overlap.
+    spacing: ({ theme }) => ({ px: theme("borderWidth.default") }),
+    maxWidth: ({ theme }) => ({
+      none: "none",
+      full: "100%",
+      min: "min-content",
+      max: "max-content",
+      fit: "fit-content",
+      // Numeric space steps only: the token scale's t-shirt keys (xs…3xl) would turn a familiar
+      // max-w-2xl into a small spacing value instead of failing.
+      ...Object.fromEntries(Object.entries(theme("spacing") ?? {}).filter(([k]) => /^\d+$/.test(k))),
+    }),
+    fontSize: {},
+    borderRadius: { none: "0px" },
+    borderWidth: { 0: "0px" },
+    boxShadow: { none: "none" },
+    blur: { none: "0" },
+    backdropBlur: { none: "0" },
+    // `ring` draws with the same width scale as `border` (ring = the default hairline).
+    ringWidth: ({ theme }) => theme("borderWidth") ?? {},
+    // Underline offsets are small space steps: underline-offset-25 (2px), underline-offset-50 (4px).
+    textUnderlineOffset: ({ theme }) => ({
+      auto: "auto",
+      ...Object.fromEntries(Object.entries(theme("spacing") ?? {}).filter(([k]) => /^\d+$/.test(k))),
+    }),
+    colors: { inherit: "inherit", current: "currentColor", transparent: "transparent" },
     extend: {
       fontFamily,
       // Tailwind's default aria variants omit `invalid`; enable it so

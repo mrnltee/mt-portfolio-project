@@ -42,7 +42,7 @@ export function Toaster({ children }: { children: ReactNode }) {
               if (!open) setToasts((prev) => prev.filter((x) => x.id !== t.id));
             }}
             className={cn(
-              "flex items-start gap-150 rounded-card border border-l-4 bg-background-surface p-200 shadow-overlay",
+              "flex items-start gap-150 rounded-card border border-l-accent bg-background-surface p-200 shadow-overlay",
               BORDER[t.variant ?? "default"],
             )}
           >
@@ -52,7 +52,7 @@ export function Toaster({ children }: { children: ReactNode }) {
                 <ToastPrimitive.Description className="text-body-sm text-text-secondary">{t.description}</ToastPrimitive.Description>
               )}
             </div>
-            <ToastPrimitive.Close aria-label="Dismiss" className="focus-ring rounded text-text-tertiary hover:text-text-primary">
+            <ToastPrimitive.Close aria-label="Dismiss" className="focus-ring rounded-inline text-text-tertiary hover:text-text-primary">
               <X className="size-icon-sm" />
             </ToastPrimitive.Close>
           </ToastPrimitive.Root>

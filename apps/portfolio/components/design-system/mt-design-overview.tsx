@@ -182,7 +182,7 @@ export function MtDesignOverview() {
           </h3>
           <p className="mt-150 text-body text-text-secondary">
             The same components, dressed by a different brand, theme or accent. Switch them below: this is live
-            output from <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>,
+            output from <code className="rounded-inline bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>,
             not a mock-up.
           </p>
         </div>

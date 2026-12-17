@@ -18,7 +18,7 @@ export const buttonVariants = cva(
         tertiary: "bg-action-accent-subtle text-action-on-accent-subtle hover:bg-action-accent-subtle/70",
         danger: "bg-action-destructive text-action-on-destructive hover:bg-action-destructive-hover",
         ghost: "text-text-primary hover:bg-background-surface-subtle",
-        link: "text-action-primary underline-offset-4 hover:underline p-0 h-auto",
+        link: "text-action-primary underline-offset-50 hover:underline p-0 h-auto",
         /** Secondary action on background-inverse (the contact band). */
         "on-dark": "border border-text-inverse/40 bg-transparent text-text-inverse hover:bg-text-inverse/10",
       },

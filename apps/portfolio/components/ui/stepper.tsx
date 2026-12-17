@@ -20,7 +20,7 @@ export function Stepper({ steps, current, className }: { steps: Step[]; current:
                 className={cn(
                   "grid h-350 w-350 shrink-0 place-items-center rounded-pill text-caption font-semibold",
                   state === "complete" && "bg-action-primary text-action-on-primary",
-                  state === "current" && "border-2 border-action-primary text-action-primary",
+                  state === "current" && "border-strong border-action-primary text-action-primary",
                   state === "upcoming" && "border border-border-strong text-text-tertiary",
                 )}
               >

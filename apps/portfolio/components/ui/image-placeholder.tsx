@@ -98,7 +98,7 @@ export function ImagePlaceholder({
       role="img"
       aria-label={`Placeholder image: ${label}`}
       className={cn(
-        "flex items-center justify-center rounded-card border-2 border-dashed border-border-strong bg-gradient-to-br p-300 text-center",
+        "flex items-center justify-center rounded-card border-strong border-dashed border-border-strong bg-gradient-to-br p-300 text-center",
         ASPECT[aspect],
         TONE[tone],
         className

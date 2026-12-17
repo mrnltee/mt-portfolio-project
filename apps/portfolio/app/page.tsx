@@ -26,7 +26,7 @@ export default function Home() {
                 Three projects, from problem to shipped
               </h2>
             </div>
-            <Link href="/case-studies" className="focus-ring inline-flex shrink-0 items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
+            <Link href="/case-studies" className="focus-ring inline-flex shrink-0 items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-50 hover:underline">
               See all {caseStudies.length} projects <ArrowRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
             </Link>
           </div>

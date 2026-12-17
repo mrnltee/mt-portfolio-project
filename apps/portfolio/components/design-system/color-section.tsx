@@ -55,7 +55,7 @@ export function ColorSection() {
       <div>
         <p className="max-w-measure text-body text-text-secondary">
           Colors follow the <strong className="text-text-primary">Primitive → Brand → Semantic</strong> architecture from{" "}
-          <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>. Primitives
+          <code className="rounded-inline bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>. Primitives
           are the raw ramps; semantic tokens map a role to a brand/primitive value per theme, so the same token resolves
           differently in light and dark. Toggle the theme switcher to see the semantic swatches update live.{" "}
           <strong className="text-text-primary">Click any swatch or value to copy it.</strong>
@@ -72,9 +72,9 @@ export function ColorSection() {
         <h3 className="font-display text-h4 font-semibold text-text-primary">Semantic tokens</h3>
         <p className="mt-100 max-w-measure text-body-sm text-text-secondary">
           Swatches render via{" "}
-          <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">var(--mt-color-*)</code> —
+          <code className="rounded-inline bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">var(--mt-color-*)</code> —
           live-updating with the theme toggle. Light / dark values and the brand/primitive each token references come from{" "}
-          <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens/metadata</code>.
+          <code className="rounded-inline bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens/metadata</code>.
         </p>
         <div className="mt-300 overflow-x-auto">
           <table className="w-full min-w-table border-collapse text-left text-body-sm">

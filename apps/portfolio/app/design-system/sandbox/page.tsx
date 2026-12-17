@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function SandboxPage() {
   return (
-    <Container className="max-w-screen-2xl py-400 sm:py-500">
+    <Container className="max-w-container-wide py-400 sm:py-500">
       <Breadcrumb items={[{ label: "Design system", href: "/design-system" }, { label: "Sandbox" }]} />
       <div className="mb-300 mt-200 max-w-measure-wide">
         <h1 className="font-display text-h2 font-bold text-text-primary">Component sandbox</h1>

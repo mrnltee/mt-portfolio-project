@@ -51,7 +51,7 @@ export function ZoomableImage({
           {/* Affordance: visible at rest (touch has no hover), quiet until hover/focus. */}
           <span
             aria-hidden="true"
-            className="absolute bottom-150 right-150 inline-flex items-center gap-75 rounded-pill border border-border-default bg-background-surface/90 px-125 py-50 text-caption text-text-primary shadow-raised backdrop-blur transition-colors duration-normal group-hover:bg-background-surface group-focus-visible:bg-background-surface"
+            className="absolute bottom-150 right-150 inline-flex items-center gap-75 rounded-pill border border-border-default bg-background-surface/90 px-125 py-50 text-caption text-text-primary shadow-raised backdrop-blur-control transition-colors duration-normal group-hover:bg-background-surface group-focus-visible:bg-background-surface"
           >
             <Maximize2 className="h-175 w-175" />
             Enlarge

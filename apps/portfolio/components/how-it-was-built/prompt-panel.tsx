@@ -21,7 +21,7 @@ function renderLine(line: string, key: number) {
       {parts.map((part, i) => {
         if (part.startsWith("`") && part.endsWith("`")) {
           return (
-            <code key={i} className="rounded bg-background-surface-subtle px-50 py-25 text-action-primary">
+            <code key={i} className="rounded-inline bg-background-surface-subtle px-50 py-25 text-action-primary">
               {part.slice(1, -1)}
             </code>
           );

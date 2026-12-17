@@ -28,7 +28,7 @@ export function ContactBand({ className, headingLevel = "h2" }: { className?: st
             </p>
           </div>
           <div className="flex flex-col gap-200 lg:items-end">
-            <a href={`mailto:${EMAIL}`} className="focus-ring inline-flex items-center gap-125 rounded-field font-display text-h4 font-semibold text-text-inverse underline-offset-4 hover:underline">
+            <a href={`mailto:${EMAIL}`} className="focus-ring inline-flex items-center gap-125 rounded-field font-display text-h4 font-semibold text-text-inverse underline-offset-50 hover:underline">
               <Mail className="h-icon-md w-icon-md" aria-hidden="true" />
               {EMAIL}
             </a>

@@ -26,7 +26,7 @@ export const TabsTrigger = forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "focus-ring -mb-px inline-flex items-center border-b-2 border-transparent px-150 py-100 text-body-sm font-medium text-text-secondary transition-colors hover:text-text-primary",
+      "focus-ring -mb-px inline-flex items-center border-b-strong border-transparent px-150 py-100 text-body-sm font-medium text-text-secondary transition-colors hover:text-text-primary",
       "data-[state=active]:border-action-primary data-[state=active]:text-text-primary",
       "disabled:pointer-events-none disabled:opacity-40",
       className,

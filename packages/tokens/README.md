@@ -123,6 +123,10 @@ import { tokens } from '@mt/tokens'; // tokens.color.action.primary === 'var(--m
 - **Layout and size utilities** come from `semantic/layout.json` (measure, container, column, row, panel, media)
   and from component tokens whose name holds a size property: `dialog.max-width` → `max-w-dialog`,
   `code-block.max-height-tall` → `max-h-code-block-tall`. Columns emit `grid-cols-<name>-start|end`.
+- **Borders:** `shape.border-width.default` is also the preset's `DEFAULT`, so plain `border`, `border-b` and
+  `divide-y` draw the token hairline. tw-merge groups include the per-side widths (`border-l-accent`).
+- **Units outside DTCG:** a `number` token with `$extensions["org.mt"].cssUnit` (e.g. `ch` for
+  `layout.measure.prose`) emits that unit.
 - **Advanced:** `@mt/tokens/permutations/css/<name>.css` and `/permutations/figma/<name>.json`
   expose the fully-resolved per-permutation files (for static single-brand builds / Figma).
 

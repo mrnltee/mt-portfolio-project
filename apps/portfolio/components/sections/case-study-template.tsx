@@ -16,7 +16,7 @@ import type { CaseStudy } from "@/types/project";
 /** Minimal shape needed to link to a neighbouring case study. */
 type CaseStudyLink = Pick<CaseStudy, "slug" | "title">;
 
-const PROSE = "max-w-[68ch]";
+const PROSE = "max-w-measure-prose";
 const eyebrow = "text-overline uppercase text-text-link";
 const h2 = "mt-100 font-display text-h2 font-bold text-text-primary";
 
@@ -70,7 +70,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                 <Tag>{project.timeframe}</Tag>
               </div>
               <h1 className="text-balance font-display text-h1 font-bold text-text-primary">{project.title}</h1>
-              <p className="max-w-[60ch] text-body-lg text-text-secondary">{project.summary}</p>
+              <p className="max-w-measure-lead text-body-lg text-text-secondary">{project.summary}</p>
             </div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
               {project.cover && (
@@ -101,19 +101,19 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
               {(project.websiteUrl || project.prototypeUrl || project.figmaFileUrl) && (
                 <div className="flex flex-wrap gap-x-300 gap-y-100">
                   {project.websiteUrl && (
-                    <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
+                    <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-50 hover:underline">
                       Visit the live website <ArrowUpRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
                   )}
                   {project.prototypeUrl && (
-                    <a href={project.prototypeUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
+                    <a href={project.prototypeUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-50 hover:underline">
                       View the Figma prototype <ArrowUpRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
                   )}
                   {project.figmaFileUrl && (
-                    <a href={project.figmaFileUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
+                    <a href={project.figmaFileUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-50 hover:underline">
                       View the Figma file <ArrowUpRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>

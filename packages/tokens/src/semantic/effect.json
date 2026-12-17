@@ -5,6 +5,14 @@
       "$type": "dimension",
       "overlay": {
         "$value": "{blur.100}"
+      },
+      "control": {
+        "$value": "{blur.300}",
+        "$description": "Small controls floating over artwork, such as the zoom button (8px)."
+      },
+      "chrome": {
+        "$value": "{blur.600}",
+        "$description": "Sticky bars over scrolling content: site header, design-system section bar (24px)."
       }
     }
   }

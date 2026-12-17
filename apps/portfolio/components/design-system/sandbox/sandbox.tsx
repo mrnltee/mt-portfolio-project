@@ -146,7 +146,7 @@ export function Sandbox() {
       </div>
 
       {/* ---------- Editor | Preview ---------- */}
-      <div className="grid grid-cols-1 gap-200 lg:h-[calc(100dvh-15rem)] lg:min-h-panel-4xl lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-200 lg:h-[calc(100dvh-var(--mt-layout-offset-sandbox-chrome))] lg:min-h-panel-4xl lg:grid-cols-2">
         <section aria-label="Code" className="flex h-docs-editor min-h-0 flex-col overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface lg:h-auto">
           <div className="flex items-center justify-between gap-150 border-b border-border-default px-200 py-125">
             <p className="flex min-w-0 items-center gap-100 font-mono text-caption text-text-secondary">
@@ -246,8 +246,8 @@ export function Sandbox() {
       <div className="flex flex-col gap-100 rounded-card border border-border-default bg-background-surface px-200 py-150 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-body-sm text-text-secondary">
           <span className="font-medium text-text-primary">Component source.</span> Built on the{" "}
-          <code className="rounded bg-background-surface-subtle px-50 text-caption">@mt/tokens</code> Tailwind preset and{" "}
-          <code className="rounded bg-background-surface-subtle px-50 text-caption">cn()</code>.
+          <code className="rounded-inline bg-background-surface-subtle px-50 text-caption">@mt/tokens</code> Tailwind preset and{" "}
+          <code className="rounded-inline bg-background-surface-subtle px-50 text-caption">cn()</code>.
         </p>
         <SourceLinks modules={modules} />
       </div>

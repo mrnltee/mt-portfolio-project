@@ -72,7 +72,7 @@ export function PrototypeEmbed({ platforms, flows = [], title, tint }: { platfor
       <figcaption className="mt-100 flex flex-wrap items-baseline justify-between gap-x-300 gap-y-50">
         <span className="text-caption text-text-tertiary">Tap the dock, tiles, menu items and back buttons. Loads Figma, which may set cookies.</span>
         {link.url && (
-          <a href={link.url} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
+          <a href={link.url} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-50 hover:underline">
             Open {LABEL[current.platform]} full screen <ArrowUpRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>

@@ -21,6 +21,26 @@
           "value": 48,
           "unit": "rem"
         }
+      },
+      "lead": {
+        "$type": "number",
+        "$value": 60,
+        "$description": "Case-study summary under the title. In ch, so it follows the paragraph's own font.",
+        "$extensions": {
+          "org.mt": {
+            "cssUnit": "ch"
+          }
+        }
+      },
+      "prose": {
+        "$type": "number",
+        "$value": 68,
+        "$description": "Case-study body copy. In ch, so it follows the paragraph's own font.",
+        "$extensions": {
+          "org.mt": {
+            "cssUnit": "ch"
+          }
+        }
       }
     },
     "container": {
@@ -36,6 +56,13 @@
           "value": 64,
           "unit": "rem"
         }
+      },
+      "wide": {
+        "$value": {
+          "value": 96,
+          "unit": "rem"
+        },
+        "$description": "Full-width tools such as the component sandbox."
       }
     },
     "column": {
@@ -243,6 +270,23 @@
           "value": 32,
           "unit": "rem"
         }
+      }
+    },
+    "offset": {
+      "$description": "Space other UI takes up, subtracted in calc(): read as var(--mt-layout-offset-*).",
+      "image-mode-toggle": {
+        "$value": {
+          "value": 9.5,
+          "unit": "rem"
+        },
+        "$description": "Room for the image-mode switch on a project image, so the caption stops short of it."
+      },
+      "sandbox-chrome": {
+        "$value": {
+          "value": 15,
+          "unit": "rem"
+        },
+        "$description": "Header, nav and padding above the sandbox panes, so the panes fill the rest of the viewport."
       }
     }
   },

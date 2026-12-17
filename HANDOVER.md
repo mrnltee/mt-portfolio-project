@@ -95,9 +95,10 @@ code.** These are what a quick review found, from most to least likely to be wor
    The `CaseStudy` type in `types/project.ts` must stay the contract.
 3. **`components/sections/case-study-template.tsx` (~280 lines)** could be broken into smaller
    section components.
-4. **Bracketed one-off sizes: mostly done (Dec 2026).** Layout, media and component sizes now come from
-   `@mt/tokens` (see the Sizes rule in `apps/portfolio/CLAUDE.md`). Left: the colour `bg-black/50` on the dialog
-   overlay (an `overlay.scrim` token exists). The /design-system demo frames use the `docs` group.
+4. **Hardcoded values: done and enforced (Dec 2026).** Spacing, sizes, radius, borders, shadow, colour and blur
+   come from `@mt/tokens`; `tailwind.config.ts` replaces Tailwind's own scales and `npm run lint` fails on a class
+   that doesn't generate or on a raw value in brackets (see "Tokens only" in `apps/portfolio/CLAUDE.md`). The dialog
+   overlay now uses `overlay.scrim` (slate 50% light, black 70% dark), the one visible change. Next: motion.
 5. **No unused components found (checked Dec 2026).** An earlier note listed `BrandStory`, `CareerTimeline` and
    `LinkList` as possibly unused; all three are in use. `brand-mark.tsx` opens `BrandStoryDialog` (the "Why the box
    is empty" dialog behind the hero box), the About page renders `CareerTimeline`, and `LinkList` is a

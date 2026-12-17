@@ -80,7 +80,7 @@ export default function AboutPage() {
                 src="/mernel-avatar-head.png"
                 alt="Mernel Tusoy"
                 size={88}
-                className="bg-action-accent-subtle ring-1 ring-border-default"
+                className="bg-action-accent-subtle ring ring-border-default"
               />
               <div>
                 <p className="text-overline uppercase text-text-link">About</p>
@@ -149,7 +149,7 @@ export default function AboutPage() {
                   <div>
                     <p className="text-caption text-text-tertiary">{item.meta}</p>
                     <h3 className="mt-50 font-display text-h3 font-semibold text-text-primary">{item.title}</h3>
-                    <p className="mt-150 border-l-2 border-action-primary pl-150 text-body-sm font-semibold text-text-primary">
+                    <p className="mt-150 border-l-strong border-action-primary pl-150 text-body-sm font-semibold text-text-primary">
                       {item.highlight}
                     </p>
                   </div>
@@ -176,7 +176,7 @@ export default function AboutPage() {
         <h2 id="engineers-heading" className={H2}>
           Working with engineers
         </h2>
-        <div className="mt-400 max-w-measure-wide rounded-card border-l-4 border-action-primary bg-background-surface p-300 shadow-surface sm:p-400">
+        <div className="mt-400 max-w-measure-wide rounded-card border-l-accent border-action-primary bg-background-surface p-300 shadow-surface sm:p-400">
           <p className="font-display text-h4 font-semibold text-text-primary">
             A QA engineer I worked with put it better than I would: I&apos;m reliable to work with because when
             something blocks on their end, I adjust.

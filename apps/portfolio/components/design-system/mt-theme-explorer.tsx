@@ -228,7 +228,7 @@ function BrandValue({ kind, value }: { kind: BrandRow["kind"]; value: string }) 
   if (kind === "radius") {
     return (
       <span className="inline-flex items-center gap-100 font-mono text-caption">
-        <span aria-hidden="true" className="h-250 w-400 border-2 border-text-tertiary" style={{ borderRadius: value }} />
+        <span aria-hidden="true" className="h-250 w-400 border-strong border-text-tertiary" style={{ borderRadius: value }} />
         {value}
       </span>
     );

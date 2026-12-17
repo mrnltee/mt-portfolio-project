@@ -7,6 +7,18 @@
         "value": 2,
         "unit": "px"
       }
+    },
+    "300": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "600": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     }
   }
 }

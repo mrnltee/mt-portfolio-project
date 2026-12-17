@@ -13,7 +13,7 @@ export function FrameLabel({ children, className }: { children: string; classNam
         className,
       )}
     >
-      <span className="h-100 w-100 shrink-0 rounded-sm bg-action-primary" />
+      <span className="h-100 w-100 shrink-0 rounded-mark bg-action-primary" />
       <span className="truncate">{children}</span>
     </span>
   );

@@ -6,7 +6,7 @@ const plate = "grid h-700 w-1200 shrink-0 place-items-center rounded-card px-200
 function Node({ e }: { e: Employer }) {
   return (
     <div className="flex items-center gap-200 lg:flex-col lg:gap-150 lg:text-center">
-      <div className={`${plate} bg-background-logo-plate ring-1 ring-border-default`}>
+      <div className={`${plate} bg-background-logo-plate ring ring-border-default`}>
         {e.logo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={e.logo} alt="" className="max-h-logo w-auto max-w-full object-contain [filter:brightness(0)_invert(1)]" />
@@ -41,7 +41,7 @@ export function CareerTimeline() {
         ))}
         <li className="lg:flex-1">
           <div className="flex items-center gap-200 lg:flex-col lg:gap-150 lg:text-center">
-            <div className={`${plate} border-2 border-dashed border-action-primary/50 bg-background-surface`}>
+            <div className={`${plate} border-strong border-dashed border-action-primary/50 bg-background-surface`}>
               <Plus className="h-icon-md w-icon-md text-text-link" aria-hidden="true" />
             </div>
             <div>

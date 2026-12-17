@@ -43,7 +43,7 @@ export function FileUpload({
           handle(e.dataTransfer.files);
         }}
         className={cn(
-          "focus-ring flex w-full flex-col items-center gap-100 rounded-card border-2 border-dashed px-300 py-400 text-center transition-colors",
+          "focus-ring flex w-full flex-col items-center gap-100 rounded-card border-strong border-dashed px-300 py-400 text-center transition-colors",
           dragging ? "border-action-primary bg-action-accent-subtle" : "border-border-default hover:border-border-strong",
         )}
       >

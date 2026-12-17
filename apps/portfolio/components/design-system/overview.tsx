@@ -49,7 +49,7 @@ const MINI: Record<string, ReactNode> = {
   "input-form-controls": <Input placeholder="you@company.com" className="max-w-docs-thumb-md py-75 text-body-sm" tabIndex={-1} />,
   navigation: (
     <div className="flex gap-200 border-b border-border-default text-body-sm font-medium">
-      <span className="-mb-px border-b-2 border-action-primary pb-75 text-text-primary">Overview</span>
+      <span className="-mb-px border-b-strong border-action-primary pb-75 text-text-primary">Overview</span>
       <span className="pb-75 text-text-secondary">Specs</span>
       <span className="pb-75 text-text-secondary">Reviews</span>
     </div>

@@ -19,7 +19,7 @@ export function Breadcrumb({ items, className }: { items: Crumb[]; className?: s
             <Fragment key={i}>
               <li>
                 {item.href && !last ? (
-                  <Link href={item.href} className="focus-ring rounded hover:text-text-primary">
+                  <Link href={item.href} className="focus-ring rounded-inline hover:text-text-primary">
                     {item.label}
                   </Link>
                 ) : (
