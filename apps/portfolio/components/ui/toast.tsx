@@ -53,11 +53,11 @@ export function Toaster({ children }: { children: ReactNode }) {
               )}
             </div>
             <ToastPrimitive.Close aria-label="Dismiss" className="focus-ring rounded text-text-tertiary hover:text-text-primary">
-              <X className="h-4 w-4" />
+              <X className="size-icon-sm" />
             </ToastPrimitive.Close>
           </ToastPrimitive.Root>
         ))}
-        <ToastPrimitive.Viewport className="fixed bottom-0 right-0 z-[100] flex w-96 max-w-[100vw] flex-col gap-100 p-200 outline-none" />
+        <ToastPrimitive.Viewport className="fixed bottom-0 right-0 z-[100] flex w-toast-viewport max-w-[100vw] flex-col gap-100 p-200 outline-none" />
       </ToastPrimitive.Provider>
     </ToastContext.Provider>
   );

@@ -13,7 +13,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ eyebrow, title, description, className, align = "left", id, as: Heading = "h2" }: SectionHeadingProps) {
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
+    <div className={cn("max-w-measure", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && <p className="mb-150 text-overline uppercase text-text-link">{eyebrow}</p>}
       <Heading id={id} className={cn("text-balance font-display font-bold text-text-primary", Heading === "h1" ? "text-h1" : "text-h2")}>
         {title}

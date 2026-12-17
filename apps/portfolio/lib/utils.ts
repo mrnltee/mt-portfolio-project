@@ -1,37 +1,15 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
+import { classGroups } from "@mt/tokens/tw-merge";
 
 /**
- * tailwind-merge, taught about the @mt/tokens custom `fontSize` scale so that a
- * font-size utility (e.g. `text-body`, `text-h1`) and a text-COLOR utility
- * (e.g. `text-action-on-primary`) are treated as DIFFERENT groups and both
- * survive a merge. Without this, twMerge conflates the two `text-*` classes and
- * drops the color (the pre-existing Stage-2C bug on Button primary labels).
+ * tailwind-merge, taught the named keys the @mt/tokens preset adds (`text-body`, `border-control`,
+ * `max-w-measure`, `w-side-nav`, `grid-cols-media-end`, …). The groups are generated with the preset, so
+ * they can't drift. Without them twMerge misreads a name: it treats `text-body` as a text COLOUR and drops
+ * the real colour (the Stage-2C bug on Button primary labels), and treats `border-control` as a border
+ * colour and drops it beside `border-border-strong`.
  */
-const twMerge = extendTailwindMerge({
-  extend: {
-    classGroups: {
-      "font-size": [
-        {
-          text: [
-            "display",
-            "h1",
-            "h2",
-            "h3",
-            "h4",
-            "body-lg",
-            "body",
-            "body-sm",
-            "label",
-            "caption",
-            "overline",
-            "code",
-          ],
-        },
-      ],
-    },
-  },
-});
+const twMerge = extendTailwindMerge({ extend: { classGroups } });
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

@@ -24,7 +24,7 @@ export const ToolbarButton = forwardRef<
   <ToolbarPrimitive.Button
     ref={ref}
     className={cn(
-      "focus-ring grid h-8 w-8 place-items-center rounded-field text-text-secondary transition-colors hover:bg-background-surface-subtle hover:text-text-primary",
+      "focus-ring grid h-400 w-400 place-items-center rounded-field text-text-secondary transition-colors hover:bg-background-surface-subtle hover:text-text-primary",
       "data-[state=on]:bg-background-surface-subtle data-[state=on]:text-text-primary",
       className,
     )}
@@ -37,6 +37,6 @@ export const ToolbarSeparator = forwardRef<
   ElementRef<typeof ToolbarPrimitive.Separator>,
   ComponentPropsWithoutRef<typeof ToolbarPrimitive.Separator>
 >(({ className, ...props }, ref) => (
-  <ToolbarPrimitive.Separator ref={ref} className={cn("mx-50 h-5 w-px bg-border-default", className)} {...props} />
+  <ToolbarPrimitive.Separator ref={ref} className={cn("mx-50 h-250 w-px bg-border-default", className)} {...props} />
 ));
 ToolbarSeparator.displayName = "ToolbarSeparator";

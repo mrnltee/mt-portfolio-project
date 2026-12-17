@@ -53,7 +53,7 @@ export function ColorSection() {
   return (
     <div className="space-y-700">
       <div>
-        <p className="max-w-2xl text-body text-text-secondary">
+        <p className="max-w-measure text-body text-text-secondary">
           Colors follow the <strong className="text-text-primary">Primitive → Brand → Semantic</strong> architecture from{" "}
           <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>. Primitives
           are the raw ramps; semantic tokens map a role to a brand/primitive value per theme, so the same token resolves
@@ -70,14 +70,14 @@ export function ColorSection() {
 
       <div>
         <h3 className="font-display text-h4 font-semibold text-text-primary">Semantic tokens</h3>
-        <p className="mt-100 max-w-2xl text-body-sm text-text-secondary">
+        <p className="mt-100 max-w-measure text-body-sm text-text-secondary">
           Swatches render via{" "}
           <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">var(--mt-color-*)</code> —
           live-updating with the theme toggle. Light / dark values and the brand/primitive each token references come from{" "}
           <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens/metadata</code>.
         </p>
         <div className="mt-300 overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse text-left text-body-sm">
+          <table className="w-full min-w-table border-collapse text-left text-body-sm">
             <thead>
               <tr className="border-b border-border-default text-caption uppercase tracking-wide text-text-secondary">
                 <th className="py-100 pr-200 font-medium">Swatch</th>
@@ -91,7 +91,7 @@ export function ColorSection() {
               {semantic.map((t) => (
                 <tr key={t.name} className="border-b border-border-default/60">
                   <td className="py-150 pr-200">
-                    <div className="h-8 w-8 rounded-field border border-border-default" style={{ backgroundColor: `var(${t.cssVar})` }} aria-hidden="true" />
+                    <div className="h-400 w-400 rounded-field border border-border-default" style={{ backgroundColor: `var(${t.cssVar})` }} aria-hidden="true" />
                   </td>
                   <td className="py-150 pr-200 font-mono text-caption text-text-primary">
                     <CopyValue value={`var(${t.cssVar})`} what={t.cssVar}>

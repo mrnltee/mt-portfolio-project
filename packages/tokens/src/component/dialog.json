@@ -18,6 +18,14 @@
     },
     "scrim": {
       "$value": "{color.overlay.scrim}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{layout.width.lg}"
+    },
+    "backdrop-blur": {
+      "$type": "dimension",
+      "$value": "{effect.blur.overlay}"
     }
   }
 }

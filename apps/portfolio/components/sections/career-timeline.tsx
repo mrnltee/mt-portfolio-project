@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import { EMPLOYERS, type Employer } from "@/lib/content";
 
-const plate = "grid h-14 w-24 shrink-0 place-items-center rounded-card px-200";
+const plate = "grid h-700 w-1200 shrink-0 place-items-center rounded-card px-200";
 
 function Node({ e }: { e: Employer }) {
   return (
@@ -9,7 +9,7 @@ function Node({ e }: { e: Employer }) {
       <div className={`${plate} bg-background-logo-plate ring-1 ring-border-default`}>
         {e.logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={e.logo} alt="" className="max-h-6 w-auto max-w-full object-contain [filter:brightness(0)_invert(1)]" />
+          <img src={e.logo} alt="" className="max-h-logo w-auto max-w-full object-contain [filter:brightness(0)_invert(1)]" />
         ) : (
           <span aria-hidden="true" className="font-display text-body-sm font-semibold lowercase text-text-on-logo-plate">
             {e.wordmark}

@@ -24,6 +24,11 @@
       "lg": {
         "$value": "{size.200}"
       }
+    },
+    "touch-target": {
+      "$type": "dimension",
+      "$value": "{size.450}",
+      "$description": "Minimum height of a tappable row or control (44px)."
     }
   }
 }

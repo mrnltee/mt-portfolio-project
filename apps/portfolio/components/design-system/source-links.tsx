@@ -12,14 +12,14 @@ export function SourceLinks({ modules, className }: { modules: string[]; classNa
       {modules.map((m) => (
         <li key={m}>
           <a href={sourceHref(m)} download={`${m}.tsx`} className={link}>
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <Download className="h-175 w-175" aria-hidden="true" />
             {m}.tsx
           </a>
         </li>
       ))}
       <li>
         <a href={UTILS_SOURCE_HREF} download="utils.ts" className={link}>
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+          <Download className="h-175 w-175" aria-hidden="true" />
           utils.ts
         </a>
       </li>

@@ -15,6 +15,10 @@
     },
     "focus": {
       "$value": "{color.focus.ring}"
+    },
+    "track-width": {
+      "$type": "dimension",
+      "$value": "{size.touch-target}"
     }
   }
 }

@@ -53,13 +53,13 @@ export function ZoomableImage({
             aria-hidden="true"
             className="absolute bottom-150 right-150 inline-flex items-center gap-75 rounded-pill border border-border-default bg-background-surface/90 px-125 py-50 text-caption text-text-primary shadow-raised backdrop-blur transition-colors duration-normal group-hover:bg-background-surface group-focus-visible:bg-background-surface"
           >
-            <Maximize2 className="h-3.5 w-3.5" />
+            <Maximize2 className="h-175 w-175" />
             Enlarge
           </span>
         </button>
       </DialogTrigger>
 
-      <DialogContent className="max-w-6xl p-0 sm:p-0">
+      <DialogContent className="max-w-container p-0 sm:p-0">
         {/* Doubles as the dialog's accessible name and the close button's row. */}
         <DialogTitle className="px-250 py-175 pr-700 text-body-sm font-medium text-text-primary">
           {label}

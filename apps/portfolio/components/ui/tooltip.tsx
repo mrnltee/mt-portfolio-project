@@ -15,7 +15,7 @@ const TooltipContent = forwardRef<
     ref={ref}
     sideOffset={sideOffset}
     className={cn(
-      "z-50 max-w-xs rounded-control bg-background-inverse px-100 py-50 text-caption text-text-inverse shadow-overlay",
+      "z-50 max-w-tooltip rounded-control bg-background-inverse px-100 py-50 text-caption text-text-inverse shadow-overlay",
       className,
     )}
     {...props}

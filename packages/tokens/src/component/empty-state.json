@@ -1,0 +1,9 @@
+{
+  "$description": "Empty state tokens.",
+  "empty-state": {
+    "$type": "dimension",
+    "description-max-width": {
+      "$value": "{layout.width.sm}"
+    }
+  }
+}

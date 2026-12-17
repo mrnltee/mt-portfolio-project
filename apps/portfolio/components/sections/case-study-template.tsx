@@ -33,7 +33,7 @@ function Figure({ project, src, srcDark, label, aspect, caption, device }: { pro
           className={cn("rounded-card", portrait ? "px-300 pb-300 pt-700 sm:pb-500" : "p-200 pt-700 sm:p-400 sm:pt-700")}
         >
           {portrait && src ? (
-            <PhoneShot shot={{ src, srcDark, label, device }} zoomable className="w-48 sm:w-56" sizes="240px" />
+            <PhoneShot shot={{ src, srcDark, label, device }} zoomable className="w-phone-xl sm:w-phone-2xl" sizes="240px" />
           ) : (
             <ImagePlaceholder label={label} src={src} srcDark={srcDark} aspect={aspect ?? "video"} zoomable sizes="(max-width: 768px) 100vw, 1152px" className="w-full shadow-overlay" />
           )}
@@ -63,7 +63,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
         <Container>
           <Breadcrumb items={[{ label: "Work", href: "/case-studies" }, { label: project.title }]} />
           {/* Phones: intro → cover → facts, so the work shows on the first screen. lg: two columns, cover spans both rows. */}
-          <div className="mt-300 grid grid-cols-1 gap-300 lg:grid-cols-[minmax(0,1fr)_30rem] lg:grid-rows-[auto_1fr] lg:gap-x-600 lg:gap-y-250">
+          <div className="mt-300 grid grid-cols-1 gap-300 lg:grid-cols-media-end lg:grid-rows-[auto_1fr] lg:gap-x-600 lg:gap-y-250">
             <div className="flex flex-col gap-250 lg:self-end">
               <div className="flex flex-wrap gap-100">
                 <Tag variant="accent">{project.category}</Tag>
@@ -78,10 +78,10 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                   <MediaPanel
                     tint={project.tint}
                     label={<FrameLabel>{frameName(project.title.split(" —")[0].split(":")[0], project.cover)}</FrameLabel>}
-                    className={cn("rounded-card", coverPortrait ? "min-h-[22rem] px-300 pb-400 pt-700 lg:min-h-[35rem]" : "p-200 pt-700 sm:p-400 sm:pt-700")}
+                    className={cn("rounded-card", coverPortrait ? "min-h-panel-lg px-300 pb-400 pt-700 lg:min-h-panel-3xl" : "p-200 pt-700 sm:p-400 sm:pt-700")}
                   >
                     {coverPortrait ? (
-                      <PhoneShot shot={{ src: project.cover, srcDark: project.coverDark, label: project.coverLabel }} className="w-40 sm:w-56" sizes="240px" />
+                      <PhoneShot shot={{ src: project.cover, srcDark: project.coverDark, label: project.coverLabel }} className="w-phone-md sm:w-phone-2xl" sizes="240px" />
                     ) : (
                       <BrowserShot shot={{ src: project.cover, srcDark: project.coverDark, label: project.coverLabel }} aspect="aspect-video" className="w-full" />
                     )}
@@ -129,7 +129,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
       {project.contribution?.length ? (
         <section aria-labelledby="contribution-heading">
           <Container>
-            <div className="grid gap-300 rounded-card border border-border-default bg-background-surface p-300 sm:p-500 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-600">
+            <div className="grid gap-300 rounded-card border border-border-default bg-background-surface p-300 sm:p-500 lg:grid-cols-sidebar-start lg:gap-600">
               <div>
                 <p className={eyebrow}>What I did</p>
                 <h2 id="contribution-heading" className="mt-100 font-display text-h4 font-semibold text-text-primary">
@@ -139,7 +139,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
               <ul className="space-y-150">
                 {project.contribution.map((c) => (
                   <li key={c} className="flex gap-150 text-body text-text-primary">
-                    <span aria-hidden="true" className="mt-125 h-1.5 w-1.5 shrink-0 rounded-pill bg-action-primary" />
+                    <span aria-hidden="true" className="mt-125 h-75 w-75 shrink-0 rounded-pill bg-action-primary" />
                     {c}
                   </li>
                 ))}
@@ -178,7 +178,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
               const portrait = block.aspect === "portrait";
               return (
                 <li key={block.heading}>
-                  <RevealOnScroll className={cn("grid grid-cols-1 gap-400", portrait && "items-center lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-800")}>
+                  <RevealOnScroll className={cn("grid grid-cols-1 gap-400", portrait && "items-center lg:grid-cols-media-end lg:gap-800")}>
                     <div className={PROSE}>
                       <p aria-hidden="true" className="font-mono text-caption text-text-link">
                         {String(i + 1).padStart(2, "0")}
@@ -213,7 +213,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                     <ImageModeScope enabled={Boolean(item.image && item.imageDark)} toggleClassName="right-150 top-150">
                       {item.aspect === "portrait" && item.image ? (
                         <MediaPanel tint="neutral" className="rounded-card px-300 py-400">
-                          <PhoneShot shot={{ src: item.image, srcDark: item.imageDark, label: item.label, device: item.device }} zoomable className="w-36 sm:w-40" sizes="180px" />
+                          <PhoneShot shot={{ src: item.image, srcDark: item.imageDark, label: item.label, device: item.device }} zoomable className="w-phone-sm sm:w-phone-md" sizes="180px" />
                         </MediaPanel>
                       ) : (
                         <ImagePlaceholder label={item.label} src={item.image} srcDark={item.imageDark} aspect={item.aspect ?? "video"} zoomable sizes="(max-width: 768px) 100vw, 560px" />

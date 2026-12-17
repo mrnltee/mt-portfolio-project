@@ -4,7 +4,7 @@ import { CopyButton } from "./copy-button";
 const HEADER_LINE = /^[A-Z][A-Z /]{2,}$/;
 
 function renderLine(line: string, key: number) {
-  if (line.trim().length === 0) return <span key={key} className="block h-4" aria-hidden="true" />;
+  if (line.trim().length === 0) return <span key={key} className="block h-200" aria-hidden="true" />;
 
   if (HEADER_LINE.test(line.trim())) {
     return (
@@ -54,7 +54,7 @@ export function PromptPanel() {
         <p className="font-mono text-caption text-text-secondary">original-prompt.txt</p>
         <CopyButton text={ORIGINAL_PROMPT} />
       </div>
-      <pre className="max-h-[32rem] overflow-auto p-250 font-mono text-body-sm leading-relaxed">
+      <pre className="max-h-code-block-tall overflow-auto p-250 font-mono text-body-sm leading-relaxed">
         <code className="block">{lines.map((line, i) => renderLine(line, i))}</code>
       </pre>
     </div>

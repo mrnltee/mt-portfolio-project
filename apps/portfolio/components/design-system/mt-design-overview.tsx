@@ -131,20 +131,20 @@ const sectionClass = "scroll-mt-1600 border-t border-border-default py-600 sm:py
 export function MtDesignOverview() {
   return (
     <Container className="py-600 sm:py-800">
-      <div className="grid gap-500 border-b border-border-default pb-600 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-        <div className="max-w-3xl">
+      <div className="grid gap-500 border-b border-border-default pb-600 lg:grid-cols-inspector-end lg:items-start">
+        <div className="max-w-measure-wide">
           <p className="text-body-sm font-medium text-action-primary">MT Design · version 0.6.0</p>
-          <h2 className="mt-150 max-w-2xl font-display text-h1 font-bold text-text-primary">
+          <h2 className="mt-150 max-w-measure font-display text-h1 font-bold text-text-primary">
             A parent system for product teams, not a finished product skin.
           </h2>
-          <p className="mt-250 max-w-2xl text-body-lg text-text-secondary">
+          <p className="mt-250 max-w-measure text-body-lg text-text-secondary">
             MT Design is a brand-neutral, inheritable design system for web, desktop, and mobile products. It gives
             each product shared foundations, a tokenised theme model, contribution rules, and a compact set of
             components without erasing product-specific decisions.
           </p>
           <ButtonLink href={FIGMA_URL} target="_blank" rel="noreferrer" className="mt-350" size="md">
             Open MT Design in Figma
-            <ArrowUpRight aria-hidden="true" className="size-4" />
+            <ArrowUpRight aria-hidden="true" className="size-icon-sm" />
           </ButtonLink>
         </div>
 
@@ -176,7 +176,7 @@ export function MtDesignOverview() {
       </nav>
 
       <section id="mt-theme-model" aria-labelledby="mt-theme-model-heading" className="scroll-mt-1600 py-600 sm:py-800">
-        <div className="max-w-2xl">
+        <div className="max-w-measure">
           <h3 id="mt-theme-model-heading" className="font-display text-h2 font-bold text-text-primary">
             One system, many products
           </h3>
@@ -192,7 +192,7 @@ export function MtDesignOverview() {
       </section>
 
       <section id="mt-pipeline" aria-labelledby="mt-pipeline-heading" className={sectionClass}>
-        <div className="max-w-2xl">
+        <div className="max-w-measure">
           <h3 id="mt-pipeline-heading" className="font-display text-h2 font-bold text-text-primary">
             One source, every target
           </h3>
@@ -204,8 +204,8 @@ export function MtDesignOverview() {
           {PIPELINE.map(({ icon: Icon, title, detail }, i) => (
             <li key={title} className="relative rounded-card border border-border-default bg-background-surface p-250 shadow-surface">
               <div className="flex items-center justify-between">
-                <span className="grid h-9 w-9 place-items-center rounded-control bg-action-accent-subtle text-action-on-accent-subtle">
-                  <Icon aria-hidden="true" className="h-4 w-4" />
+                <span className="grid h-450 w-450 place-items-center rounded-control bg-action-accent-subtle text-action-on-accent-subtle">
+                  <Icon aria-hidden="true" className="size-icon-sm" />
                 </span>
                 <span className="text-caption text-text-tertiary">{String(i + 1).padStart(2, "0")}</span>
               </div>
@@ -214,7 +214,7 @@ export function MtDesignOverview() {
               {i < PIPELINE.length - 1 && (
                 <ArrowRight
                   aria-hidden="true"
-                  className="absolute -right-175 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 rounded-pill border border-border-default bg-background-canvas p-75 text-text-tertiary lg:block"
+                  className="absolute -right-175 top-1/2 z-10 hidden h-350 w-350 -translate-y-1/2 rounded-pill border border-border-default bg-background-canvas p-75 text-text-tertiary lg:block"
                 />
               )}
             </li>
@@ -230,7 +230,7 @@ export function MtDesignOverview() {
             ))}
           </div>
           <p className="flex items-start gap-100 text-body-sm text-text-secondary sm:max-w-md">
-            <ShieldCheck aria-hidden="true" className="mt-25 h-4 w-4 shrink-0 text-feedback-success" />
+            <ShieldCheck aria-hidden="true" className="mt-25 size-icon-sm shrink-0 text-feedback-success" />
             Every build is checked: structure, references, tier rules, theme symmetry, and WCAG AA contrast for all
             36 accent variants.
           </p>
@@ -238,7 +238,7 @@ export function MtDesignOverview() {
       </section>
 
       <section id="mt-coverage" aria-labelledby="mt-design-coverage" className={sectionClass}>
-        <div className="max-w-2xl">
+        <div className="max-w-measure">
           <h3 id="mt-design-coverage" className="font-display text-h2 font-bold text-text-primary">
             What the system covers
           </h3>
@@ -250,7 +250,7 @@ export function MtDesignOverview() {
         <div className="mt-400 grid gap-px overflow-hidden rounded-card border border-border-default bg-border-default sm:grid-cols-2 lg:grid-cols-4">
           {coverage.map(({ icon: Icon, title, detail }) => (
             <article key={title} className="bg-background-surface p-300">
-              <Icon aria-hidden="true" className="size-5 text-action-primary" strokeWidth={1.75} />
+              <Icon aria-hidden="true" className="size-250 text-action-primary" strokeWidth={1.75} />
               <h4 className="mt-250 font-display text-h4 font-semibold text-text-primary">{title}</h4>
               <p className="mt-100 text-body-sm text-text-secondary">{detail}</p>
             </article>
@@ -259,7 +259,7 @@ export function MtDesignOverview() {
       </section>
 
       <section id="mt-principles" aria-labelledby="mt-design-principles" className={sectionClass}>
-        <div className="grid gap-400 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <div className="grid gap-400 lg:grid-cols-heading-start">
           <div>
             <h3 id="mt-design-principles" className="font-display text-h2 font-bold text-text-primary">
               The decisions behind it
@@ -286,7 +286,7 @@ export function MtDesignOverview() {
       </section>
 
       <section id="mt-figma" aria-labelledby="mt-design-previews" className={sectionClass}>
-        <div className="max-w-2xl">
+        <div className="max-w-measure">
           <h3 id="mt-design-previews" className="font-display text-h2 font-bold text-text-primary">
             Inside the Figma library
           </h3>
@@ -321,7 +321,7 @@ export function MtDesignOverview() {
         </ul>
         <ButtonLink href={FIGMA_URL} target="_blank" rel="noreferrer" variant="secondary" size="sm" className="mt-400">
           Open the full library in Figma
-          <ArrowUpRight aria-hidden="true" className="size-4" />
+          <ArrowUpRight aria-hidden="true" className="size-icon-sm" />
         </ButtonLink>
       </section>
     </Container>

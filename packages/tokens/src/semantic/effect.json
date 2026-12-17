@@ -1,0 +1,11 @@
+{
+  "$description": "Semantic effect roles — backdrop blur behind overlays.",
+  "effect": {
+    "blur": {
+      "$type": "dimension",
+      "overlay": {
+        "$value": "{blur.100}"
+      }
+    }
+  }
+}

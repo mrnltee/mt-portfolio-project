@@ -14,7 +14,7 @@ export default function SandboxPage() {
   return (
     <Container className="max-w-screen-2xl py-400 sm:py-500">
       <Breadcrumb items={[{ label: "Design system", href: "/design-system" }, { label: "Sandbox" }]} />
-      <div className="mb-300 mt-200 max-w-3xl">
+      <div className="mb-300 mt-200 max-w-measure-wide">
         <h1 className="font-display text-h2 font-bold text-text-primary">Component sandbox</h1>
         <p className="mt-100 text-body text-text-secondary">
           Change the code on the left and the real component updates on the right. Try another theme, accent or

@@ -68,7 +68,7 @@ export function CodeEditor({
 
   return (
     <div className="relative flex min-h-0 flex-1 overflow-hidden font-mono text-code">
-      <div aria-hidden="true" className="w-12 shrink-0 select-none overflow-hidden border-r border-border-default bg-background-surface-subtle py-200 text-right text-text-tertiary">
+      <div aria-hidden="true" className="w-600 shrink-0 select-none overflow-hidden border-r border-border-default bg-background-surface-subtle py-200 text-right text-text-tertiary">
         <div ref={gutter}>
           {Array.from({ length: lines }, (_, i) => (
             <div key={i} className="pr-150">

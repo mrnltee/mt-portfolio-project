@@ -24,6 +24,10 @@
       "types": "./build/consumer/motion.d.ts",
       "default": "./build/consumer/motion.js"
     },
+    "./tw-merge": {
+      "types": "./build/consumer/tw-merge.d.ts",
+      "default": "./build/consumer/tw-merge.js"
+    },
     "./package.json": "./package.json",
     "./permutations/css/*": "./build/css/*",
     "./permutations/figma/*": "./build/figma/*"

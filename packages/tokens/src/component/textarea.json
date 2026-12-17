@@ -1,0 +1,9 @@
+{
+  "$description": "Textarea tokens.",
+  "textarea": {
+    "$type": "dimension",
+    "min-height": {
+      "$value": "{layout.height.textarea}"
+    }
+  }
+}

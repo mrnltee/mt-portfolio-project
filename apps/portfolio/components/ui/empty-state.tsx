@@ -23,12 +23,12 @@ export function EmptyState({
       )}
     >
       {icon && (
-        <div className="mb-200 grid h-12 w-12 place-items-center rounded-pill bg-background-surface-subtle text-text-tertiary">
+        <div className="mb-200 grid h-600 w-600 place-items-center rounded-pill bg-background-surface-subtle text-text-tertiary">
           {icon}
         </div>
       )}
       <p className="font-display text-h4 font-semibold text-text-primary">{title}</p>
-      {description && <p className="mt-75 max-w-sm text-body-sm text-text-secondary">{description}</p>}
+      {description && <p className="mt-75 max-w-empty-state-description text-body-sm text-text-secondary">{description}</p>}
       {action && <div className="mt-250">{action}</div>}
     </div>
   );

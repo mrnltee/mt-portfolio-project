@@ -33,7 +33,7 @@ export function Alert({ className, variant, title, children, ...props }: AlertPr
   const Icon = ICONS[v];
   return (
     <div role="alert" className={cn(alertVariants({ variant: v }), className)} {...props}>
-      <Icon aria-hidden="true" className={cn("mt-25 h-5 w-5 shrink-0", ICON_COLOR[v])} />
+      <Icon aria-hidden="true" className={cn("mt-25 size-icon-md shrink-0", ICON_COLOR[v])} />
       <div className="min-w-0">
         {title && <p className="font-semibold">{title}</p>}
         {children != null && <div className={cn(title && "mt-25")}>{children}</div>}

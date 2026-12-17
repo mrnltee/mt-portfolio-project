@@ -12,7 +12,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({ className
       ref={ref}
       type="checkbox"
       className={cn(
-        "focus-ring peer h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-control border-[1.5px] border-border-strong bg-background-surface transition-colors",
+        "focus-ring peer size-icon-md shrink-0 cursor-pointer appearance-none rounded-control border-control border-border-strong bg-background-surface transition-colors",
         "checked:border-action-primary checked:bg-action-primary",
         "disabled:cursor-not-allowed disabled:opacity-40",
         className,
@@ -22,7 +22,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({ className
     <Check
       aria-hidden="true"
       strokeWidth={3}
-      className="pointer-events-none absolute h-3.5 w-3.5 text-action-on-primary opacity-0 peer-checked:opacity-100"
+      className="pointer-events-none absolute h-175 w-175 text-action-on-primary opacity-0 peer-checked:opacity-100"
     />
   </span>
 ));

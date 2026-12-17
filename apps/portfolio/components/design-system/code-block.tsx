@@ -67,7 +67,7 @@ export function CopyCodeButton({ text, label = "Copy code", className }: { text:
         className,
       )}
     >
-      {state === "copied" ? <Check className="h-4 w-4 text-feedback-success" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+      {state === "copied" ? <Check className="size-icon-sm text-feedback-success" aria-hidden="true" /> : <Copy className="size-icon-sm" aria-hidden="true" />}
       <span>{state === "copied" ? "Copied" : state === "error" ? "Copy failed" : "Copy"}</span>
       <span className="sr-only" role="status" aria-live="polite">
         {state === "copied" ? `${label}: copied to clipboard` : state === "error" ? "Clipboard unavailable. Select the code and copy it manually." : ""}
@@ -83,7 +83,7 @@ export function CodeBlock({ code, label }: { code: string; label: string }) {
       <pre
         tabIndex={0}
         aria-label={`${label} code`}
-        className="focus-ring max-h-[28rem] overflow-auto p-250 pr-1400 font-mono text-code text-text-primary"
+        className="focus-ring max-h-code-block overflow-auto p-250 pr-1400 font-mono text-code text-text-primary"
       >
         <code>{highlight(code)}</code>
       </pre>

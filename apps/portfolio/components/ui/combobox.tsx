@@ -58,7 +58,7 @@ export function Combobox({
           )}
         >
           {selected ? selected.label : placeholder}
-          <ChevronsUpDown className="h-4 w-4 shrink-0 text-text-tertiary" />
+          <ChevronsUpDown className="size-icon-sm shrink-0 text-text-tertiary" />
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0">
@@ -66,10 +66,10 @@ export function Combobox({
           <div className="border-b border-border-default px-100">
             <Command.Input
               placeholder={searchPlaceholder}
-              className="h-10 w-full bg-transparent text-body-sm text-text-primary outline-none placeholder:text-text-tertiary"
+              className="h-500 w-full bg-transparent text-body-sm text-text-primary outline-none placeholder:text-text-tertiary"
             />
           </div>
-          <Command.List id={listboxId} className="max-h-56 overflow-auto p-50">
+          <Command.List id={listboxId} className="max-h-listbox overflow-auto p-50">
             <Command.Empty className="px-125 py-300 text-center text-body-sm text-text-secondary">{emptyText}</Command.Empty>
             {options.map((o) => (
               <Command.Item
@@ -82,7 +82,7 @@ export function Combobox({
                 className="flex cursor-pointer items-center justify-between rounded-field px-125 py-75 text-body-sm text-text-primary data-[selected=true]:bg-background-surface-subtle"
               >
                 {o.label}
-                {value === o.value && <Check className="h-4 w-4 text-action-primary" />}
+                {value === o.value && <Check className="size-icon-sm text-action-primary" />}
               </Command.Item>
             ))}
           </Command.List>

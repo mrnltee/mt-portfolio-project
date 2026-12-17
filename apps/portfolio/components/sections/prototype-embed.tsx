@@ -51,7 +51,7 @@ export function PrototypeEmbed({ platforms, flows = [], title, tint }: { platfor
             )}
           </div>
         )}
-        <div className={cn("w-72 sm:w-80", phoneFrame(current.platform))}>
+        <div className={cn("w-prototype sm:w-prototype-wide", phoneFrame(current.platform))}>
         <div className={PHONE_BEZEL}>
           {loaded ? (
             <iframe key={link.embedUrl} src={link.embedUrl} title={`${title} (${LABEL[current.platform]}${flow ? `, ${flow.label}` : ""})`} className={screen} allow="fullscreen" />

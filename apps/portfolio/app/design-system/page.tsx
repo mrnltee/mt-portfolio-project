@@ -46,7 +46,7 @@ const STATS = [
 
 function PortfolioDesignSystem() {
   return (
-    <Container className="py-600 sm:py-800 lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-600">
+    <Container className="py-600 sm:py-800 lg:grid lg:grid-cols-nav-start lg:gap-600">
         <DesignSystemNav tokens={SEARCH_TOKENS} />
 
         <div className="min-w-0 space-y-800">
@@ -83,7 +83,7 @@ function PortfolioDesignSystem() {
             <h2 id="components-heading" className="font-display text-h2 font-bold text-text-primary">
               Components
             </h2>
-            <p className="mt-150 max-w-2xl text-body text-text-secondary">
+            <p className="mt-150 max-w-measure text-body text-text-secondary">
               The component library this site runs on — grouped by category, each built on the same tokens and
               live-rendered from its real source file. Open a component’s Code tab to copy or download its example, or
               edit it live in the{" "}

@@ -47,7 +47,7 @@ export function FileUpload({
           dragging ? "border-action-primary bg-action-accent-subtle" : "border-border-default hover:border-border-strong",
         )}
       >
-        <UploadCloud className="h-6 w-6 text-text-tertiary" />
+        <UploadCloud className="size-icon-lg text-text-tertiary" />
         <span className="text-body-sm text-text-secondary">
           <span className="font-medium text-action-primary">Click to upload</span> or drag and drop
         </span>

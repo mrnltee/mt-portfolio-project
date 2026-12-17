@@ -20,7 +20,7 @@ const NAV_ITEMS = [
 ];
 
 const iconButton =
-  "focus-ring inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-pill border border-border-default bg-background-surface text-text-primary transition-colors duration-normal hover:bg-background-surface-subtle";
+  "focus-ring inline-flex h-500 w-500 shrink-0 items-center justify-center rounded-pill border border-border-default bg-background-surface text-text-primary transition-colors duration-normal hover:bg-background-surface-subtle";
 
 /**
  * Site header. It has its own surface (it is sticky, so without one the name would sit on
@@ -63,7 +63,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-background-canvas/90 backdrop-blur-xl">
-      <Container className="flex h-16 items-center justify-between gap-150">
+      <Container className="flex h-800 items-center justify-between gap-150">
         <Link href="/" className="focus-ring shrink-0 rounded-field font-display text-h4 font-bold text-text-primary">
           Mernel Tusoy
         </Link>

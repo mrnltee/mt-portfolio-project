@@ -41,7 +41,7 @@ export function ImageModeToggle({
             title={label}
             onClick={() => onValueChange(v)}
             className={cn(
-              "focus-ring inline-flex h-8 w-8 items-center justify-center rounded-pill transition-colors duration-fast ease-standard",
+              "focus-ring inline-flex h-400 w-400 items-center justify-center rounded-pill transition-colors duration-fast ease-standard",
               selected
                 ? "bg-action-accent-subtle text-action-on-accent-subtle"
                 : "text-text-secondary hover:bg-background-surface-subtle hover:text-text-primary",

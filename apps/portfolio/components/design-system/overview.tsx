@@ -7,7 +7,7 @@ import { Tag } from "@/components/ui/tag";
 import { COMPONENT_TOC, slugify } from "./component-toc";
 
 const dot = (cssVar: string) => (
-  <span key={cssVar} className="h-7 w-7 rounded-pill border border-border-default" style={{ backgroundColor: `var(${cssVar})` }} />
+  <span key={cssVar} className="h-350 w-350 rounded-pill border border-border-default" style={{ backgroundColor: `var(${cssVar})` }} />
 );
 
 /** Small, non-interactive previews of each section. `inert` keeps their controls out of the tab order. */
@@ -34,7 +34,7 @@ const MINI: Record<string, ReactNode> = {
   spacing: (
     <div className="flex w-full max-w-40 flex-col gap-75">
       {["w-1/4", "w-2/5", "w-3/5", "w-4/5", "w-full"].map((w) => (
-        <span key={w} className={`h-1.5 rounded-pill bg-action-primary ${w}`} />
+        <span key={w} className={`h-75 rounded-pill bg-action-primary ${w}`} />
       ))}
     </div>
   ),
@@ -70,7 +70,7 @@ const MINI: Record<string, ReactNode> = {
   iconography: (
     <div className="flex gap-150 text-text-primary">
       {[Home, Search, Bell, Heart, Settings].map((Icon, i) => (
-        <Icon key={i} className="h-5 w-5" />
+        <Icon key={i} className="size-icon-md" />
       ))}
     </div>
   ),
@@ -94,7 +94,7 @@ const CATEGORY_BLURB: Record<string, string> = {
 function OverviewCard({ id, title, meta, blurb }: { id: string; title: string; meta: string; blurb: string }) {
   return (
     <li className="group relative flex flex-col overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface transition duration-normal ease-standard hover:-translate-y-25 hover:border-border-strong hover:shadow-raised">
-      <div inert aria-hidden="true" className="ds-preview-stage flex h-24 items-center justify-center border-b border-border-default px-250">
+      <div inert aria-hidden="true" className="ds-preview-stage flex h-1200 items-center justify-center border-b border-border-default px-250">
         {MINI[id]}
       </div>
       <div className="flex flex-1 flex-col p-200">

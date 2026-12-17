@@ -13,7 +13,7 @@ export function DesignSystemTabs({
   return (
     <Tabs defaultValue="portfolio" className="w-full">
       <div className="border-b border-border-default bg-background-canvas">
-        <div className="mx-auto max-w-6xl px-200 sm:px-300 lg:px-400">
+        <div className="mx-auto max-w-container px-200 sm:px-300 lg:px-400">
           <TabsList aria-label="Design system versions" className="w-full justify-start gap-300 border-0">
             <TabsTrigger value="portfolio" className="px-0 py-200 sm:py-250">
               <span className="flex items-baseline gap-100">

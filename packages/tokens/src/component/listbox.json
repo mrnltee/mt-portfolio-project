@@ -1,0 +1,9 @@
+{
+  "$description": "Combobox and select list tokens.",
+  "listbox": {
+    "$type": "dimension",
+    "max-height": {
+      "$value": "{layout.height.listbox}"
+    }
+  }
+}

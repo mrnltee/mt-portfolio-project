@@ -38,7 +38,7 @@ export function DatePicker({
             className,
           )}
         >
-          <CalendarDays className="h-4 w-4 text-text-tertiary" />
+          <CalendarDays className="size-icon-sm text-text-tertiary" />
           {value ? value.toLocaleDateString() : placeholder}
         </button>
       </PopoverTrigger>

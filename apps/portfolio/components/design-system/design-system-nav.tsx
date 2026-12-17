@@ -100,7 +100,7 @@ function matchWords(value: string, search: string, keywords?: string[]) {
 const groupHeading =
   "[&_[cmdk-group-heading]]:px-150 [&_[cmdk-group-heading]]:pb-75 [&_[cmdk-group-heading]]:pt-150 [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-text-tertiary";
 const itemClass =
-  "flex min-h-11 cursor-pointer items-center gap-150 rounded-field px-150 py-100 text-body-sm text-text-primary data-[selected=true]:bg-background-surface-subtle";
+  "flex min-h-touch-target cursor-pointer items-center gap-150 rounded-field px-150 py-100 text-body-sm text-text-primary data-[selected=true]:bg-background-surface-subtle";
 
 function CommandPalette({
   open,
@@ -168,12 +168,12 @@ function CommandPalette({
         </DialogDescription>
         <Command label="Search the design system" loop value={selected} onValueChange={setSelected} filter={matchWords}>
           <div className="flex items-center gap-150 border-b border-border-default pl-200 pr-700">
-            <Search className="h-5 w-5 shrink-0 text-text-tertiary" aria-hidden="true" />
+            <Search className="size-icon-md shrink-0 text-text-tertiary" aria-hidden="true" />
             <Command.Input
               value={query}
               onValueChange={setQuery}
               placeholder="Search components and tokens…"
-              className="h-14 w-full bg-transparent text-body text-text-primary outline-none placeholder:text-text-tertiary"
+              className="h-700 w-full bg-transparent text-body text-text-primary outline-none placeholder:text-text-tertiary"
             />
           </div>
           <Command.List className={cn("max-h-[min(60vh,28rem)] overflow-y-auto p-100", groupHeading)}>
@@ -184,7 +184,7 @@ function CommandPalette({
             <Command.Group heading="Foundations">
               {FOUNDATIONS.map((f) => (
                 <Command.Item key={f.id} value={itemValue(f.id)} onSelect={() => go(f.id)} className={itemClass}>
-                  <Hash className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+                  <Hash className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
                   {f.label}
                   {current(f.id)}
                 </Command.Item>
@@ -201,7 +201,7 @@ function CommandPalette({
                     onSelect={() => go(slugify(item))}
                     className={itemClass}
                   >
-                    <Hash className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+                    <Hash className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
                     {item}
                     {current(slugify(item))}
                   </Command.Item>
@@ -221,12 +221,12 @@ function CommandPalette({
                   >
                     {t.type === "color" ? (
                       <span
-                        className="h-4 w-4 shrink-0 rounded-control border border-border-default"
+                        className="h-200 w-200 shrink-0 rounded-control border border-border-default"
                         style={{ backgroundColor: `var(${t.cssVar})` }}
                         aria-hidden="true"
                       />
                     ) : (
-                      <Copy className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+                      <Copy className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
                     )}
                     <span className="min-w-0 truncate font-mono text-caption">{t.cssVar}</span>
                     <span className="ml-auto shrink-0 text-caption text-text-tertiary">{t.type}</span>
@@ -238,7 +238,7 @@ function CommandPalette({
           <div className="hidden items-center gap-200 border-t border-border-default px-200 py-125 text-caption text-text-tertiary sm:flex">
             <span>↑ ↓ to move</span>
             <span className="inline-flex items-center gap-50">
-              <CornerDownLeft className="h-3.5 w-3.5" aria-hidden="true" /> to select
+              <CornerDownLeft className="h-175 w-175" aria-hidden="true" /> to select
             </span>
             <span>Esc to close</span>
           </div>
@@ -259,7 +259,7 @@ function SearchTrigger({ onOpen }: { onOpen: () => void }) {
       aria-haspopup="dialog"
       className="focus-ring flex h-control-md w-full items-center gap-100 rounded-field border border-border-default bg-background-surface px-150 text-body-sm text-text-tertiary transition-colors duration-fast hover:border-border-strong hover:text-text-secondary"
     >
-      <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <Search className="size-icon-sm shrink-0" aria-hidden="true" />
       <span className="flex-1 text-left">Search</span>
       <kbd className="rounded-control border border-border-default bg-background-surface-subtle px-75 font-sans text-caption text-text-secondary">
         {shortcut}
@@ -309,7 +309,7 @@ function Sidebar({ active, onOpenSearch }: { active: string; onOpenSearch: () =>
     <nav
       ref={navRef}
       aria-label="On this page"
-      className="hidden lg:sticky lg:top-1000 lg:block lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-auto lg:pb-500 lg:pr-100"
+      className="hidden lg:sticky lg:top-1000 lg:block lg:max-h-[calc(100vh-theme(spacing.1200))] lg:self-start lg:overflow-auto lg:pb-500 lg:pr-100"
     >
       <div className="sticky top-0 z-10 bg-background-canvas pb-250">
         <SearchTrigger onOpen={onOpenSearch} />
@@ -317,7 +317,7 @@ function Sidebar({ active, onOpenSearch }: { active: string; onOpenSearch: () =>
           href="/design-system/sandbox"
           className="focus-ring mt-100 flex h-control-md items-center gap-100 rounded-field px-150 text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:bg-background-surface-subtle hover:text-action-primary"
         >
-          <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" /> Open the sandbox
+          <FlaskConical className="size-icon-sm shrink-0" aria-hidden="true" /> Open the sandbox
         </Link>
       </div>
 
@@ -369,14 +369,14 @@ function MobileBar({ active, onOpen }: { active: string; onOpen: () => void }) {
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
-        className="focus-ring flex min-h-11 w-full items-center gap-150 rounded-field border border-border-default bg-background-surface px-150 text-left"
+        className="focus-ring flex min-h-touch-target w-full items-center gap-150 rounded-field border border-border-default bg-background-surface px-150 text-left"
       >
-        <Search className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+        <Search className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
         <span className="min-w-0 flex-1">
           <span className="block text-caption text-text-tertiary">On this page</span>
           <span className="block truncate text-body-sm font-medium text-text-primary">{where}</span>
         </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+        <ChevronDown className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
       </button>
     </div>
   );

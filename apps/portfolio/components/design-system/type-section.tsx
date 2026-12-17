@@ -33,7 +33,7 @@ function toPx(size: string) {
 export function TypeSection() {
   return (
     <div className="space-y-400">
-      <p className="max-w-2xl text-body text-text-secondary">
+      <p className="max-w-measure text-body text-text-secondary">
         Every role below is rendered at its actual @mt/tokens (Brand A) size — this is what it looks like in the
         product, not a scaled-down mockup.
       </p>

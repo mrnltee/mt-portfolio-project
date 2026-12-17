@@ -44,13 +44,13 @@ export function FigmaPageZoom({
             aria-hidden="true"
             className="absolute bottom-150 right-150 inline-flex items-center gap-75 rounded-pill border border-border-default bg-background-surface/90 px-125 py-50 text-caption text-text-primary shadow-raised backdrop-blur"
           >
-            <Maximize2 className="h-3.5 w-3.5" />
+            <Maximize2 className="h-175 w-175" />
             Open page
           </span>
         </button>
       </DialogTrigger>
       {/* The page scrolls in its own area, so the title row and the close button stay in view. */}
-      <DialogContent className="flex max-w-5xl flex-col overflow-hidden p-0 sm:p-0">
+      <DialogContent className="flex max-w-container-narrow flex-col overflow-hidden p-0 sm:p-0">
         <DialogTitle className="shrink-0 border-b border-border-default px-250 py-175 pr-700 text-body-sm font-medium text-text-primary">
           {title}
         </DialogTitle>

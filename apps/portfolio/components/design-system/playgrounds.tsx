@@ -57,7 +57,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
     ],
     render: (v) => (
       <Button variant={str(v, "variant") as "primary"} size={str(v, "size") as "md"} disabled={v.disabled === true}>
-        {v.icon === true && <Download className="h-4 w-4" aria-hidden="true" />}
+        {v.icon === true && <Download className="size-icon-sm" aria-hidden="true" />}
         {str(v, "label")}
       </Button>
     ),
@@ -67,7 +67,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
       const imports = ['import { Button } from "@/components/ui/button";'];
       if (v.icon !== true) return asModule(imports, `${open}${label}</Button>`);
       imports.push('import { Download } from "lucide-react";');
-      return asModule(imports, `(\n    ${open}\n      <Download className="h-4 w-4" aria-hidden="true" />\n      ${label}\n    </Button>\n  )`);
+      return asModule(imports, `(\n    ${open}\n      <Download className="size-icon-sm" aria-hidden="true" />\n      ${label}\n    </Button>\n  )`);
     },
   },
 
@@ -216,7 +216,7 @@ export function PlaygroundPanel({ title, stageTheme }: { title: string; stageThe
 
   return (
     <div>
-      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_17rem]">
+      <div className="grid grid-cols-1 md:grid-cols-controls-end">
         <div
           data-theme={stageTheme}
           className="ds-preview-stage flex min-h-56 items-center justify-center bg-background-surface p-400 text-text-primary"

@@ -177,6 +177,13 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
   const setDeep = (o: Json, keys: string[], val: any) => { let n = o; keys.forEach((k, i) => (i === keys.length - 1 ? (n[k] = val) : (n = n[k] = n[k] ?? {}))); };
   const colors: Json = {}, spacing: Json = {}, borderRadius: Json = {}, boxShadow: Json = {}, fontFamily: Json = {}, fontSize: Json = {}, sizing: Json = {};
   const transitionDuration: Json = {}, transitionTimingFunction: Json = {};
+  const maxWidth: Json = {}, maxHeight: Json = {}, minWidth: Json = {}, panelHeight: Json = {}, mediaWidth: Json = {};
+  const gridTemplateColumns: Json = {}, gridTemplateRows: Json = {}, borderWidth: Json = {}, backdropBlur: Json = {};
+  const componentSize: Record<string, Json> = { maxWidth, maxHeight, minWidth, width: {}, minHeight: {}, height: {}, backdropBlur };
+  const COMPONENT_FILES = new Set((await fg('component/*.json', { cwd: SRC })).map((f) => path.basename(f, '.json')));
+  const COMPONENT_SIZE_PROP: Record<string, string> = { 'max-width': 'maxWidth', 'min-width': 'minWidth', width: 'width', 'max-height': 'maxHeight', 'min-height': 'minHeight', height: 'height', 'backdrop-blur': 'backdropBlur' };
+  // A plain `height` (input.height, select.height) is a control size, already exposed as h-control-*.
+  const COMPONENT_SIZE_RE = /^(?:(.+?)-)??(max-width|min-width|max-height|min-height|backdrop-blur|width|height)(?:-(.+))?$/;
   for (const pathStr of paths) {
     const p = pathStr.split('.');
     const n = varName(p);
@@ -187,6 +194,31 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
     else if (p[0] === 'elevation') boxShadow[p[1]] = `var(${n})`;
     else if (p[0] === 'brand' && p[1] === 'font' && p[2] === 'family') fontFamily[p[3]] = [`var(${n})`];
     else if (p[0] === 'size' && (p[1] === 'control' || p[1] === 'icon')) sizing[`${p[1]}-${p[2]}`] = `var(${n})`;
+    else if (p[0] === 'size' && p[1] === 'touch-target') sizing['touch-target'] = `var(${n})`;
+    // Layout roles → max-w-measure(-narrow|-wide), max-w-container(-narrow), grid-cols-<col>-start|-end,
+    // grid-rows-<row>-start, min-h-panel-<step>.
+    else if (p[0] === 'layout' && (p[1] === 'measure' || p[1] === 'container')) maxWidth[p[2] === 'default' ? p[1] : `${p[1]}-${p[2]}`] = `var(${n})`;
+    else if (p[0] === 'layout' && p[1] === 'column') {
+      gridTemplateColumns[`${p[2]}-start`] = `var(${n}) minmax(0, 1fr)`;
+      gridTemplateColumns[`${p[2]}-end`] = `minmax(0, 1fr) var(${n})`;
+    }
+    else if (p[0] === 'layout' && p[1] === 'row') gridTemplateRows[`${p[2]}-start`] = `var(${n}) 1fr`;
+    else if (p[0] === 'layout' && p[1] === 'panel') panelHeight[`panel-${p[2]}`] = `var(${n})`;
+    else if (p[0] === 'layout' && p[1] === 'width' && (p[2] === 'preview' || p[2] === 'table')) minWidth[p[2]] = `var(${n})`;
+    // Media frames → w-phone-<step>, w-brand-mark(-wide), w-prototype(-wide), max-w-logo(-wide), max-h-logo.
+    else if (p[0] === 'media' && p[1] === 'logo') {
+      if (p[2] === 'max-height') maxHeight.logo = `var(${n})`;
+      else maxWidth[p[2] === 'max-width' ? 'logo' : 'logo-wide'] = `var(${n})`;
+    }
+    else if (p[0] === 'media') mediaWidth[p[2] === 'default' ? p[1] : `${p[1]}-${p[2]}`] = `var(${n})`;
+    else if (p[0] === 'shape' && p[1] === 'border-width') borderWidth[p[2]] = `var(${n})`;
+    else if (p[0] === 'effect' && p[1] === 'blur') backdropBlur[p[2]] = `var(${n})`;
+    // Component-owned sizes → <utility>-<component>[-<qualifier>]: dialog.max-width → max-w-dialog,
+    // code-block.max-height-tall → max-h-code-block-tall, toast.viewport-width → w-toast-viewport.
+    else if (COMPONENT_FILES.has(p[0]) && p.length === 2) {
+      const m = p[1].match(COMPONENT_SIZE_RE);
+      if (m && p[1] !== 'height') componentSize[COMPONENT_SIZE_PROP[m[2]]][[p[0], m[1], m[3]].filter(Boolean).join('-')] = `var(${n})`;
+    }
     else if (p[0] === 'motion' && p[1] === 'duration') transitionDuration[p[2]] = `var(${n})`;
     else if (p[0] === 'motion' && p[1] === 'easing') transitionTimingFunction[p[2]] = `var(${n})`;
     else if (p[0] === 'text' && p[2] === 'font-size') {
@@ -194,9 +226,36 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
       fontSize[role] = [`var(--mt-text-${role}-font-size)`, { lineHeight: `var(--mt-text-${role}-line-height)`, letterSpacing: `var(--mt-text-${role}-letter-spacing)` }];
     }
   }
-  // Control/icon sizes → height/width/size utilities; motion → duration-*/ease-* utilities.
-  const preset = { theme: { extend: { colors, spacing, borderRadius, boxShadow, fontFamily, fontSize, height: sizing, width: sizing, minHeight: sizing, size: sizing, transitionDuration, transitionTimingFunction } } };
+  // Control/icon/touch-target sizes → height/width/size utilities; layout, media and component sizes as above;
+  // motion → duration-*/ease-* utilities.
+  const preset = { theme: { extend: {
+    colors, spacing, borderRadius, boxShadow, fontFamily, fontSize,
+    height: { ...sizing, ...componentSize.height },
+    width: { ...sizing, ...mediaWidth, ...componentSize.width },
+    minHeight: { ...sizing, ...panelHeight, ...componentSize.minHeight },
+    size: sizing, maxWidth, maxHeight, minWidth, gridTemplateColumns, gridTemplateRows, borderWidth, backdropBlur,
+    transitionDuration, transitionTimingFunction,
+  } } };
   await writeFile(path.join(OUT, 'tailwind-preset.cjs'), `/** Generated by @mt/tokens. Var-based Tailwind preset. Do not edit. */\nmodule.exports = ${JSON.stringify(preset, null, 2)};\n`, 'utf8');
+
+  /* ---------------- tailwind-merge class groups ----------------
+   * The preset adds non-numeric keys (text-body, border-control, max-w-measure, w-side-nav…). tailwind-merge
+   * can't tell what group those belong to: it reads border-control as a border COLOUR and drops it next to
+   * border-border-strong, and it can't resolve w-side-nav against a later w-full. Export the groups from the
+   * same keys so the app's cn() stays in step with the preset. Numeric keys (spacing) are already understood. */
+  const TW_GROUP: [string, string, Json][] = [
+    ['font-size', 'text', fontSize], ['w', 'w', preset.theme.extend.width], ['h', 'h', preset.theme.extend.height],
+    ['size', 'size', sizing], ['min-w', 'min-w', minWidth], ['max-w', 'max-w', maxWidth], ['min-h', 'min-h', preset.theme.extend.minHeight],
+    ['max-h', 'max-h', maxHeight], ['border-w', 'border', borderWidth], ['backdrop-blur', 'backdrop-blur', backdropBlur],
+    ['grid-cols', 'grid-cols', gridTemplateColumns], ['grid-rows', 'grid-rows', gridTemplateRows],
+  ];
+  const twGroups: Json = {};
+  for (const [group, prefix, scale] of TW_GROUP) {
+    const keys = Object.keys(scale).filter((k) => !/^\d+$/.test(k));
+    if (keys.length) twGroups[group] = [{ [prefix]: keys }];
+  }
+  await writeFile(path.join(OUT, 'tw-merge.js'), `// Generated by @mt/tokens. tailwind-merge classGroups for the preset's named keys. Do not edit.\nexport const classGroups = ${JSON.stringify(twGroups, null, 2)};\n`, 'utf8');
+  await writeFile(path.join(OUT, 'tw-merge.d.ts'), `// Generated by @mt/tokens. Do not edit.\nexport declare const classGroups: Record<string, Array<Record<string, string[]>>>;\n`, 'utf8');
 
   /* ---------------- TS var-reference map (semantic + component only) ---------------- */
   const files = await fg(['semantic/**/*.json', 'component/**/*.json'], { cwd: SRC });

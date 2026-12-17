@@ -1,0 +1,12 @@
+{
+  "$description": "Blur radius primitives (px).",
+  "blur": {
+    "$type": "dimension",
+    "100": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  }
+}

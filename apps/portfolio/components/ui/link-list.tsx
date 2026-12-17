@@ -22,7 +22,7 @@ export function LinkList({ items, className }: { items: LinkListItem[]; classNam
               <span className="block text-body-sm font-medium text-text-primary">{item.label}</span>
               {item.description && <span className="block text-caption text-text-secondary">{item.description}</span>}
             </span>
-            <ChevronRight className="h-4 w-4 shrink-0 text-text-tertiary" />
+            <ChevronRight className="size-icon-sm shrink-0 text-text-tertiary" />
           </Link>
         </li>
       ))}

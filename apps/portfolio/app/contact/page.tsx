@@ -56,18 +56,18 @@ export default function ContactPage() {
   return (
     <Section className="pt-800 sm:pt-1000">
       <h1 className="font-display text-h1 font-bold text-text-primary">Contact</h1>
-      <p className="mt-200 max-w-xl text-body-lg text-text-secondary">
+      <p className="mt-200 max-w-measure-narrow text-body-lg text-text-secondary">
         Open to full-time and contract product design roles. Reach out and I usually reply within a couple of
         days.
       </p>
 
-      <div className={cn("mt-500 grid grid-cols-1 gap-300 sm:grid-cols-2", CONTACT_LINKS.length > 2 ? "lg:max-w-5xl lg:grid-cols-3" : "sm:max-w-2xl")}>
+      <div className={cn("mt-500 grid grid-cols-1 gap-300 sm:grid-cols-2", CONTACT_LINKS.length > 2 ? "lg:max-w-container-narrow lg:grid-cols-3" : "sm:max-w-measure")}>
         {CONTACT_LINKS.map((link) => (
           <Card key={link.label} className="h-full">
             <CardBody className="flex h-full flex-col">
               <div className="flex items-center gap-125">
                 <span
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-field bg-action-accent-subtle text-action-primary"
+                  className="grid h-450 w-450 shrink-0 place-items-center rounded-field bg-action-accent-subtle text-action-primary"
                   aria-hidden="true"
                 >
                   <link.icon className="h-icon-md w-icon-md" />

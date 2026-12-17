@@ -40,10 +40,10 @@ function SampleApp() {
     { icon: Settings, label: "Settings" },
   ];
   return (
-    <div className="grid overflow-hidden rounded-card border border-border-default bg-background-canvas shadow-raised sm:grid-cols-[11rem_minmax(0,1fr)]">
+    <div className="grid overflow-hidden rounded-card border border-border-default bg-background-canvas shadow-raised sm:grid-cols-list-start">
       <aside className="hidden border-r border-border-default bg-background-surface p-150 sm:block">
         <p className="flex items-center gap-100 px-100 pb-200 pt-50 font-display text-body-sm font-bold text-text-primary">
-          <span className="h-5 w-5 rounded-control bg-action-primary" /> Northwind
+          <span className="h-250 w-250 rounded-control bg-action-primary" /> Northwind
         </p>
         <ul className="space-y-25 text-body-sm">
           {nav.map(({ icon: Icon, label, active, count }) => (
@@ -54,7 +54,7 @@ function SampleApp() {
                 active ? "bg-action-accent-subtle font-medium text-action-on-accent-subtle" : "text-text-secondary",
               )}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="size-icon-sm" />
               {label}
               {count && <span className="ml-auto rounded-pill bg-action-primary px-75 text-caption text-action-on-primary">{count}</span>}
             </li>
@@ -68,11 +68,11 @@ function SampleApp() {
             <p className="font-display text-h4 font-semibold text-text-primary">Projects</p>
           </div>
           <div className="flex items-center gap-100">
-            <span className="hidden h-9 w-9 place-items-center rounded-control border border-border-default bg-background-surface text-text-secondary sm:grid">
-              <Bell className="h-4 w-4" />
+            <span className="hidden h-450 w-450 place-items-center rounded-control border border-border-default bg-background-surface text-text-secondary sm:grid">
+              <Bell className="size-icon-sm" />
             </span>
             <Button size="sm">
-              <Plus className="h-4 w-4" /> New project
+              <Plus className="size-icon-sm" /> New project
             </Button>
           </div>
         </div>
@@ -170,7 +170,7 @@ export function MtThemeExplorer({ rows }: { rows: BrandRow[] }) {
           <span className="text-caption text-text-secondary">Resolved here:</span>
           {SWATCHES.map(([label, cssVar]) => (
             <span key={label} className="inline-flex items-center gap-75 font-mono text-caption text-text-secondary">
-              <span aria-hidden="true" className="h-3.5 w-3.5 rounded-pill border border-border-default" style={{ backgroundColor: `var(${cssVar})` }} />
+              <span aria-hidden="true" className="h-175 w-175 rounded-pill border border-border-default" style={{ backgroundColor: `var(${cssVar})` }} />
               {label}
             </span>
           ))}
@@ -178,7 +178,7 @@ export function MtThemeExplorer({ rows }: { rows: BrandRow[] }) {
       </figure>
 
       <div className="overflow-x-auto rounded-card border border-border-default bg-background-surface">
-        <table className="w-full min-w-[36rem] border-collapse text-left text-body-sm">
+        <table className="w-full min-w-preview border-collapse text-left text-body-sm">
           <caption className="sr-only">What each brand changes</caption>
           <thead>
             <tr className="border-b border-border-default text-caption uppercase tracking-wide text-text-tertiary">
@@ -220,7 +220,7 @@ function BrandValue({ kind, value }: { kind: BrandRow["kind"]; value: string }) 
   if (kind === "color") {
     return (
       <span className="inline-flex items-center gap-100 font-mono text-caption">
-        <span aria-hidden="true" className="h-4 w-4 rounded-pill border border-border-default" style={{ backgroundColor: value }} />
+        <span aria-hidden="true" className="h-200 w-200 rounded-pill border border-border-default" style={{ backgroundColor: value }} />
         {value}
       </span>
     );
@@ -228,7 +228,7 @@ function BrandValue({ kind, value }: { kind: BrandRow["kind"]; value: string }) 
   if (kind === "radius") {
     return (
       <span className="inline-flex items-center gap-100 font-mono text-caption">
-        <span aria-hidden="true" className="h-5 w-8 border-2 border-text-tertiary" style={{ borderRadius: value }} />
+        <span aria-hidden="true" className="h-250 w-400 border-2 border-text-tertiary" style={{ borderRadius: value }} />
         {value}
       </span>
     );

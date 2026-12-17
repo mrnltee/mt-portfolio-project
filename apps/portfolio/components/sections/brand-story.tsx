@@ -57,7 +57,7 @@ function LetterCube({ letter }: { letter: "M" | "T" }) {
 
 /** A dash cell for the little Morse legend (M = ▄▄, T = ▄). */
 function Dash() {
-  return <span className="inline-block h-[3px] w-4 rounded-full bg-action-primary align-middle" />;
+  return <span className="inline-block h-[3px] w-200 rounded-full bg-action-primary align-middle" />;
 }
 
 export function BrandStoryDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {

@@ -136,21 +136,21 @@ export function Sandbox() {
         </div>
         <div className="flex flex-wrap items-center gap-100">
           <Button variant="ghost" size="sm" onClick={reset} disabled={!edited} className="gap-75">
-            <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset
+            <RotateCcw className="size-icon-sm" aria-hidden="true" /> Reset
           </Button>
           <CopyCodeButton text={code} label={fileName} />
           <Button variant="secondary" size="sm" onClick={() => downloadText(fileName, code)} className="gap-75">
-            <Download className="h-4 w-4" aria-hidden="true" /> Download
+            <Download className="size-icon-sm" aria-hidden="true" /> Download
           </Button>
         </div>
       </div>
 
       {/* ---------- Editor | Preview ---------- */}
-      <div className="grid grid-cols-1 gap-200 lg:h-[calc(100dvh-15rem)] lg:min-h-[36rem] lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-200 lg:h-[calc(100dvh-15rem)] lg:min-h-panel-4xl lg:grid-cols-2">
         <section aria-label="Code" className="flex h-[28rem] min-h-0 flex-col overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface lg:h-auto">
           <div className="flex items-center justify-between gap-150 border-b border-border-default px-200 py-125">
             <p className="flex min-w-0 items-center gap-100 font-mono text-caption text-text-secondary">
-              <FileCode2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <FileCode2 className="size-icon-sm shrink-0" aria-hidden="true" />
               <span className="truncate">{fileName}</span>
               {edited && <span className="text-text-tertiary">· edited</span>}
             </p>

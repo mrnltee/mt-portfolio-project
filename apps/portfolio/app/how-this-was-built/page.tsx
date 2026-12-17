@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 export default function HowThisWasBuiltPage() {
   return (
     <Section className="pt-800 sm:pt-1000">
-      <div className="max-w-3xl">
+      <div className="max-w-measure-wide">
         <h1 className="font-display text-h1 font-bold text-text-primary">How this was built</h1>
-        <div className="mt-250 max-w-2xl space-y-200 text-body-lg text-text-secondary">
+        <div className="mt-250 max-w-measure space-y-200 text-body-lg text-text-secondary">
           <p>
             The visual direction started in Figma. From there, Claude Code scaffolded the site from the single
             detailed prompt below, reproduced verbatim, after a short back-and-forth to lock the aesthetic,
@@ -40,7 +40,7 @@ export default function HowThisWasBuiltPage() {
         </div>
       </div>
 
-      <div className="mt-500 max-w-3xl">
+      <div className="mt-500 max-w-measure-wide">
         <PromptPanel />
       </div>
     </Section>

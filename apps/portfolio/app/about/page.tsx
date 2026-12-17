@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 // Running body copy is capped to a comfortable reading measure (~70ch); cards, the facts panel and the timeline
 // use the full section width.
-const PROSE = "max-w-2xl";
+const PROSE = "max-w-measure";
 const H2 = "font-display text-h2 font-bold text-text-primary";
 const SECTION = "border-t border-border-default py-600 sm:py-800";
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
       <Section className="pb-600 pt-800 sm:pb-800 sm:pt-1000">
         {/* Three blocks: header, facts, story. Small screens read them in that order, so the facts come right
             after the one-line summary; from lg the facts card sits beside both. */}
-        <div className="grid gap-400 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-700 lg:gap-y-0">
+        <div className="grid gap-400 lg:grid-cols-aside-end lg:gap-x-700 lg:gap-y-0">
           <div className="lg:col-start-1 lg:row-start-1">
             <div className="flex items-center gap-250">
               <Avatar
@@ -107,10 +107,10 @@ export default function AboutPage() {
             </dl>
             <div className="mt-250 grid gap-100">
               <ButtonLink href={CV_URL} download className="w-full">
-                <Download aria-hidden="true" className="h-4 w-4" /> Download CV
+                <Download aria-hidden="true" className="size-icon-sm" /> Download CV
               </ButtonLink>
               <ButtonLink href={`mailto:${EMAIL}`} variant="secondary" className="w-full">
-                <Mail aria-hidden="true" className="h-4 w-4" /> Email me
+                <Mail aria-hidden="true" className="size-icon-sm" /> Email me
               </ButtonLink>
             </div>
           </aside>
@@ -145,7 +145,7 @@ export default function AboutPage() {
           {SELECTED_WORK.map((item, i) => (
             <RevealOnScroll key={item.title} delay={i * 0.06} className={cn(item.wide && "md:col-span-2")}>
               <Card className="h-full">
-                <CardBody className={cn("flex h-full flex-col", item.wide && "lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-500")}>
+                <CardBody className={cn("flex h-full flex-col", item.wide && "lg:grid lg:grid-cols-sidebar-wide-start lg:gap-500")}>
                   <div>
                     <p className="text-caption text-text-tertiary">{item.meta}</p>
                     <h3 className="mt-50 font-display text-h3 font-semibold text-text-primary">{item.title}</h3>
@@ -160,7 +160,7 @@ export default function AboutPage() {
                         href={item.caseStudy.href}
                         className="focus-ring mt-200 inline-flex items-center gap-75 self-start rounded-control text-body-sm font-semibold text-text-link hover:underline"
                       >
-                        Read the {item.caseStudy.label} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                        Read the {item.caseStudy.label} <ArrowRight aria-hidden="true" className="size-icon-sm" />
                       </Link>
                     )}
                   </div>
@@ -176,7 +176,7 @@ export default function AboutPage() {
         <h2 id="engineers-heading" className={H2}>
           Working with engineers
         </h2>
-        <div className="mt-400 max-w-3xl rounded-card border-l-4 border-action-primary bg-background-surface p-300 shadow-surface sm:p-400">
+        <div className="mt-400 max-w-measure-wide rounded-card border-l-4 border-action-primary bg-background-surface p-300 shadow-surface sm:p-400">
           <p className="font-display text-h4 font-semibold text-text-primary">
             A QA engineer I worked with put it better than I would: I&apos;m reliable to work with because when
             something blocks on their end, I adjust.
@@ -214,9 +214,9 @@ export default function AboutPage() {
         <h3 className="mb-150 mt-400 text-overline uppercase text-text-tertiary">Every day</h3>
         <DailyTools />
         <details className="group mt-400 rounded-card border border-border-default bg-background-surface">
-          <summary className="focus-ring flex min-h-11 cursor-pointer list-none items-center justify-between gap-150 rounded-card px-250 py-150 text-body-sm font-semibold text-text-primary [&::-webkit-details-marker]:hidden">
+          <summary className="focus-ring flex min-h-touch-target cursor-pointer list-none items-center justify-between gap-150 rounded-card px-250 py-150 text-body-sm font-semibold text-text-primary [&::-webkit-details-marker]:hidden">
             Show all {TOOL_COUNT} tools and {SKILLS.length} skills
-            <ChevronDown aria-hidden="true" className="h-4 w-4 text-text-tertiary transition-transform duration-fast group-open:rotate-180" />
+            <ChevronDown aria-hidden="true" className="size-icon-sm text-text-tertiary transition-transform duration-fast group-open:rotate-180" />
           </summary>
           <div className="border-t border-border-default p-250">
             <ToolsGrid />

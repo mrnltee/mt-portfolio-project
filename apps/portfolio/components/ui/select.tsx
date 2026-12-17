@@ -25,7 +25,7 @@ export const SelectTrigger = forwardRef<
   >
     {children}
     <SelectPrimitive.Icon asChild>
-      <ChevronDown className="h-4 w-4 shrink-0 text-text-tertiary" />
+      <ChevronDown className="size-icon-sm shrink-0 text-text-tertiary" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ));
@@ -67,7 +67,7 @@ export const SelectItem = forwardRef<
   >
     <span className="absolute left-100 inline-flex items-center">
       <SelectPrimitive.ItemIndicator>
-        <Check className="h-4 w-4 text-action-primary" />
+        <Check className="size-icon-sm text-action-primary" />
       </SelectPrimitive.ItemIndicator>
     </span>
     <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

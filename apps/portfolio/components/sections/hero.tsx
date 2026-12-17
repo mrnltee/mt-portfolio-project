@@ -27,17 +27,17 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-heading" className="pb-200 pt-200 sm:pt-600">
-      <Container className="grid grid-cols-1 gap-150 sm:gap-250 lg:grid-cols-[minmax(0,1fr)_28rem]">
-        <motion.div {...rise(0)} className={`${card} flex flex-col items-start justify-center gap-250 p-300 sm:p-500 lg:min-h-[32rem] lg:p-600`}>
+      <Container className="grid grid-cols-1 gap-150 sm:gap-250 lg:grid-cols-panel-end">
+        <motion.div {...rise(0)} className={`${card} flex flex-col items-start justify-center gap-250 p-300 sm:p-500 lg:min-h-panel-2xl lg:p-600`}>
           <p className="inline-flex items-center gap-100 rounded-pill border border-border-default px-150 py-75 text-caption text-text-primary">
-            <span aria-hidden="true" className="h-2 w-2 rounded-pill bg-feedback-success" />
+            <span aria-hidden="true" className="h-100 w-100 rounded-pill bg-feedback-success" />
             Open to product design roles
           </p>
           <p className="text-overline uppercase text-text-link">Product Designer</p>
           <h1 id="hero-heading" className="text-balance font-display text-h1 font-bold tracking-tight text-text-primary sm:text-display">
             I design complex software that&apos;s easy to use.
           </h1>
-          <p className="max-w-2xl text-body text-text-secondary sm:text-body-lg">
+          <p className="max-w-measure text-body text-text-secondary sm:text-body-lg">
             I work on enterprise and SaaS products — the research, the UX, and the design systems behind them. I like getting
             into the messy details, and I work closely with engineers so the thing we ship matches the thing we designed.
           </p>
@@ -49,8 +49,8 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-2 gap-150 sm:gap-250 lg:grid-rows-[17.5rem_1fr]">
-          <motion.div {...rise(0.08)} className={`${card} min-h-[12.5rem] bg-background-surface-subtle`}>
+        <div className="grid grid-cols-2 gap-150 sm:gap-250 lg:grid-rows-hero-start">
+          <motion.div {...rise(0.08)} className={`${card} min-h-panel-sm bg-background-surface-subtle`}>
             <Image
               src="/mernel-avatar.png"
               alt="Illustrated portrait of Mernel Tusoy"

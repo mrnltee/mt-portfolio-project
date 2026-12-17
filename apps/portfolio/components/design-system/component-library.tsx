@@ -146,19 +146,19 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
             {code && (
               <TabsList aria-label={`${title} view`} className="gap-200 border-0">
                 <TabsTrigger value="preview" className={trigger}>
-                  <Eye className="h-4 w-4" aria-hidden="true" /> Preview
+                  <Eye className="size-icon-sm" aria-hidden="true" /> Preview
                 </TabsTrigger>
                 {hasPlayground && (
                   <TabsTrigger value="playground" className={trigger}>
-                    <SlidersHorizontal className="h-4 w-4" aria-hidden="true" /> Playground
+                    <SlidersHorizontal className="size-icon-sm" aria-hidden="true" /> Playground
                   </TabsTrigger>
                 )}
                 <TabsTrigger value="code" className={trigger}>
-                  <Code2 className="h-4 w-4" aria-hidden="true" /> Code
+                  <Code2 className="size-icon-sm" aria-hidden="true" /> Code
                 </TabsTrigger>
               </TabsList>
             )}
-            <span aria-hidden="true" className="mb-150 hidden h-4 w-px bg-border-default sm:block" />
+            <span aria-hidden="true" className="mb-150 hidden h-200 w-px bg-border-default sm:block" />
             <div className="mb-150 flex items-center gap-150">
               <IconButton
                 size="sm"
@@ -168,14 +168,14 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
                 onClick={toggle}
                 className={cn(flipped && "bg-action-accent-subtle text-action-on-accent-subtle")}
               >
-                {opposite === "dark" ? <Moon className="h-4 w-4" aria-hidden="true" /> : <Sun className="h-4 w-4" aria-hidden="true" />}
+                {opposite === "dark" ? <Moon className="size-icon-sm" aria-hidden="true" /> : <Sun className="size-icon-sm" aria-hidden="true" />}
               </IconButton>
               {code && (
                 <Link
                   href={`/design-system/sandbox?example=${id}`}
                   className="focus-ring inline-flex items-center gap-75 rounded-control text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:text-action-primary"
                 >
-                  <FlaskConical className="h-4 w-4" aria-hidden="true" /> Sandbox
+                  <FlaskConical className="size-icon-sm" aria-hidden="true" /> Sandbox
                 </Link>
               )}
             </div>
@@ -204,7 +204,7 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
                   className="shrink-0 gap-75 self-start sm:self-auto"
                   onClick={() => downloadText(exampleFileName(title), code)}
                 >
-                  <Download className="h-4 w-4" aria-hidden="true" /> {exampleFileName(title)}
+                  <Download className="size-icon-sm" aria-hidden="true" /> {exampleFileName(title)}
                 </Button>
               </div>
             </TabsContent>
@@ -287,17 +287,17 @@ export function ComponentLibrary() {
           <Demo title="Icon button" note="An icon-only button. Always give it an aria-label so screen readers can name it.">
             <Field label="Ghost">
               <IconButton aria-label="Notifications" variant="ghost">
-                <Bell className="h-5 w-5" />
+                <Bell className="size-icon-md" />
               </IconButton>
             </Field>
             <Field label="Secondary">
               <IconButton aria-label="Settings" variant="secondary">
-                <Settings className="h-5 w-5" />
+                <Settings className="size-icon-md" />
               </IconButton>
             </Field>
             <Field label="Primary">
               <IconButton aria-label="Add" variant="primary">
-                <Plus className="h-5 w-5" />
+                <Plus className="size-icon-md" />
               </IconButton>
             </Field>
           </Demo>
@@ -331,14 +331,14 @@ export function ComponentLibrary() {
               <DropdownMenuContent align="start">
                 <DropdownMenuLabel>Manage</DropdownMenuLabel>
                 <DropdownMenuItem>
-                  <Pencil className="h-4 w-4" /> Edit
+                  <Pencil className="size-icon-sm" /> Edit
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Copy className="h-4 w-4" /> Duplicate
+                  <Copy className="size-icon-sm" /> Duplicate
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem className="text-feedback-error">
-                  <Trash2 className="h-4 w-4" /> Delete
+                  <Trash2 className="size-icon-sm" /> Delete
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -346,12 +346,12 @@ export function ComponentLibrary() {
 
           <Demo title="Toolbar" note="A row of tools. Tab enters it once; arrow keys move between tools.">
             <Toolbar aria-label="Formatting">
-              <ToolbarButton aria-label="Bold"><Bold className="h-4 w-4" /></ToolbarButton>
-              <ToolbarButton aria-label="Italic"><Italic className="h-4 w-4" /></ToolbarButton>
-              <ToolbarButton aria-label="Underline"><Underline className="h-4 w-4" /></ToolbarButton>
+              <ToolbarButton aria-label="Bold"><Bold className="size-icon-sm" /></ToolbarButton>
+              <ToolbarButton aria-label="Italic"><Italic className="size-icon-sm" /></ToolbarButton>
+              <ToolbarButton aria-label="Underline"><Underline className="size-icon-sm" /></ToolbarButton>
               <ToolbarSeparator />
-              <ToolbarButton aria-label="Align left"><AlignLeft className="h-4 w-4" /></ToolbarButton>
-              <ToolbarButton aria-label="Align center"><AlignCenter className="h-4 w-4" /></ToolbarButton>
+              <ToolbarButton aria-label="Align left"><AlignLeft className="size-icon-sm" /></ToolbarButton>
+              <ToolbarButton aria-label="Align center"><AlignCenter className="size-icon-sm" /></ToolbarButton>
             </Toolbar>
           </Demo>
         </Category>
@@ -545,9 +545,9 @@ export function ComponentLibrary() {
             </Field>
             <Field label="Skeleton">
               <div className="flex w-56 flex-col gap-100">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-4/5" />
-                <Skeleton className="h-4 w-2/3" />
+                <Skeleton className="h-200 w-full" />
+                <Skeleton className="h-200 w-4/5" />
+                <Skeleton className="h-200 w-2/3" />
               </div>
             </Field>
           </Demo>
@@ -555,7 +555,7 @@ export function ComponentLibrary() {
           <Demo title="Empty state" note="What to show when there's nothing here yet, and what to do next.">
             <EmptyState
               className="w-full max-w-md"
-              icon={<Inbox className="h-6 w-6" />}
+              icon={<Inbox className="size-icon-lg" />}
               title="No projects yet"
               description="When you add case studies they'll appear here."
               action={<Button size="sm">Add a project</Button>}
@@ -575,7 +575,7 @@ export function ComponentLibrary() {
           <Demo title="Tooltip" note="A short hint that appears on hover or keyboard focus.">
             <Tooltip content="More options">
               <IconButton aria-label="More options" variant="secondary">
-                <MoreHorizontal className="h-5 w-5" />
+                <MoreHorizontal className="size-icon-md" />
               </IconButton>
             </Tooltip>
           </Demo>
@@ -764,7 +764,7 @@ export function ComponentLibrary() {
           <Demo title="Lucide" note="The general-purpose icon set (lucide-react).">
             <div className="flex flex-wrap items-center gap-200 text-text-primary">
               {LUCIDE.map((Icon, i) => (
-                <Icon key={i} className="h-5 w-5" aria-hidden="true" />
+                <Icon key={i} className="size-icon-md" aria-hidden="true" />
               ))}
             </div>
           </Demo>

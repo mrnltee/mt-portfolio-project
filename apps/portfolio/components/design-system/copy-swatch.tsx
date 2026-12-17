@@ -33,7 +33,7 @@ export function RampSwatch({ ramp, step, hex }: { ramp: string; step: string; he
     >
       <span
         aria-hidden="true"
-        className="h-12 rounded-field border border-border-default transition-transform duration-fast ease-standard group-hover:-translate-y-25 group-hover:shadow-raised"
+        className="h-600 rounded-field border border-border-default transition-transform duration-fast ease-standard group-hover:-translate-y-25 group-hover:shadow-raised"
         style={{ backgroundColor: hex }}
       />
       <span aria-hidden="true" className="px-25 text-caption font-medium text-text-primary">

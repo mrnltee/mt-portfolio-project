@@ -15,7 +15,7 @@ Input.displayName = "Input";
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(({ className, ...props }, ref) => (
-  <textarea ref={ref} className={cn(fieldStyles, "min-h-32 resize-y", className)} {...props} />
+  <textarea ref={ref} className={cn(fieldStyles, "min-h-textarea resize-y", className)} {...props} />
 ));
 Textarea.displayName = "Textarea";
 

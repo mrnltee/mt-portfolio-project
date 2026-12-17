@@ -17,7 +17,7 @@ export const DropdownMenuContent = forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 min-w-[11rem] rounded-card border border-border-default bg-background-surface p-50 shadow-overlay",
+        "z-50 min-w-menu rounded-card border border-border-default bg-background-surface p-50 shadow-overlay",
         className,
       )}
       {...props}

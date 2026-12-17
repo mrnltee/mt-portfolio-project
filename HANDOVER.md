@@ -95,13 +95,10 @@ code.** These are what a quick review found, from most to least likely to be wor
    The `CaseStudy` type in `types/project.ts` must stay the contract.
 3. **`components/sections/case-study-template.tsx` (~280 lines)** could be broken into smaller
    section components.
-4. **Bracketed one-off sizes** that may deserve tokens or a documented exception:
-   - `backdrop-blur-[2px]` and `bg-black/50` in `components/ui/dialog.tsx`; an overlay token exists
-     (`overlay` group).
-   - `min-w-[720px]` in `components/design-system/color-section.tsx`.
-   - `max-h-[680px]` and `bg-white` in `components/design-system/mt-design-overview.tsx`.
-   - `h-[3px]` and `max-w-[140px]` in `components/sections/brand-story.tsx`.
-   - `w-[300px] sm:w-[320px]` in `components/sections/brand-mark.tsx`.
+4. **Bracketed one-off sizes: mostly done (Dec 2026).** Layout, media and component sizes now come from
+   `@mt/tokens` (see the Sizes rule in `apps/portfolio/CLAUDE.md`). Left: the colour `bg-black/50` on the dialog
+   overlay (an `overlay.scrim` token exists), `BrandStory`'s `h-[3px]` and `max-w-[140px]` (see 5), and the
+   /design-system demo frames.
 5. **Possibly unused components:** `BrandStory`, `CareerTimeline` and `LinkList` are referenced only
    by their own files or the design-system demo. Check with a full search before you delete any
    of them.

@@ -33,13 +33,13 @@ export default function Example() {
   return (
     <div className="flex items-center gap-150">
       <IconButton aria-label="Notifications" variant="ghost">
-        <Bell className="h-5 w-5" />
+        <Bell className="size-icon-md" />
       </IconButton>
       <IconButton aria-label="Settings" variant="secondary">
-        <Settings className="h-5 w-5" />
+        <Settings className="size-icon-md" />
       </IconButton>
       <IconButton aria-label="Add" variant="primary">
-        <Plus className="h-5 w-5" />
+        <Plus className="size-icon-md" />
       </IconButton>
     </div>
   );
@@ -92,11 +92,11 @@ export default function Example() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuLabel>Manage</DropdownMenuLabel>
-        <DropdownMenuItem><Pencil className="h-4 w-4" /> Edit</DropdownMenuItem>
-        <DropdownMenuItem><Copy className="h-4 w-4" /> Duplicate</DropdownMenuItem>
+        <DropdownMenuItem><Pencil className="size-icon-sm" /> Edit</DropdownMenuItem>
+        <DropdownMenuItem><Copy className="size-icon-sm" /> Duplicate</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem className="text-feedback-error">
-          <Trash2 className="h-4 w-4" /> Delete
+          <Trash2 className="size-icon-sm" /> Delete
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -110,12 +110,12 @@ export default function Example() {
   // Arrow keys move between buttons (roving focus).
   return (
     <Toolbar aria-label="Formatting">
-      <ToolbarButton aria-label="Bold"><Bold className="h-4 w-4" /></ToolbarButton>
-      <ToolbarButton aria-label="Italic"><Italic className="h-4 w-4" /></ToolbarButton>
-      <ToolbarButton aria-label="Underline"><Underline className="h-4 w-4" /></ToolbarButton>
+      <ToolbarButton aria-label="Bold"><Bold className="size-icon-sm" /></ToolbarButton>
+      <ToolbarButton aria-label="Italic"><Italic className="size-icon-sm" /></ToolbarButton>
+      <ToolbarButton aria-label="Underline"><Underline className="size-icon-sm" /></ToolbarButton>
       <ToolbarSeparator />
-      <ToolbarButton aria-label="Align left"><AlignLeft className="h-4 w-4" /></ToolbarButton>
-      <ToolbarButton aria-label="Align center"><AlignCenter className="h-4 w-4" /></ToolbarButton>
+      <ToolbarButton aria-label="Align left"><AlignLeft className="size-icon-sm" /></ToolbarButton>
+      <ToolbarButton aria-label="Align center"><AlignCenter className="size-icon-sm" /></ToolbarButton>
     </Toolbar>
   );
 }`,
@@ -416,9 +416,9 @@ export default function Example() {
       <Progress value={60} label="Upload progress" className="w-56" />
       <Spinner />
       <div className="flex w-56 flex-col gap-100">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-4/5" />
-        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="h-200 w-full" />
+        <Skeleton className="h-200 w-4/5" />
+        <Skeleton className="h-200 w-2/3" />
       </div>
     </div>
   );
@@ -432,7 +432,7 @@ export default function Example() {
   return (
     <EmptyState
       className="w-full max-w-md"
-      icon={<Inbox className="h-6 w-6" />}
+      icon={<Inbox className="size-icon-lg" />}
       title="No projects yet"
       description="When you add case studies they'll appear here."
       action={<Button size="sm">Add a project</Button>}
@@ -463,7 +463,7 @@ export default function Example() {
     <TooltipProvider delayDuration={200}>
       <Tooltip content="More options">
         <IconButton aria-label="More options" variant="secondary">
-          <MoreHorizontal className="h-5 w-5" />
+          <MoreHorizontal className="size-icon-md" />
         </IconButton>
       </Tooltip>
     </TooltipProvider>
@@ -537,12 +537,12 @@ export default function Example() {
   // Decorative icons are hidden from assistive tech.
   return (
     <div className="flex items-center gap-200 text-text-primary">
-      <Home className="h-5 w-5" aria-hidden="true" />
-      <Search className="h-5 w-5" aria-hidden="true" />
-      <Settings className="h-5 w-5" aria-hidden="true" />
-      <Bell className="h-5 w-5" aria-hidden="true" />
-      <Heart className="h-5 w-5" aria-hidden="true" />
-      <Star className="h-5 w-5" aria-hidden="true" />
+      <Home className="size-icon-md" aria-hidden="true" />
+      <Search className="size-icon-md" aria-hidden="true" />
+      <Settings className="size-icon-md" aria-hidden="true" />
+      <Bell className="size-icon-md" aria-hidden="true" />
+      <Heart className="size-icon-md" aria-hidden="true" />
+      <Star className="size-icon-md" aria-hidden="true" />
     </div>
   );
 }`,

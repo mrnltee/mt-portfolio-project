@@ -144,7 +144,7 @@ export function BrandMark({ compact = false }: { compact?: boolean } = {}) {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label="Open the story behind this brand mark"
-        className={`focus-ring brand-glow group relative max-w-full shrink-0 cursor-pointer select-none rounded-card ${compact ? "w-36 sm:w-40" : "w-[300px] sm:w-[320px]"}`}
+        className={`focus-ring brand-glow group relative max-w-full shrink-0 cursor-pointer select-none rounded-card ${compact ? "w-brand-mark-compact sm:w-brand-mark-compact-wide" : "w-brand-mark sm:w-brand-mark-wide"}`}
         onMouseMove={reduce ? undefined : onMove}
         onMouseEnter={reduce ? undefined : onMove}
         onMouseLeave={reduce ? undefined : onLeave}
