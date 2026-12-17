@@ -142,7 +142,7 @@ export function MtThemeExplorer({ rows }: { rows: BrandRow[] }) {
             Accent overlay
           </p>
           <Select value={accent} onValueChange={setAccent}>
-            <SelectTrigger aria-labelledby="mt-accent-label" className="h-control-sm w-48 text-body-sm">
+            <SelectTrigger aria-labelledby="mt-accent-label" className="h-control-sm w-docs-select-md text-body-sm">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

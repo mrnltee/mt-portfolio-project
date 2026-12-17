@@ -125,7 +125,7 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
   const preview = (
     <div
       data-theme={stageTheme}
-      className="ds-preview-stage flex min-h-40 flex-wrap items-start gap-x-500 gap-y-300 bg-background-surface p-300 text-body text-text-primary sm:p-400"
+      className="ds-preview-stage flex min-h-docs-stage flex-wrap items-start gap-x-500 gap-y-300 bg-background-surface p-300 text-body text-text-primary sm:p-400"
     >
       {children}
     </div>
@@ -380,24 +380,24 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Textarea" note="For longer answers that run over several lines.">
-            <Textarea placeholder="Write a message…" className="w-full max-w-md" />
+            <Textarea placeholder="Write a message…" className="w-full max-w-docs-panel-md" />
           </Demo>
 
           <Demo title="Form field" note="Ties a label, hint and error message to any control.">
-            <FormField label="Work email" hint="Used only for role inquiries." required className="w-64">
+            <FormField label="Work email" hint="Used only for role inquiries." required className="w-docs-field">
               {(p) => <Input placeholder="you@company.com" {...p} />}
             </FormField>
-            <FormField label="Work email" error="Enter a valid email address." className="w-64">
+            <FormField label="Work email" error="Enter a valid email address." className="w-docs-field">
               {(p) => <Input defaultValue="not-an-email" {...p} />}
             </FormField>
           </Demo>
 
           <Demo title="Search field" note="A text field with a search icon.">
-            <SearchField placeholder="Search…" className="w-64" />
+            <SearchField placeholder="Search…" className="w-docs-field" />
           </Demo>
 
           <Demo title="Select" note="Pick one option from a list, by mouse, keyboard or screen reader.">
-            <FormField label="Design tool" className="w-56">
+            <FormField label="Design tool" className="w-docs-field-narrow">
               {(p) => (
                 <Select defaultValue="figma">
                   <SelectTrigger {...p}>
@@ -414,7 +414,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Combobox / Autocomplete" note="Type to filter a long list, then pick one.">
-            <FormField label="Tool" className="w-64">
+            <FormField label="Tool" className="w-docs-field">
               {(p) => <Combobox {...p} options={TOOLS} value={combo} onValueChange={setCombo} placeholder="Select a tool" />}
             </FormField>
           </Demo>
@@ -443,7 +443,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Slider" note="Choose a value on a range by dragging or with the arrow keys.">
-            <Slider defaultValue={[40]} max={100} step={1} className="w-64" />
+            <Slider defaultValue={[40]} max={100} step={1} className="w-docs-field" />
           </Demo>
 
           <Demo title="Date picker" note="A calendar in a popover for picking one date.">
@@ -451,7 +451,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="File upload" note="Click to browse, or drop files onto it.">
-            <FileUpload className="w-full max-w-md" multiple />
+            <FileUpload className="w-full max-w-docs-panel-md" multiple />
           </Demo>
         </Category>
 
@@ -466,7 +466,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Tabs" note="Switch between related panels without leaving the page.">
-            <Tabs defaultValue="overview" className="w-full max-w-md">
+            <Tabs defaultValue="overview" className="w-full max-w-docs-panel-md">
               <TabsList>
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="specs">Specs</TabsTrigger>
@@ -503,7 +503,7 @@ export function ComponentLibrary() {
 
           <Demo title="Link list" note="A list of links, each with a short description.">
             <LinkList
-              className="w-full max-w-md"
+              className="w-full max-w-docs-panel-md"
               items={[
                 { label: "Case studies", href: "/case-studies", description: "Full project write-ups" },
                 { label: "Design system", href: "/design-system", description: "Tokens & components" },
@@ -516,7 +516,7 @@ export function ComponentLibrary() {
         {/* ---------------- FEEDBACK & STATUS ---------------- */}
         <Category title="Feedback & status">
           <Demo title="Inline alert" note="A message inside the page, with its own colour and icon for each status.">
-            <div className="flex w-full max-w-lg flex-col gap-150">
+            <div className="flex w-full max-w-docs-panel-lg flex-col gap-150">
               <Alert variant="info" title="Heads up">This is an informational message.</Alert>
               <Alert variant="success" title="Saved">Your changes were saved.</Alert>
               <Alert variant="warning" title="Careful">This action needs review.</Alert>
@@ -525,7 +525,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Banner" note="A full-width message across a section, with an optional action.">
-            <div className="w-full max-w-xl overflow-hidden rounded-card">
+            <div className="w-full max-w-docs-panel-xl overflow-hidden rounded-card">
               <Banner variant="info" action={<Button size="sm" variant="tertiary">Review</Button>}>
                 A new design token release is available.
               </Banner>
@@ -538,13 +538,13 @@ export function ComponentLibrary() {
 
           <Demo title="Progress · Spinner · Skeleton" note="Three ways to show that something is loading.">
             <Field label="Progress (60%)">
-              <Progress value={60} label="Upload progress" className="w-56" />
+              <Progress value={60} label="Upload progress" className="w-docs-field-narrow" />
             </Field>
             <Field label="Spinner">
               <Spinner />
             </Field>
             <Field label="Skeleton">
-              <div className="flex w-56 flex-col gap-100">
+              <div className="flex w-docs-field-narrow flex-col gap-100">
                 <Skeleton className="h-200 w-full" />
                 <Skeleton className="h-200 w-4/5" />
                 <Skeleton className="h-200 w-2/3" />
@@ -554,7 +554,7 @@ export function ComponentLibrary() {
 
           <Demo title="Empty state" note="What to show when there's nothing here yet, and what to do next.">
             <EmptyState
-              className="w-full max-w-md"
+              className="w-full max-w-docs-panel-md"
               icon={<Inbox className="size-icon-lg" />}
               title="No projects yet"
               description="When you add case studies they'll appear here."
@@ -587,7 +587,7 @@ export function ComponentLibrary() {
                 <DialogTrigger asChild>
                   <Button variant="secondary" size="sm">Basic</Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-md">
+                <DialogContent className="max-w-dialog-md">
                   <DialogTitle>Dialog title</DialogTitle>
                   <DialogDescription className="mt-100">
                     Use a dialog for one focused task, or a message that needs the reader&apos;s full attention
@@ -606,7 +606,7 @@ export function ComponentLibrary() {
                 <DialogTrigger asChild>
                   <Button variant="secondary" size="sm">Confirmation</Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-md">
+                <DialogContent className="max-w-dialog-md">
                   <DialogTitle>Publish changes?</DialogTitle>
                   <DialogDescription className="mt-100">
                     Your draft will go live immediately and be visible to everyone. You can unpublish it later.
@@ -627,7 +627,7 @@ export function ComponentLibrary() {
                 <DialogTrigger asChild>
                   <Button variant="secondary" size="sm">Destructive</Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-md">
+                <DialogContent className="max-w-dialog-md">
                   <DialogTitle>Delete this item?</DialogTitle>
                   <DialogDescription className="mt-100">
                     This can&apos;t be undone. The item and everything in it will be permanently removed.
@@ -648,10 +648,10 @@ export function ComponentLibrary() {
                 <DialogTrigger asChild>
                   <Button variant="secondary" size="sm">Small</Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-sm">
+                <DialogContent className="max-w-dialog-sm">
                   <DialogTitle>Quick note</DialogTitle>
                   <DialogDescription className="mt-100">
-                    A compact dialog (max-w-sm) for a short message or a single confirmation.
+                    A compact dialog (max-w-dialog-sm) for a short message or a single confirmation.
                   </DialogDescription>
                   <div className="mt-300 flex justify-end">
                     <DialogClose asChild>
@@ -666,10 +666,10 @@ export function ComponentLibrary() {
                 <DialogTrigger asChild>
                   <Button variant="secondary" size="sm">Large</Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-2xl">
+                <DialogContent className="max-w-dialog-2xl">
                   <DialogTitle>Large dialog</DialogTitle>
                   <DialogDescription className="mt-100">
-                    A wider panel (max-w-2xl) for richer content, like a form, a comparison, or a preview.
+                    A wider panel (max-w-dialog-2xl) for richer content, like a form, a comparison, or a preview.
                   </DialogDescription>
                   <div className="mt-200 grid grid-cols-1 gap-150 sm:grid-cols-2">
                     <div className="rounded-card border border-border-default bg-background-surface-subtle/50 p-200 text-body-sm text-text-secondary">
@@ -692,7 +692,7 @@ export function ComponentLibrary() {
                 <DialogTrigger asChild>
                   <Button variant="secondary" size="sm">Scrollable</Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-lg">
+                <DialogContent className="max-w-dialog">
                   <DialogTitle>Terms of service</DialogTitle>
                   <DialogDescription className="mt-100">Review the details below before you continue.</DialogDescription>
                   <div className="mt-200 max-h-[45vh] space-y-150 overflow-y-auto pr-50 text-body-sm text-text-secondary">
@@ -735,7 +735,7 @@ export function ComponentLibrary() {
         {/* ---------------- CONTENT & LAYOUT ---------------- */}
         <Category title="Content & layout">
           <Demo title="Card" note="A surface for grouping content. It lifts on hover.">
-            <div className="grid w-full grid-cols-1 gap-300 sm:max-w-xl sm:grid-cols-2">
+            <div className="grid w-full grid-cols-1 gap-300 sm:max-w-docs-panel-xl sm:grid-cols-2">
               <Card>
                 <CardBody>
                   <p className="text-body-sm text-text-secondary">Default elevation</p>

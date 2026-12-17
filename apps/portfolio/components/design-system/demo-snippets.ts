@@ -125,7 +125,7 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-sm gap-200">
+    <div className="grid w-full max-w-docs-panel-sm gap-200">
       <div>
         <Label htmlFor="email">Email</Label>
         <Input id="email" type="email" placeholder="you@example.com" />
@@ -146,7 +146,7 @@ export default function Example() {
   Textarea: `import { Textarea } from "@/components/ui/input";
 
 export default function Example() {
-  return <Textarea aria-label="Message" placeholder="Write a message…" className="w-full max-w-md" />;
+  return <Textarea aria-label="Message" placeholder="Write a message…" className="w-full max-w-docs-panel-md" />;
 }`,
 
   "Form field": `import { FormField } from "@/components/ui/form-field";
@@ -155,7 +155,7 @@ import { Input } from "@/components/ui/input";
 export default function Example() {
   // FormField wires the label, hint and error to the control through render props.
   return (
-    <div className="grid w-full max-w-sm gap-300">
+    <div className="grid w-full max-w-docs-panel-sm gap-300">
       <FormField label="Work email" hint="Used only for role inquiries." required>
         {(props) => <Input placeholder="you@company.com" {...props} />}
       </FormField>
@@ -169,7 +169,7 @@ export default function Example() {
   "Search field": `import { SearchField } from "@/components/ui/search-field";
 
 export default function Example() {
-  return <SearchField aria-label="Search" placeholder="Search…" className="w-64" />;
+  return <SearchField aria-label="Search" placeholder="Search…" className="w-docs-field" />;
 }`,
 
   Select: `import { FormField } from "@/components/ui/form-field";
@@ -177,7 +177,7 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@
 
 export default function Example() {
   return (
-    <FormField label="Design tool" className="w-56">
+    <FormField label="Design tool" className="w-docs-field-narrow">
       {(props) => (
         <Select defaultValue="figma">
           <SelectTrigger {...props}>
@@ -208,7 +208,7 @@ const TOOLS = [
 export default function Example() {
   const [tool, setTool] = useState<string>();
   return (
-    <FormField label="Tool" className="w-64">
+    <FormField label="Tool" className="w-docs-field">
       {(props) => (
         <Combobox {...props} options={TOOLS} value={tool} onValueChange={setTool} placeholder="Select a tool" />
       )}
@@ -243,7 +243,7 @@ export default function Example() {
   Slider: `import { Slider } from "@/components/ui/slider";
 
 export default function Example() {
-  return <Slider aria-label="Volume" defaultValue={[40]} max={100} step={1} className="w-64" />;
+  return <Slider aria-label="Volume" defaultValue={[40]} max={100} step={1} className="w-docs-field" />;
 }`,
 
   "Date picker": `import { useState } from "react";
@@ -258,7 +258,7 @@ export default function Example() {
 
 export default function Example() {
   // Click to browse, or drag and drop files onto it.
-  return <FileUpload multiple className="w-full max-w-md" />;
+  return <FileUpload multiple className="w-full max-w-docs-panel-md" />;
 }`,
 
   /* ---------------- Navigation ---------------- */
@@ -279,7 +279,7 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <Tabs defaultValue="overview" className="w-full max-w-md">
+    <Tabs defaultValue="overview" className="w-full max-w-docs-panel-md">
       <TabsList>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="specs">Specs</TabsTrigger>
@@ -343,7 +343,7 @@ export default function Example() {
 export default function Example() {
   return (
     <LinkList
-      className="w-full max-w-md"
+      className="w-full max-w-docs-panel-md"
       items={[
         { label: "Case studies", href: "/case-studies", description: "Full project write-ups" },
         { label: "Design system", href: "/design-system", description: "Tokens & components" },
@@ -358,7 +358,7 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <div className="flex w-full max-w-lg flex-col gap-150">
+    <div className="flex w-full max-w-docs-panel-lg flex-col gap-150">
       <Alert variant="info" title="Heads up">This is an informational message.</Alert>
       <Alert variant="success" title="Saved">Your changes were saved.</Alert>
       <Alert variant="warning" title="Careful">This action needs review.</Alert>
@@ -372,7 +372,7 @@ import { Button } from "@/components/ui/button";
 
 export default function Example() {
   return (
-    <div className="w-full max-w-xl overflow-hidden rounded-card">
+    <div className="w-full max-w-docs-panel-xl overflow-hidden rounded-card">
       <Banner variant="info" action={<Button size="sm" variant="tertiary">Review</Button>}>
         A new design token release is available.
       </Banner>
@@ -413,9 +413,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function Example() {
   return (
     <div className="flex flex-wrap items-center gap-500">
-      <Progress value={60} label="Upload progress" className="w-56" />
+      <Progress value={60} label="Upload progress" className="w-docs-field-narrow" />
       <Spinner />
-      <div className="flex w-56 flex-col gap-100">
+      <div className="flex w-docs-field-narrow flex-col gap-100">
         <Skeleton className="h-200 w-full" />
         <Skeleton className="h-200 w-4/5" />
         <Skeleton className="h-200 w-2/3" />
@@ -431,7 +431,7 @@ import { Inbox } from "lucide-react";
 export default function Example() {
   return (
     <EmptyState
-      className="w-full max-w-md"
+      className="w-full max-w-docs-panel-md"
       icon={<Inbox className="size-icon-lg" />}
       title="No projects yet"
       description="When you add case studies they'll appear here."
@@ -481,7 +481,7 @@ export default function Example() {
       <DialogTrigger asChild>
         <Button variant="secondary" size="sm">Delete item</Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-dialog-md">
         <DialogTitle>Delete this item?</DialogTitle>
         <DialogDescription className="mt-100">
           This can't be undone. The item and everything in it will be permanently removed.
@@ -504,7 +504,7 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <Card className="w-full max-w-xs">
+    <Card className="w-full max-w-docs-panel-xs">
       <CardBody>
         <p className="font-semibold text-text-primary">Card title</p>
         <p className="mt-50 text-body-sm text-text-secondary">Supporting text sits on the surface colour.</p>

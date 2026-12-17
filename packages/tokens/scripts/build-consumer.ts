@@ -214,6 +214,11 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
     else if (p[0] === 'media') mediaWidth[p[2] === 'default' ? p[1] : `${p[1]}-${p[2]}`] = `var(${n})`;
     else if (p[0] === 'shape' && p[1] === 'border-width') borderWidth[p[2]] = `var(${n})`;
     else if (p[0] === 'effect' && p[1] === 'blur') backdropBlur[p[2]] = `var(${n})`;
+    // Docs sizes → <utility>-docs-<role>[-<qualifier>]: docs.panel.max-width-md → max-w-docs-panel-md.
+    else if (p[0] === 'docs' && p.length === 3) {
+      const m = p[2].match(COMPONENT_SIZE_RE);
+      if (m) componentSize[COMPONENT_SIZE_PROP[m[2]]][['docs', p[1], m[1], m[3]].filter(Boolean).join('-')] = `var(${n})`;
+    }
     // Component-owned sizes → <utility>-<component>[-<qualifier>]: dialog.max-width → max-w-dialog,
     // code-block.max-height-tall → max-h-code-block-tall, toast.viewport-width → w-toast-viewport.
     else if (COMPONENT_FILES.has(p[0]) && p.length === 2) {

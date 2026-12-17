@@ -25,7 +25,7 @@ export function CopyButton({ text }: { text: string }) {
       <Button type="button" variant="secondary" size="sm" onClick={handleCopy}>
         {copyState === "copied" ? "Copied!" : copyState === "error" ? "Copy unavailable" : "Copy prompt"}
       </Button>
-      <p role="status" aria-live="polite" className="max-w-56 text-right text-caption text-feedback-error">
+      <p role="status" aria-live="polite" className="max-w-docs-status text-right text-caption text-feedback-error">
         {copyState === "error" ? "Clipboard access failed. Select and copy the prompt text manually." : ""}
       </p>
     </div>

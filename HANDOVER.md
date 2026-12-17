@@ -97,7 +97,7 @@ code.** These are what a quick review found, from most to least likely to be wor
    section components.
 4. **Bracketed one-off sizes: mostly done (Dec 2026).** Layout, media and component sizes now come from
    `@mt/tokens` (see the Sizes rule in `apps/portfolio/CLAUDE.md`). Left: the colour `bg-black/50` on the dialog
-   overlay (an `overlay.scrim` token exists) and the /design-system demo frames.
+   overlay (an `overlay.scrim` token exists). The /design-system demo frames use the `docs` group.
 5. **No unused components found (checked Dec 2026).** An earlier note listed `BrandStory`, `CareerTimeline` and
    `LinkList` as possibly unused; all three are in use. `brand-mark.tsx` opens `BrandStoryDialog` (the "Why the box
    is empty" dialog behind the hero box), the About page renders `CareerTimeline`, and `LinkList` is a

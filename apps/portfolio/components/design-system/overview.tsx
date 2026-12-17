@@ -32,7 +32,7 @@ const MINI: Record<string, ReactNode> = {
     </div>
   ),
   spacing: (
-    <div className="flex w-full max-w-40 flex-col gap-75">
+    <div className="flex w-full max-w-docs-thumb-sm flex-col gap-75">
       {["w-1/4", "w-2/5", "w-3/5", "w-4/5", "w-full"].map((w) => (
         <span key={w} className={`h-75 rounded-pill bg-action-primary ${w}`} />
       ))}
@@ -46,7 +46,7 @@ const MINI: Record<string, ReactNode> = {
       </Button>
     </div>
   ),
-  "input-form-controls": <Input placeholder="you@company.com" className="max-w-48 py-75 text-body-sm" tabIndex={-1} />,
+  "input-form-controls": <Input placeholder="you@company.com" className="max-w-docs-thumb-md py-75 text-body-sm" tabIndex={-1} />,
   navigation: (
     <div className="flex gap-200 border-b border-border-default text-body-sm font-medium">
       <span className="-mb-px border-b-2 border-action-primary pb-75 text-text-primary">Overview</span>

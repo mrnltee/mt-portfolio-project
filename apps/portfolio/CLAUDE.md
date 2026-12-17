@@ -84,9 +84,14 @@ use a token class or `--mt-*` CSS variable.
     `media`, `inspector`, `controls`, `list`), e.g. `lg:grid-cols-media-end`; panel heights: `min-h-panel-sm`…`-4xl`;
   - artwork frames: `w-phone-2xs`…`-2xl`, `w-brand-mark(-wide|-compact|-compact-wide)`, `w-prototype(-wide)`,
     `max-w-logo(-wide)`, `max-h-logo`, `max-w-letter-cube`; a short accent rule: `h-rule` (3px);
-  - sizes a component owns come from its component tokens: `max-w-dialog`, `max-w-tooltip`, `w-toast-viewport`,
+  - sizes a component owns come from its component tokens: `max-w-dialog` (and `-sm|-md|-xl|-2xl`), `max-w-tooltip`, `w-toast-viewport`,
     `min-w-menu`, `max-h-listbox`, `min-h-textarea`, `w-side-nav`, `w-switch-track`, `max-h-code-block(-tall)`,
     `border-control`, `backdrop-blur-dialog`.
+  - documentation pages (/design-system, the sandbox, how-this-was-built) use the `docs` group:
+    `w-docs-field(-narrow)`, `max-w-docs-panel-xs`…`-xl`, `w-docs-select-sm|md`, `max-w-docs-thumb-sm|md`,
+    `min-h-docs-stage(-tall)`, `h-docs-figure`, `h-docs-editor`, `max-w-docs-viewport-phone|tablet`,
+    `max-w-docs-error`, `max-h-docs-error`, `max-w-docs-status`, `max-h-docs-command-list`. Demo snippets use them
+    too, so the live demo and its code stay identical.
   Values live in `packages/tokens/src/semantic/layout.json` and `component/*.json`. Viewport-relative sizes
   (`h-[72dvh]`, `max-w-[100vw]`) are allowed; a fixed offset inside them uses a token:
   `max-h-[calc(100dvh-theme(spacing.400))]`.

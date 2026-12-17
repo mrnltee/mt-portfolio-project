@@ -163,6 +163,12 @@
           "unit": "rem"
         }
       },
+      "side-nav": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      },
       "xs": {
         "$value": {
           "value": 20,
@@ -175,9 +181,27 @@
           "unit": "rem"
         }
       },
+      "md": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
+        }
+      },
       "lg": {
         "$value": {
           "value": 32,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 36,
+          "unit": "rem"
+        }
+      },
+      "2xl": {
+        "$value": {
+          "value": 42,
           "unit": "rem"
         }
       },
@@ -191,12 +215,6 @@
         "$value": {
           "value": 720,
           "unit": "px"
-        }
-      },
-      "side-nav": {
-        "$value": {
-          "value": 14,
-          "unit": "rem"
         }
       }
     },
@@ -340,6 +358,158 @@
         "$value": {
           "value": 140,
           "unit": "px"
+        }
+      }
+    }
+  },
+  "docs": {
+    "$type": "dimension",
+    "$description": "Sizes for the portfolio's documentation pages (/design-system, the sandbox, how-this-was-built): demo frames, preview stages and tool panels. The key names the utility: docs.<role>.<property>[-<qualifier>] → <utility>-docs-<role>[-<qualifier>], e.g. docs.panel.max-width-md → max-w-docs-panel-md.",
+    "field": {
+      "width": {
+        "$value": {
+          "value": 16,
+          "unit": "rem"
+        }
+      },
+      "width-narrow": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      }
+    },
+    "panel": {
+      "max-width-xs": {
+        "$value": {
+          "value": 20,
+          "unit": "rem"
+        }
+      },
+      "max-width-sm": {
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        }
+      },
+      "max-width-md": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
+        }
+      },
+      "max-width-lg": {
+        "$value": {
+          "value": 32,
+          "unit": "rem"
+        }
+      },
+      "max-width-xl": {
+        "$value": {
+          "value": 36,
+          "unit": "rem"
+        }
+      }
+    },
+    "select": {
+      "width-sm": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      },
+      "width-md": {
+        "$value": {
+          "value": 12,
+          "unit": "rem"
+        }
+      }
+    },
+    "thumb": {
+      "max-width-sm": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      },
+      "max-width-md": {
+        "$value": {
+          "value": 12,
+          "unit": "rem"
+        }
+      }
+    },
+    "stage": {
+      "min-height": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      },
+      "min-height-tall": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      }
+    },
+    "figure": {
+      "height": {
+        "$value": {
+          "value": 18,
+          "unit": "rem"
+        }
+      }
+    },
+    "viewport": {
+      "max-width-phone": {
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        }
+      },
+      "max-width-tablet": {
+        "$value": {
+          "value": 48,
+          "unit": "rem"
+        }
+      }
+    },
+    "editor": {
+      "height": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
+        }
+      }
+    },
+    "error": {
+      "max-width": {
+        "$value": {
+          "value": 32,
+          "unit": "rem"
+        }
+      },
+      "max-height": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      }
+    },
+    "status": {
+      "max-width": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      }
+    },
+    "command-list": {
+      "max-height": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
         }
       }
     }

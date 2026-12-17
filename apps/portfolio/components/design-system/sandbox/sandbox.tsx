@@ -29,7 +29,7 @@ const titleFor = (slug: string | null) => EXAMPLES.find((t) => slugify(t) === sl
 
 type ThemeChoice = "site" | "light" | "dark";
 type WidthChoice = "full" | "tablet" | "phone";
-const WIDTH: Record<WidthChoice, string> = { full: "max-w-none", tablet: "max-w-3xl", phone: "max-w-sm" };
+const WIDTH: Record<WidthChoice, string> = { full: "max-w-none", tablet: "max-w-docs-viewport-tablet", phone: "max-w-docs-viewport-phone" };
 const ACCENTS = overlays.accent.values;
 
 const errorText = (err: unknown) => (err instanceof Error ? err.message : String(err));
@@ -43,7 +43,7 @@ class PreviewBoundary extends Component<{ children: ReactNode }, { error: Error 
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <div role="alert" data-sandbox-error="" className="max-w-lg rounded-card border border-feedback-error bg-feedback-error-surface p-200 text-body-sm text-text-primary">
+      <div role="alert" data-sandbox-error="" className="max-w-docs-error rounded-card border border-feedback-error bg-feedback-error-surface p-200 text-body-sm text-text-primary">
         <p className="font-semibold text-feedback-error">The example threw an error while rendering</p>
         <p className="mt-50 whitespace-pre-wrap font-mono text-caption">{this.state.error.message}</p>
       </div>
@@ -131,7 +131,7 @@ export function Sandbox() {
             value={slugify(title)}
             onValueChange={choose}
             searchPlaceholder="Find a component…"
-            className="w-64"
+            className="w-docs-field"
           />
         </div>
         <div className="flex flex-wrap items-center gap-100">
@@ -147,7 +147,7 @@ export function Sandbox() {
 
       {/* ---------- Editor | Preview ---------- */}
       <div className="grid grid-cols-1 gap-200 lg:h-[calc(100dvh-15rem)] lg:min-h-panel-4xl lg:grid-cols-2">
-        <section aria-label="Code" className="flex h-[28rem] min-h-0 flex-col overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface lg:h-auto">
+        <section aria-label="Code" className="flex h-docs-editor min-h-0 flex-col overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface lg:h-auto">
           <div className="flex items-center justify-between gap-150 border-b border-border-default px-200 py-125">
             <p className="flex min-w-0 items-center gap-100 font-mono text-caption text-text-secondary">
               <FileCode2 className="size-icon-sm shrink-0" aria-hidden="true" />
@@ -166,7 +166,7 @@ export function Sandbox() {
           </p>
         </section>
 
-        <section aria-label="Preview" className="flex h-[28rem] min-h-0 flex-col overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface lg:h-auto">
+        <section aria-label="Preview" className="flex h-docs-editor min-h-0 flex-col overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface lg:h-auto">
           <div className="flex flex-wrap items-center gap-x-200 gap-y-100 border-b border-border-default px-200 py-100">
             <SegmentedControl
               aria-label="Preview theme"
@@ -179,7 +179,7 @@ export function Sandbox() {
               ]}
             />
             <Select value={accent} onValueChange={setAccent}>
-              <SelectTrigger aria-label="Preview accent" className="h-control-sm w-40 text-body-sm">
+              <SelectTrigger aria-label="Preview accent" className="h-control-sm w-docs-select-sm text-body-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -232,7 +232,7 @@ export function Sandbox() {
           </div>
 
           {status === "error" && failure && (
-            <div role="alert" data-sandbox-error="" className="max-h-40 overflow-auto border-t border-feedback-error bg-feedback-error-surface px-200 py-150">
+            <div role="alert" data-sandbox-error="" className="max-h-docs-error overflow-auto border-t border-feedback-error bg-feedback-error-surface px-200 py-150">
               <p className="text-body-sm font-semibold text-feedback-error">
                 {Example ? "Can't run this yet. Showing the last version that worked." : "Can't run this code."}
               </p>

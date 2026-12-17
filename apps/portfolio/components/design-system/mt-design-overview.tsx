@@ -229,7 +229,7 @@ export function MtDesignOverview() {
               </span>
             ))}
           </div>
-          <p className="flex items-start gap-100 text-body-sm text-text-secondary sm:max-w-md">
+          <p className="flex items-start gap-100 text-body-sm text-text-secondary sm:max-w-docs-panel-md">
             <ShieldCheck aria-hidden="true" className="mt-25 size-icon-sm shrink-0 text-feedback-success" />
             Every build is checked: structure, references, tier rules, theme symmetry, and WCAG AA contrast for all
             36 accent variants.
@@ -310,7 +310,7 @@ export function MtDesignOverview() {
                 title={preview.title}
                 width={preview.width}
                 height={preview.height}
-                className="h-72 border-b border-border-default bg-background-surface-subtle"
+                className="h-docs-figure border-b border-border-default bg-background-surface-subtle"
               />
               <div className="p-250">
                 <h4 className="font-display text-h4 font-semibold text-text-primary">{preview.title}</h4>

@@ -88,7 +88,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
       { kind: "text", name: "message", label: "Message", initial: "Save before you leave this page." },
     ],
     render: (v) => (
-      <Alert variant={str(v, "variant") as "info"} title={str(v, "title") || undefined} className="w-full max-w-md">
+      <Alert variant={str(v, "variant") as "info"} title={str(v, "title") || undefined} className="w-full max-w-docs-panel-md">
         {str(v, "message") || null}
       </Alert>
     ),
@@ -112,7 +112,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
         hint={str(v, "hint") || undefined}
         error={v.state === "error" ? "Enter a valid email address." : undefined}
         required={v.required === true}
-        className="w-full max-w-xs"
+        className="w-full max-w-docs-panel-xs"
       >
         {(p) => (
           <Input
@@ -219,7 +219,7 @@ export function PlaygroundPanel({ title, stageTheme }: { title: string; stageThe
       <div className="grid grid-cols-1 md:grid-cols-controls-end">
         <div
           data-theme={stageTheme}
-          className="ds-preview-stage flex min-h-56 items-center justify-center bg-background-surface p-400 text-text-primary"
+          className="ds-preview-stage flex min-h-docs-stage-tall items-center justify-center bg-background-surface p-400 text-text-primary"
         >
           {pg.render(values)}
         </div>

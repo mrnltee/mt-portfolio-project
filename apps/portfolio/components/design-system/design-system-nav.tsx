@@ -153,7 +153,7 @@ function CommandPalette({
       }}
     >
       <DialogContent
-        className="top-[12vh] max-w-xl translate-y-0 overflow-hidden p-0 sm:p-0"
+        className="top-[12vh] max-w-dialog-xl translate-y-0 overflow-hidden p-0 sm:p-0"
         onCloseAutoFocus={(event) => {
           // Jump after the dialog has closed and unlocked scrolling; keep focus on the target, not the trigger.
           if (!pending.current) return;
@@ -176,7 +176,7 @@ function CommandPalette({
               className="h-700 w-full bg-transparent text-body text-text-primary outline-none placeholder:text-text-tertiary"
             />
           </div>
-          <Command.List className={cn("max-h-[min(60vh,28rem)] overflow-y-auto p-100", groupHeading)}>
+          <Command.List className={cn("max-h-[min(60vh,theme(maxHeight.docs-command-list))] overflow-y-auto p-100", groupHeading)}>
             <Command.Empty className="px-150 py-500 text-center text-body-sm text-text-secondary">
               Nothing matches “{query}”.
             </Command.Empty>
