@@ -57,13 +57,13 @@ function LetterCube({ letter }: { letter: "M" | "T" }) {
 
 /** A dash cell for the little Morse legend (M = ▄▄, T = ▄). */
 function Dash() {
-  return <span className="inline-block h-[3px] w-200 rounded-full bg-action-primary align-middle" />;
+  return <span className="inline-block h-rule w-200 rounded-pill bg-action-primary align-middle" />;
 }
 
 export function BrandStoryDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl">
+      <DialogContent className="max-w-measure-narrow">
         <DialogTitle>Why the box is empty</DialogTitle>
         <DialogDescription className="mt-50">The story behind the mark.</DialogDescription>
 
@@ -100,7 +100,7 @@ export function BrandStoryDialog({ open, onOpenChange }: { open: boolean; onOpen
             <div className="mt-200 grid grid-cols-2 gap-200">
               {(["M", "T"] as const).map((l) => (
                 <figure key={l} className="rounded-card border border-border-default bg-background-surface-subtle/50 p-150">
-                  <div className="mx-auto aspect-square w-full max-w-[140px]">
+                  <div className="mx-auto aspect-square w-full max-w-letter-cube">
                     <LetterCube letter={l} />
                   </div>
                   <figcaption className="mt-50 text-center text-caption text-text-tertiary">

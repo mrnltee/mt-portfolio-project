@@ -83,7 +83,7 @@ use a token class or `--mt-*` CSS variable.
   - two-column grids: `grid-cols-<column>-start|end` (`nav`, `heading`, `sidebar`, `sidebar-wide`, `aside`, `panel`,
     `media`, `inspector`, `controls`, `list`), e.g. `lg:grid-cols-media-end`; panel heights: `min-h-panel-sm`…`-4xl`;
   - artwork frames: `w-phone-2xs`…`-2xl`, `w-brand-mark(-wide|-compact|-compact-wide)`, `w-prototype(-wide)`,
-    `max-w-logo(-wide)`, `max-h-logo`;
+    `max-w-logo(-wide)`, `max-h-logo`, `max-w-letter-cube`; a short accent rule: `h-rule` (3px);
   - sizes a component owns come from its component tokens: `max-w-dialog`, `max-w-tooltip`, `w-toast-viewport`,
     `min-w-menu`, `max-h-listbox`, `min-h-textarea`, `w-side-nav`, `w-switch-track`, `max-h-code-block(-tall)`,
     `border-control`, `backdrop-blur-dialog`.

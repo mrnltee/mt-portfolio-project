@@ -194,7 +194,7 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
     else if (p[0] === 'elevation') boxShadow[p[1]] = `var(${n})`;
     else if (p[0] === 'brand' && p[1] === 'font' && p[2] === 'family') fontFamily[p[3]] = [`var(${n})`];
     else if (p[0] === 'size' && (p[1] === 'control' || p[1] === 'icon')) sizing[`${p[1]}-${p[2]}`] = `var(${n})`;
-    else if (p[0] === 'size' && p[1] === 'touch-target') sizing['touch-target'] = `var(${n})`;
+    else if (p[0] === 'size' && (p[1] === 'touch-target' || p[1] === 'rule')) sizing[p[1]] = `var(${n})`;
     // Layout roles → max-w-measure(-narrow|-wide), max-w-container(-narrow), grid-cols-<col>-start|-end,
     // grid-rows-<row>-start, min-h-panel-<step>.
     else if (p[0] === 'layout' && (p[1] === 'measure' || p[1] === 'container')) maxWidth[p[2] === 'default' ? p[1] : `${p[1]}-${p[2]}`] = `var(${n})`;
@@ -206,9 +206,10 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
     else if (p[0] === 'layout' && p[1] === 'panel') panelHeight[`panel-${p[2]}`] = `var(${n})`;
     else if (p[0] === 'layout' && p[1] === 'width' && (p[2] === 'preview' || p[2] === 'table')) minWidth[p[2]] = `var(${n})`;
     // Media frames → w-phone-<step>, w-brand-mark(-wide), w-prototype(-wide), max-w-logo(-wide), max-h-logo.
-    else if (p[0] === 'media' && p[1] === 'logo') {
-      if (p[2] === 'max-height') maxHeight.logo = `var(${n})`;
-      else maxWidth[p[2] === 'max-width' ? 'logo' : 'logo-wide'] = `var(${n})`;
+    // media.<name>.max-width(-<q>) / max-height(-<q>) → max-w-<name>(-<q>) / max-h-<name>(-<q>), e.g. max-w-logo-wide.
+    else if (p[0] === 'media' && /^max-(width|height)/.test(p[2])) {
+      const q = p[2].replace(/^max-(width|height)-?/, '');
+      (p[2].startsWith('max-width') ? maxWidth : maxHeight)[q ? `${p[1]}-${q}` : p[1]] = `var(${n})`;
     }
     else if (p[0] === 'media') mediaWidth[p[2] === 'default' ? p[1] : `${p[1]}-${p[2]}`] = `var(${n})`;
     else if (p[0] === 'shape' && p[1] === 'border-width') borderWidth[p[2]] = `var(${n})`;

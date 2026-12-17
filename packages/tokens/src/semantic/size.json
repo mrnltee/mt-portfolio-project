@@ -29,6 +29,11 @@
       "$type": "dimension",
       "$value": "{size.450}",
       "$description": "Minimum height of a tappable row or control (44px)."
+    },
+    "rule": {
+      "$type": "dimension",
+      "$value": "{border-width.350}",
+      "$description": "Thickness of a short decorative rule (3px)."
     }
   }
 }

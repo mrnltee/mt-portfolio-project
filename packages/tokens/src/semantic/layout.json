@@ -334,6 +334,14 @@
           "unit": "rem"
         }
       }
+    },
+    "letter-cube": {
+      "max-width": {
+        "$value": {
+          "value": 140,
+          "unit": "px"
+        }
+      }
     }
   }
 }

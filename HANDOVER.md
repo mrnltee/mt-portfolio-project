@@ -97,11 +97,12 @@ code.** These are what a quick review found, from most to least likely to be wor
    section components.
 4. **Bracketed one-off sizes: mostly done (Dec 2026).** Layout, media and component sizes now come from
    `@mt/tokens` (see the Sizes rule in `apps/portfolio/CLAUDE.md`). Left: the colour `bg-black/50` on the dialog
-   overlay (an `overlay.scrim` token exists), `BrandStory`'s `h-[3px]` and `max-w-[140px]` (see 5), and the
-   /design-system demo frames.
-5. **Possibly unused components:** `BrandStory`, `CareerTimeline` and `LinkList` are referenced only
-   by their own files or the design-system demo. Check with a full search before you delete any
-   of them.
+   overlay (an `overlay.scrim` token exists) and the /design-system demo frames.
+5. **No unused components found (checked Dec 2026).** An earlier note listed `BrandStory`, `CareerTimeline` and
+   `LinkList` as possibly unused; all three are in use. `brand-mark.tsx` opens `BrandStoryDialog` (the "Why the box
+   is empty" dialog behind the hero box), the About page renders `CareerTimeline`, and `LinkList` is a
+   design-system primitive shown on /design-system and importable in the sandbox. Search for the file name
+   (`brand-story`), not only the component name, before calling anything unused.
 6. **The CLAUDE.md folder list for `components/ui/`** names about 10 primitives, but there are now
    about 45. Update the doc as part of any refactor.
 7. **Future package `@mt/react`** (noted in the root README): moving `components/ui/` into a
