@@ -9,7 +9,7 @@ export function FrameLabel({ children, className }: { children: string; classNam
     <span
       aria-hidden="true"
       className={cn(
-        "pointer-events-none inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-pill border border-border-default bg-background-surface px-2 py-1 font-mono text-caption text-text-secondary",
+        "pointer-events-none inline-flex min-w-0 max-w-full items-center gap-75 rounded-pill border border-border-default bg-background-surface px-100 py-50 font-mono text-caption text-text-secondary",
         className,
       )}
     >

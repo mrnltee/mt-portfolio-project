@@ -11,7 +11,7 @@ export const Toolbar = forwardRef<
 >(({ className, ...props }, ref) => (
   <ToolbarPrimitive.Root
     ref={ref}
-    className={cn("inline-flex items-center gap-1 rounded-control border border-border-default bg-background-surface p-1", className)}
+    className={cn("inline-flex items-center gap-50 rounded-control border border-border-default bg-background-surface p-50", className)}
     {...props}
   />
 ));
@@ -37,6 +37,6 @@ export const ToolbarSeparator = forwardRef<
   ElementRef<typeof ToolbarPrimitive.Separator>,
   ComponentPropsWithoutRef<typeof ToolbarPrimitive.Separator>
 >(({ className, ...props }, ref) => (
-  <ToolbarPrimitive.Separator ref={ref} className={cn("mx-1 h-5 w-px bg-border-default", className)} {...props} />
+  <ToolbarPrimitive.Separator ref={ref} className={cn("mx-50 h-5 w-px bg-border-default", className)} {...props} />
 ));
 ToolbarSeparator.displayName = "ToolbarSeparator";

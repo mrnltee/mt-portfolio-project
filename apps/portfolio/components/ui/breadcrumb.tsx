@@ -12,7 +12,7 @@ export interface Crumb {
 export function Breadcrumb({ items, className }: { items: Crumb[]; className?: string }) {
   return (
     <nav aria-label="Breadcrumb" className={cn("text-body-sm", className)}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-text-secondary">
+      <ol className="flex flex-wrap items-center gap-75 text-text-secondary">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (

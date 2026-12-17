@@ -70,6 +70,12 @@ use a token class or `--mt-*` CSS variable.
   `text-body-sm`, `text-label`, `text-caption`, `text-overline`, `text-code` (line-height and
   letter-spacing baked in). Apply weight/family separately via `font-display`/`font-sans`/
   `font-mono` + `font-bold`/`font-semibold`.
+- **Spacing** — margin, padding, gap and offsets use the token steps: `p-300`, `gap-150`, `mt-100`,
+  `-mx-50`, `top-150`, `space-y-200`. The number is the `--mt-space-*` key (25 = 2px, 50 = 4px, 75 = 6px,
+  100 = 8px, 125 = 10px, 150 = 12px, 175 = 14px, 200 = 16px, 250 = 20px, 300 = 24px, 350 = 28px, 400 = 32px,
+  450 = 36px, 500 = 40px, 600 = 48px, 700 = 56px, 800 = 64px, 1000 = 80px, 1200 = 96px, 1400 = 112px, 1600 = 128px).
+  **Never write Tailwind's numeric steps** (`p-6`, `gap-3`): they still compile, because the preset extends
+  Tailwind, but they bypass the tokens. Widths and heights still use Tailwind's scale; moving them is planned.
 - **Radius** — `rounded-control` / `-field` / `-card` / `-container` / `-dialog` / `-pill`.
 - **Shadow** — `shadow-surface` / `-raised` / `-overlay` / `-modal` (elevation scale).
 - **Motion** — `duration-fast` / `-normal` / `-slow` and `ease-standard` / `-emphasized` for CSS;

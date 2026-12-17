@@ -17,7 +17,7 @@ export const PopoverContent = forwardRef<
       ref={ref}
       align={align}
       sideOffset={sideOffset}
-      className={cn("z-50 rounded-card border border-border-default bg-background-surface p-1 shadow-overlay", className)}
+      className={cn("z-50 rounded-card border border-border-default bg-background-surface p-50 shadow-overlay", className)}
       {...props}
     />
   </PopoverPrimitive.Portal>

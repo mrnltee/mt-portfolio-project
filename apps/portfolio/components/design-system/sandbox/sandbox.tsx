@@ -43,9 +43,9 @@ class PreviewBoundary extends Component<{ children: ReactNode }, { error: Error 
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <div role="alert" data-sandbox-error="" className="max-w-lg rounded-card border border-feedback-error bg-feedback-error-surface p-4 text-body-sm text-text-primary">
+      <div role="alert" data-sandbox-error="" className="max-w-lg rounded-card border border-feedback-error bg-feedback-error-surface p-200 text-body-sm text-text-primary">
         <p className="font-semibold text-feedback-error">The example threw an error while rendering</p>
-        <p className="mt-1 whitespace-pre-wrap font-mono text-caption">{this.state.error.message}</p>
+        <p className="mt-50 whitespace-pre-wrap font-mono text-caption">{this.state.error.message}</p>
       </div>
     );
   }
@@ -118,10 +118,10 @@ export function Sandbox() {
   const { Component: Example, version } = result ?? {};
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-200">
       {/* ---------- Toolbar ---------- */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-150 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-150">
           <span id="sandbox-example-label" className="text-body-sm font-medium text-text-secondary">
             Example
           </span>
@@ -134,22 +134,22 @@ export function Sandbox() {
             className="w-64"
           />
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={reset} disabled={!edited} className="gap-1.5">
+        <div className="flex flex-wrap items-center gap-100">
+          <Button variant="ghost" size="sm" onClick={reset} disabled={!edited} className="gap-75">
             <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset
           </Button>
           <CopyCodeButton text={code} label={fileName} />
-          <Button variant="secondary" size="sm" onClick={() => downloadText(fileName, code)} className="gap-1.5">
+          <Button variant="secondary" size="sm" onClick={() => downloadText(fileName, code)} className="gap-75">
             <Download className="h-4 w-4" aria-hidden="true" /> Download
           </Button>
         </div>
       </div>
 
       {/* ---------- Editor | Preview ---------- */}
-      <div className="grid grid-cols-1 gap-4 lg:h-[calc(100dvh-15rem)] lg:min-h-[36rem] lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-200 lg:h-[calc(100dvh-15rem)] lg:min-h-[36rem] lg:grid-cols-2">
         <section aria-label="Code" className="flex h-[28rem] min-h-0 flex-col overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface lg:h-auto">
-          <div className="flex items-center justify-between gap-3 border-b border-border-default px-4 py-2.5">
-            <p className="flex min-w-0 items-center gap-2 font-mono text-caption text-text-secondary">
+          <div className="flex items-center justify-between gap-150 border-b border-border-default px-200 py-125">
+            <p className="flex min-w-0 items-center gap-100 font-mono text-caption text-text-secondary">
               <FileCode2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{fileName}</span>
               {edited && <span className="text-text-tertiary">· edited</span>}
@@ -161,13 +161,13 @@ export function Sandbox() {
             </span>
           </div>
           <CodeEditor value={code} onChange={setCode} label={`${title} example code`} describedBy="sandbox-editor-help" />
-          <p id="sandbox-editor-help" className="border-t border-border-default px-4 py-2 text-caption text-text-tertiary">
+          <p id="sandbox-editor-help" className="border-t border-border-default px-200 py-100 text-caption text-text-tertiary">
             Updates as you type · Tab indents · Esc, then Tab, leaves the editor
           </p>
         </section>
 
         <section aria-label="Preview" className="flex h-[28rem] min-h-0 flex-col overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface lg:h-auto">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border-default px-4 py-2">
+          <div className="flex flex-wrap items-center gap-x-200 gap-y-100 border-b border-border-default px-200 py-100">
             <SegmentedControl
               aria-label="Preview theme"
               value={theme}
@@ -213,7 +213,7 @@ export function Sandbox() {
           >
             <div
               className={cn(
-                "mx-auto flex min-h-full items-start justify-center p-6 transition-opacity duration-fast sm:p-8",
+                "mx-auto flex min-h-full items-start justify-center p-300 transition-opacity duration-fast sm:p-400",
                 width !== "full" && "border-x border-dashed border-border-default bg-background-canvas",
                 WIDTH[width],
                 status === "error" && "opacity-50",
@@ -224,7 +224,7 @@ export function Sandbox() {
                   <Example />
                 </PreviewBoundary>
               ) : status === "error" ? null : (
-                <div className="flex items-center gap-3 text-body-sm text-text-secondary">
+                <div className="flex items-center gap-150 text-body-sm text-text-secondary">
                   <Spinner /> Loading the compiler…
                 </div>
               )}
@@ -232,22 +232,22 @@ export function Sandbox() {
           </div>
 
           {status === "error" && failure && (
-            <div role="alert" data-sandbox-error="" className="max-h-40 overflow-auto border-t border-feedback-error bg-feedback-error-surface px-4 py-3">
+            <div role="alert" data-sandbox-error="" className="max-h-40 overflow-auto border-t border-feedback-error bg-feedback-error-surface px-200 py-150">
               <p className="text-body-sm font-semibold text-feedback-error">
                 {Example ? "Can't run this yet. Showing the last version that worked." : "Can't run this code."}
               </p>
-              <p className="mt-1 whitespace-pre-wrap font-mono text-caption text-text-primary">{failure.message}</p>
+              <p className="mt-50 whitespace-pre-wrap font-mono text-caption text-text-primary">{failure.message}</p>
             </div>
           )}
         </section>
       </div>
 
       {/* ---------- Source downloads ---------- */}
-      <div className="flex flex-col gap-2 rounded-card border border-border-default bg-background-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-100 rounded-card border border-border-default bg-background-surface px-200 py-150 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-body-sm text-text-secondary">
           <span className="font-medium text-text-primary">Component source.</span> Built on the{" "}
-          <code className="rounded bg-background-surface-subtle px-1 text-caption">@mt/tokens</code> Tailwind preset and{" "}
-          <code className="rounded bg-background-surface-subtle px-1 text-caption">cn()</code>.
+          <code className="rounded bg-background-surface-subtle px-50 text-caption">@mt/tokens</code> Tailwind preset and{" "}
+          <code className="rounded bg-background-surface-subtle px-50 text-caption">cn()</code>.
         </p>
         <SourceLinks modules={modules} />
       </div>

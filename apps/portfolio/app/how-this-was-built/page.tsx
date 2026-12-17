@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 
 export default function HowThisWasBuiltPage() {
   return (
-    <Section className="pt-16 sm:pt-20">
+    <Section className="pt-800 sm:pt-1000">
       <div className="max-w-3xl">
         <h1 className="font-display text-h1 font-bold text-text-primary">How this was built</h1>
-        <div className="mt-5 max-w-2xl space-y-4 text-body-lg text-text-secondary">
+        <div className="mt-250 max-w-2xl space-y-200 text-body-lg text-text-secondary">
           <p>
             The visual direction started in Figma. From there, Claude Code scaffolded the site from the single
             detailed prompt below, reproduced verbatim, after a short back-and-forth to lock the aesthetic,
@@ -23,7 +23,7 @@ export default function HowThisWasBuiltPage() {
             standalone, multi-brand token library, authored in the{" "}
             <a href="https://www.designtokens.org" className="focus-ring rounded underline decoration-border-strong underline-offset-2 hover:text-text-primary" target="_blank" rel="noreferrer">DTCG</a>{" "}
             standard, shared through an{" "}
-            <code className="rounded bg-background-surface-subtle px-1.5 py-0.5 text-caption text-text-primary">@mt/tokens</code>{" "}
+            <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>{" "}
             package in a monorepo, and projected back into Figma. That makes the{" "}
             <a href="/design-system" className="focus-ring rounded underline decoration-border-strong underline-offset-2 hover:text-text-primary">design-system</a>{" "}
             page generate straight from a single source of truth. From there I built a full component library:
@@ -40,7 +40,7 @@ export default function HowThisWasBuiltPage() {
         </div>
       </div>
 
-      <div className="mt-10 max-w-3xl">
+      <div className="mt-500 max-w-3xl">
         <PromptPanel />
       </div>
     </Section>

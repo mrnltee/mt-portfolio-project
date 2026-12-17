@@ -26,12 +26,12 @@ function PrimitiveScale({ title, ramp }: { title: string; ramp: string }) {
   if (!steps.length) return null;
   return (
     <div>
-      <div className="flex items-baseline gap-2">
+      <div className="flex items-baseline gap-100">
         <h3 className="font-display text-h4 font-semibold text-text-primary">{title}</h3>
         <span className="font-mono text-caption text-text-tertiary">{ramp}</span>
       </div>
       {/* One copyable ramp pattern for every palette. 7 columns on phones, one row from sm up. */}
-      <div className="mt-4 grid grid-cols-7 gap-x-1.5 gap-y-3 sm:grid-flow-col sm:grid-cols-none sm:auto-cols-fr">
+      <div className="mt-200 grid grid-cols-7 gap-x-75 gap-y-150 sm:grid-flow-col sm:grid-cols-none sm:auto-cols-fr">
         {steps.map((t) => (
           <RampSwatch key={t.name} ramp={ramp} step={t.path[2]} hex={t.values["a-light"]} />
         ))}
@@ -51,18 +51,18 @@ const RAMPS: [string, string][] = [
 export function ColorSection() {
   const semantic = tokens.filter((t) => t.tier === "semantic" && t.type === "color" && t.path[0] === "color");
   return (
-    <div className="space-y-14">
+    <div className="space-y-700">
       <div>
         <p className="max-w-2xl text-body text-text-secondary">
           Colors follow the <strong className="text-text-primary">Primitive → Brand → Semantic</strong> architecture from{" "}
-          <code className="rounded bg-background-surface-subtle px-1.5 py-0.5 text-caption text-text-primary">@mt/tokens</code>. Primitives
+          <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>. Primitives
           are the raw ramps; semantic tokens map a role to a brand/primitive value per theme, so the same token resolves
           differently in light and dark. Toggle the theme switcher to see the semantic swatches update live.{" "}
           <strong className="text-text-primary">Click any swatch or value to copy it.</strong>
         </p>
       </div>
 
-      <div className="space-y-10">
+      <div className="space-y-500">
         {RAMPS.map(([label, ramp]) => (
           <PrimitiveScale key={ramp} title={label} ramp={ramp} />
         ))}
@@ -70,41 +70,41 @@ export function ColorSection() {
 
       <div>
         <h3 className="font-display text-h4 font-semibold text-text-primary">Semantic tokens</h3>
-        <p className="mt-2 max-w-2xl text-body-sm text-text-secondary">
+        <p className="mt-100 max-w-2xl text-body-sm text-text-secondary">
           Swatches render via{" "}
-          <code className="rounded bg-background-surface-subtle px-1.5 py-0.5 text-caption text-text-primary">var(--mt-color-*)</code> —
+          <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">var(--mt-color-*)</code> —
           live-updating with the theme toggle. Light / dark values and the brand/primitive each token references come from{" "}
-          <code className="rounded bg-background-surface-subtle px-1.5 py-0.5 text-caption text-text-primary">@mt/tokens/metadata</code>.
+          <code className="rounded bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens/metadata</code>.
         </p>
-        <div className="mt-6 overflow-x-auto">
+        <div className="mt-300 overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-left text-body-sm">
             <thead>
               <tr className="border-b border-border-default text-caption uppercase tracking-wide text-text-secondary">
-                <th className="py-2 pr-4 font-medium">Swatch</th>
-                <th className="py-2 pr-4 font-medium">Token</th>
-                <th className="py-2 pr-4 font-medium">Light</th>
-                <th className="py-2 pr-4 font-medium">Dark</th>
-                <th className="py-2 font-medium">References</th>
+                <th className="py-100 pr-200 font-medium">Swatch</th>
+                <th className="py-100 pr-200 font-medium">Token</th>
+                <th className="py-100 pr-200 font-medium">Light</th>
+                <th className="py-100 pr-200 font-medium">Dark</th>
+                <th className="py-100 font-medium">References</th>
               </tr>
             </thead>
             <tbody>
               {semantic.map((t) => (
                 <tr key={t.name} className="border-b border-border-default/60">
-                  <td className="py-3 pr-4">
+                  <td className="py-150 pr-200">
                     <div className="h-8 w-8 rounded-field border border-border-default" style={{ backgroundColor: `var(${t.cssVar})` }} aria-hidden="true" />
                   </td>
-                  <td className="py-3 pr-4 font-mono text-caption text-text-primary">
+                  <td className="py-150 pr-200 font-mono text-caption text-text-primary">
                     <CopyValue value={`var(${t.cssVar})`} what={t.cssVar}>
                       {t.cssVar}
                     </CopyValue>
                   </td>
-                  <td className="py-3 pr-4 text-text-secondary">
+                  <td className="py-150 pr-200 text-text-secondary">
                     <CopyValue value={t.values["a-light"]} what={`${t.cssVar} (light)`} />
                   </td>
-                  <td className="py-3 pr-4 text-text-secondary">
+                  <td className="py-150 pr-200 text-text-secondary">
                     <CopyValue value={t.values["a-dark"]} what={`${t.cssVar} (dark)`} />
                   </td>
-                  <td className="py-3 font-mono text-caption text-text-secondary">{cleanRef(t.reference)}</td>
+                  <td className="py-150 font-mono text-caption text-text-secondary">{cleanRef(t.reference)}</td>
                 </tr>
               ))}
             </tbody>

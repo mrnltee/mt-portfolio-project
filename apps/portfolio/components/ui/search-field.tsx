@@ -10,13 +10,13 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(({ cla
   <div className="relative">
     <Search
       aria-hidden="true"
-      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-tertiary"
+      className="pointer-events-none absolute left-150 top-1/2 h-4 w-4 -translate-y-1/2 text-text-tertiary"
     />
     <input
       ref={ref}
       type="search"
       className={cn(
-        "focus-ring w-full rounded-field border border-border-default bg-background-surface py-2.5 pl-9 pr-3.5 text-body text-text-primary transition-colors placeholder:text-text-tertiary hover:border-border-strong",
+        "focus-ring w-full rounded-field border border-border-default bg-background-surface py-125 pl-450 pr-175 text-body text-text-primary transition-colors placeholder:text-text-tertiary hover:border-border-strong",
         className,
       )}
       {...props}

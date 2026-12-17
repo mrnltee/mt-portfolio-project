@@ -32,7 +32,7 @@ function toPx(size: string) {
 
 export function TypeSection() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-400">
       <p className="max-w-2xl text-body text-text-secondary">
         Every role below is rendered at its actual @mt/tokens (Brand A) size — this is what it looks like in the
         product, not a scaled-down mockup.
@@ -45,10 +45,10 @@ export function TypeSection() {
           const lineHeight = sub(role, "line-height")!.values["a-light"];
           const letterSpacing = sub(role, "letter-spacing")!.values["a-light"];
           return (
-            <div key={role} className="grid grid-cols-1 gap-4 py-6 md:grid-cols-[1fr_2fr] md:items-center">
+            <div key={role} className="grid grid-cols-1 gap-200 py-300 md:grid-cols-[1fr_2fr] md:items-center">
               <div className="text-caption text-text-secondary">
                 <p className="font-mono text-text-primary">text-{role}</p>
-                <p className="mt-1">
+                <p className="mt-50">
                   {family.split(",")[0]} · {weight} · {toPx(size)}px / {lineHeight} lh
                   {letterSpacing !== "0em" && <> · {letterSpacing} tracking</>}
                 </p>

@@ -68,17 +68,17 @@ export function CodeEditor({
 
   return (
     <div className="relative flex min-h-0 flex-1 overflow-hidden font-mono text-code">
-      <div aria-hidden="true" className="w-12 shrink-0 select-none overflow-hidden border-r border-border-default bg-background-surface-subtle py-4 text-right text-text-tertiary">
+      <div aria-hidden="true" className="w-12 shrink-0 select-none overflow-hidden border-r border-border-default bg-background-surface-subtle py-200 text-right text-text-tertiary">
         <div ref={gutter}>
           {Array.from({ length: lines }, (_, i) => (
-            <div key={i} className="pr-3">
+            <div key={i} className="pr-150">
               {i + 1}
             </div>
           ))}
         </div>
       </div>
       <div className="relative min-w-0 flex-1 overflow-hidden">
-        <pre ref={layer} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 m-0 whitespace-pre p-4 text-text-primary">
+        <pre ref={layer} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 m-0 whitespace-pre p-200 text-text-primary">
           {highlight(value)}
           {"\n"}
         </pre>
@@ -94,7 +94,7 @@ export function CodeEditor({
           autoComplete="off"
           autoCorrect="off"
           wrap="off"
-          className="focus-ring focus-ring-inset absolute inset-0 h-full w-full resize-none overflow-auto whitespace-pre bg-transparent p-4 text-transparent caret-text-primary selection:bg-action-accent-subtle selection:text-transparent"
+          className="focus-ring focus-ring-inset absolute inset-0 h-full w-full resize-none overflow-auto whitespace-pre bg-transparent p-200 text-transparent caret-text-primary selection:bg-action-accent-subtle selection:text-transparent"
         />
       </div>
     </div>

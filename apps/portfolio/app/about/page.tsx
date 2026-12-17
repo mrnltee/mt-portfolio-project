@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 // use the full section width.
 const PROSE = "max-w-2xl";
 const H2 = "font-display text-h2 font-bold text-text-primary";
-const SECTION = "border-t border-border-default py-12 sm:py-16";
+const SECTION = "border-t border-border-default py-600 sm:py-800";
 
 /** Quick facts for the opening. Each one restates something the page or the owner's CV already says. */
 const FACTS = [
@@ -70,12 +70,12 @@ export default function AboutPage() {
   return (
     <>
       {/* Opening: who, in one line; the story; and the facts a hiring manager looks for first. */}
-      <Section className="pb-12 pt-16 sm:pb-16 sm:pt-20">
+      <Section className="pb-600 pt-800 sm:pb-800 sm:pt-1000">
         {/* Three blocks: header, facts, story. Small screens read them in that order, so the facts come right
             after the one-line summary; from lg the facts card sits beside both. */}
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-14 lg:gap-y-0">
+        <div className="grid gap-400 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-700 lg:gap-y-0">
           <div className="lg:col-start-1 lg:row-start-1">
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-250">
               <Avatar
                 src="/mernel-avatar-head.png"
                 alt="Mernel Tusoy"
@@ -87,25 +87,25 @@ export default function AboutPage() {
                 <h1 className="font-display text-h1 font-bold text-text-primary">Mernel Tusoy</h1>
               </div>
             </div>
-            <p className={`mt-6 font-display text-h4 font-semibold text-text-primary ${PROSE}`}>{DESCRIPTION}</p>
+            <p className={`mt-300 font-display text-h4 font-semibold text-text-primary ${PROSE}`}>{DESCRIPTION}</p>
           </div>
 
           <aside
             aria-labelledby="facts-heading"
-            className="self-start rounded-card border border-border-default bg-background-surface p-5 shadow-surface lg:col-start-2 lg:row-span-2 lg:row-start-1"
+            className="self-start rounded-card border border-border-default bg-background-surface p-250 shadow-surface lg:col-start-2 lg:row-span-2 lg:row-start-1"
           >
             <h2 id="facts-heading" className="text-overline uppercase text-text-tertiary">
               At a glance
             </h2>
-            <dl className="mt-3 divide-y divide-border-default">
+            <dl className="mt-150 divide-y divide-border-default">
               {FACTS.map((f) => (
-                <div key={f.label} className="flex items-baseline justify-between gap-4 py-2.5">
+                <div key={f.label} className="flex items-baseline justify-between gap-200 py-125">
                   <dt className="text-body-sm text-text-secondary">{f.label}</dt>
                   <dd className="text-right text-body-sm font-medium text-text-primary">{f.value}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-5 grid gap-2">
+            <div className="mt-250 grid gap-100">
               <ButtonLink href={CV_URL} download className="w-full">
                 <Download aria-hidden="true" className="h-4 w-4" /> Download CV
               </ButtonLink>
@@ -115,7 +115,7 @@ export default function AboutPage() {
             </div>
           </aside>
 
-          <div className={`space-y-4 lg:col-start-1 lg:row-start-2 lg:mt-8 ${PROSE}`}>
+          <div className={`space-y-200 lg:col-start-1 lg:row-start-2 lg:mt-400 ${PROSE}`}>
               <p className="text-body-lg text-text-primary">
                 I&apos;ve changed direction more than once. Web designer, graphic artist, UI/UX designer, and then
                 in 2019 back into development.
@@ -141,24 +141,24 @@ export default function AboutPage() {
         <h2 id="selected-work-heading" className={H2}>
           Selected work
         </h2>
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-400 grid grid-cols-1 gap-300 md:grid-cols-2">
           {SELECTED_WORK.map((item, i) => (
             <RevealOnScroll key={item.title} delay={i * 0.06} className={cn(item.wide && "md:col-span-2")}>
               <Card className="h-full">
-                <CardBody className={cn("flex h-full flex-col", item.wide && "lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-10")}>
+                <CardBody className={cn("flex h-full flex-col", item.wide && "lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-500")}>
                   <div>
                     <p className="text-caption text-text-tertiary">{item.meta}</p>
-                    <h3 className="mt-1 font-display text-h3 font-semibold text-text-primary">{item.title}</h3>
-                    <p className="mt-3 border-l-2 border-action-primary pl-3 text-body-sm font-semibold text-text-primary">
+                    <h3 className="mt-50 font-display text-h3 font-semibold text-text-primary">{item.title}</h3>
+                    <p className="mt-150 border-l-2 border-action-primary pl-150 text-body-sm font-semibold text-text-primary">
                       {item.highlight}
                     </p>
                   </div>
-                  <div className="mt-4 flex flex-1 flex-col lg:mt-0">
-                    <p className={cn("text-body text-text-secondary", !item.wide && "lg:mt-4")}>{item.body}</p>
+                  <div className="mt-200 flex flex-1 flex-col lg:mt-0">
+                    <p className={cn("text-body text-text-secondary", !item.wide && "lg:mt-200")}>{item.body}</p>
                     {item.caseStudy && (
                       <Link
                         href={item.caseStudy.href}
-                        className="focus-ring mt-4 inline-flex items-center gap-1.5 self-start rounded-control text-body-sm font-semibold text-text-link hover:underline"
+                        className="focus-ring mt-200 inline-flex items-center gap-75 self-start rounded-control text-body-sm font-semibold text-text-link hover:underline"
                       >
                         Read the {item.caseStudy.label} <ArrowRight aria-hidden="true" className="h-4 w-4" />
                       </Link>
@@ -176,12 +176,12 @@ export default function AboutPage() {
         <h2 id="engineers-heading" className={H2}>
           Working with engineers
         </h2>
-        <div className="mt-8 max-w-3xl rounded-card border-l-4 border-action-primary bg-background-surface p-6 shadow-surface sm:p-8">
+        <div className="mt-400 max-w-3xl rounded-card border-l-4 border-action-primary bg-background-surface p-300 shadow-surface sm:p-400">
           <p className="font-display text-h4 font-semibold text-text-primary">
             A QA engineer I worked with put it better than I would: I&apos;m reliable to work with because when
             something blocks on their end, I adjust.
           </p>
-          <p className="mt-4 text-body text-text-secondary">
+          <p className="mt-200 text-body text-text-secondary">
             That&apos;s most of it. I don&apos;t treat a constraint as a betrayal of the design. Sometimes the
             build comes back close to what I drew rather than identical, and if the behavior is right, close is
             fine. I&apos;ve been the person on the other end of that conversation. It changes what you fight for.
@@ -194,7 +194,7 @@ export default function AboutPage() {
         <h2 id="worked-heading" className={H2}>
           Where I&apos;ve worked
         </h2>
-        <p className={`mt-3 text-body text-text-secondary ${PROSE}`}>
+        <p className={`mt-150 text-body text-text-secondary ${PROSE}`}>
           A quick tour of the teams I&apos;ve built things with, from early studios to enterprise, with room at the
           end for whatever comes next.
         </p>
@@ -203,7 +203,7 @@ export default function AboutPage() {
 
       {/* Tools: the everyday set first; the full grouped list and skills on request. */}
       <Section className={SECTION} aria-labelledby="tools-heading">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-150 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="tools-heading" className={H2}>
             Tools I use
           </h2>
@@ -211,14 +211,14 @@ export default function AboutPage() {
             Design, AI, and build tools I use across the product lifecycle.
           </p>
         </div>
-        <h3 className="mb-3 mt-8 text-overline uppercase text-text-tertiary">Every day</h3>
+        <h3 className="mb-150 mt-400 text-overline uppercase text-text-tertiary">Every day</h3>
         <DailyTools />
-        <details className="group mt-8 rounded-card border border-border-default bg-background-surface">
-          <summary className="focus-ring flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-card px-5 py-3 text-body-sm font-semibold text-text-primary [&::-webkit-details-marker]:hidden">
+        <details className="group mt-400 rounded-card border border-border-default bg-background-surface">
+          <summary className="focus-ring flex min-h-11 cursor-pointer list-none items-center justify-between gap-150 rounded-card px-250 py-150 text-body-sm font-semibold text-text-primary [&::-webkit-details-marker]:hidden">
             Show all {TOOL_COUNT} tools and {SKILLS.length} skills
             <ChevronDown aria-hidden="true" className="h-4 w-4 text-text-tertiary transition-transform duration-fast group-open:rotate-180" />
           </summary>
-          <div className="border-t border-border-default p-5">
+          <div className="border-t border-border-default p-250">
             <ToolsGrid />
           </div>
         </details>
@@ -226,10 +226,10 @@ export default function AboutPage() {
 
       {/* What I'm looking for · Personal */}
       <Section className={SECTION}>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-600 lg:grid-cols-2">
           <div>
             <h2 className={H2}>What I&apos;m looking for</h2>
-            <p className="mt-6 text-body text-text-secondary">
+            <p className="mt-300 text-body text-text-secondary">
               Enterprise or SaaS products with real complexity in them: multiple roles, real rules, workflows that
               people live inside for eight hours. I work best on a team where engineers are in the room early
               rather than at the end.
@@ -237,7 +237,7 @@ export default function AboutPage() {
           </div>
           <div>
             <h2 className={H2}>Personal</h2>
-            <div className="mt-6 space-y-4">
+            <div className="mt-300 space-y-200">
               <p className="text-body text-text-secondary">
                 When I hit a badly designed app, I don&apos;t just close it. I work out why it&apos;s behaving that
                 way, screenshot it, send it to friends, and sometimes leave a comment for the developers. I can

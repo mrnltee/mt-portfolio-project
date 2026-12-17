@@ -92,14 +92,14 @@ const focusPreviewStyle: CSSProperties = { outline: "2px solid var(--mt-color-fo
 function Category({ title, children }: { title: string; children: ReactNode }) {
   const count = COMPONENT_TOC.find((c) => c.title === title)?.items.length;
   return (
-    <section id={slugify(title)} aria-labelledby={`${slugify(title)}-heading`} className="scroll-mt-32 pt-6 first:pt-0">
-      <div className="flex items-baseline gap-3">
+    <section id={slugify(title)} aria-labelledby={`${slugify(title)}-heading`} className="scroll-mt-1600 pt-300 first:pt-0">
+      <div className="flex items-baseline gap-150">
         <h3 id={`${slugify(title)}-heading`} className="font-display text-h3 font-bold text-text-primary">
           {title}
         </h3>
         {count !== undefined && <span className="text-body-sm text-text-tertiary">{count} components</span>}
       </div>
-      <div className="mt-6 space-y-8">{children}</div>
+      <div className="mt-300 space-y-400">{children}</div>
     </section>
   );
 }
@@ -125,26 +125,26 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
   const preview = (
     <div
       data-theme={stageTheme}
-      className="ds-preview-stage flex min-h-40 flex-wrap items-start gap-x-10 gap-y-6 bg-background-surface p-6 text-body text-text-primary sm:p-8"
+      className="ds-preview-stage flex min-h-40 flex-wrap items-start gap-x-500 gap-y-300 bg-background-surface p-300 text-body text-text-primary sm:p-400"
     >
       {children}
     </div>
   );
-  const trigger = "gap-1.5 px-0 pb-3 pt-1";
+  const trigger = "gap-75 px-0 pb-150 pt-50";
 
   return (
-    <article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-32 overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface">
+    <article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-1600 overflow-hidden rounded-card border border-border-default bg-background-surface shadow-surface">
       <Tabs defaultValue="preview">
-        <div className="flex flex-col gap-3 border-b border-border-default px-5 pt-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="min-w-0 pb-1 lg:pb-3">
+        <div className="flex flex-col gap-150 border-b border-border-default px-250 pt-200 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 pb-50 lg:pb-150">
             <h4 id={`${id}-title`} className="font-display text-h4 font-semibold text-text-primary">
               {title}
             </h4>
-            {note && <p className="mt-0.5 text-body-sm text-text-secondary">{note}</p>}
+            {note && <p className="mt-25 text-body-sm text-text-secondary">{note}</p>}
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-x-4">
+          <div className="flex shrink-0 flex-wrap items-center gap-x-200">
             {code && (
-              <TabsList aria-label={`${title} view`} className="gap-4 border-0">
+              <TabsList aria-label={`${title} view`} className="gap-200 border-0">
                 <TabsTrigger value="preview" className={trigger}>
                   <Eye className="h-4 w-4" aria-hidden="true" /> Preview
                 </TabsTrigger>
@@ -158,8 +158,8 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
                 </TabsTrigger>
               </TabsList>
             )}
-            <span aria-hidden="true" className="mb-3 hidden h-4 w-px bg-border-default sm:block" />
-            <div className="mb-3 flex items-center gap-3">
+            <span aria-hidden="true" className="mb-150 hidden h-4 w-px bg-border-default sm:block" />
+            <div className="mb-150 flex items-center gap-150">
               <IconButton
                 size="sm"
                 variant="ghost"
@@ -173,7 +173,7 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
               {code && (
                 <Link
                   href={`/design-system/sandbox?example=${id}`}
-                  className="focus-ring inline-flex items-center gap-1.5 rounded-control text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:text-action-primary"
+                  className="focus-ring inline-flex items-center gap-75 rounded-control text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:text-action-primary"
                 >
                   <FlaskConical className="h-4 w-4" aria-hidden="true" /> Sandbox
                 </Link>
@@ -193,15 +193,15 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
             )}
             <TabsContent value="code" className="mt-0 bg-background-surface-subtle">
               <CodeBlock code={code} label={title} />
-              <div className="flex flex-col gap-3 border-t border-border-default px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-col gap-150 border-t border-border-default px-250 py-150 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-100">
                   <span className="text-caption text-text-tertiary">Source</span>
                   <SourceLinks modules={uiModulesOf(code)} />
                 </div>
                 <Button
                   variant="secondary"
                   size="sm"
-                  className="shrink-0 gap-1.5 self-start sm:self-auto"
+                  className="shrink-0 gap-75 self-start sm:self-auto"
                   onClick={() => downloadText(exampleFileName(title), code)}
                 >
                   <Download className="h-4 w-4" aria-hidden="true" /> {exampleFileName(title)}
@@ -219,7 +219,7 @@ function Demo({ title, note, children }: { title: string; note?: string; childre
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="flex flex-col items-start gap-100">
       {children}
       <span className="text-caption text-text-secondary">{label}</span>
     </div>
@@ -229,7 +229,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 function ToastDemo() {
   const { toast } = useToast();
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap gap-150">
       <Button size="sm" variant="secondary" onClick={() => toast({ title: "Saved", description: "Your changes were saved.", variant: "success" })}>
         Show success
       </Button>
@@ -258,12 +258,12 @@ export function ComponentLibrary() {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="space-y-16">
+      <div className="space-y-800">
         {/* ---------------- BUTTONS & ACTIONS ---------------- */}
         <Category title="Buttons & actions">
           <Demo title="Button" note="Six variants, from the main call to action to a quiet text link.">
-            <div className="flex flex-col gap-5">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col gap-250">
+              <div className="flex flex-wrap items-center gap-150">
                 <Button variant="primary">Primary</Button>
                 <Button variant="secondary">Secondary</Button>
                 <Button variant="tertiary">Tertiary</Button>
@@ -271,7 +271,7 @@ export function ComponentLibrary() {
                 <Button variant="ghost">Ghost</Button>
                 <Button variant="link">Link</Button>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-150">
                 <Button>Default</Button>
                 <span className={cn(buttonVariants({ variant: "primary", size: "md" }))} style={{ backgroundColor: "var(--mt-color-action-primary-hover)" }}>
                   Hover
@@ -359,7 +359,7 @@ export function ComponentLibrary() {
         {/* ---------------- FORM CONTROLS ---------------- */}
         <Category title="Input & form controls">
           <Demo title="Text input" note="Default, focus, error and disabled states. The error look comes from aria-invalid.">
-            <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid w-full grid-cols-1 gap-300 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <Label htmlFor="ds-input-default">Default</Label>
                 <Input id="ds-input-default" placeholder="you@example.com" />
@@ -421,21 +421,21 @@ export function ComponentLibrary() {
 
           <Demo title="Checkbox · Radio · Switch" note="Checkbox for many choices, radio for one, switch for on/off settings.">
             <Field label="Checkbox">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-150">
                 <Checkbox aria-label="Unchecked" />
                 <Checkbox aria-label="Checked" defaultChecked />
                 <Checkbox aria-label="Disabled" disabled />
               </div>
             </Field>
             <Field label="Radio">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-150">
                 <Radio name="ds-radio" aria-label="One" defaultChecked />
                 <Radio name="ds-radio" aria-label="Two" />
                 <Radio name="ds-radio" aria-label="Disabled" disabled />
               </div>
             </Field>
             <Field label="Switch (off / on)">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-150">
                 <Switch aria-label="Off" />
                 <Switch aria-label="On" defaultChecked />
               </div>
@@ -458,7 +458,7 @@ export function ComponentLibrary() {
         {/* ---------------- NAVIGATION ---------------- */}
         <Category title="Navigation">
           <Demo title="Nav link" note="Shows which page you're on, to sighted and screen-reader users alike.">
-            <div className="flex flex-wrap items-center gap-6">
+            <div className="flex flex-wrap items-center gap-300">
               <span className="text-body-sm font-medium text-text-secondary">Default</span>
               <span className="text-body-sm font-medium text-text-primary">Hover</span>
               <span className="text-body-sm font-medium text-action-primary" aria-current="page">Active</span>
@@ -516,7 +516,7 @@ export function ComponentLibrary() {
         {/* ---------------- FEEDBACK & STATUS ---------------- */}
         <Category title="Feedback & status">
           <Demo title="Inline alert" note="A message inside the page, with its own colour and icon for each status.">
-            <div className="flex w-full max-w-lg flex-col gap-3">
+            <div className="flex w-full max-w-lg flex-col gap-150">
               <Alert variant="info" title="Heads up">This is an informational message.</Alert>
               <Alert variant="success" title="Saved">Your changes were saved.</Alert>
               <Alert variant="warning" title="Careful">This action needs review.</Alert>
@@ -544,7 +544,7 @@ export function ComponentLibrary() {
               <Spinner />
             </Field>
             <Field label="Skeleton">
-              <div className="flex w-56 flex-col gap-2">
+              <div className="flex w-56 flex-col gap-100">
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-4/5" />
                 <Skeleton className="h-4 w-2/3" />
@@ -563,7 +563,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Badge" note="A short status label. For categories, use Tag.">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-100">
               <Badge>Neutral</Badge>
               <Badge variant="accent">Accent</Badge>
               <Badge variant="success">Success</Badge>
@@ -581,7 +581,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Dialog / Modal" note="Focused tasks and confirmations in several sizes. Focus stays inside until it closes.">
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-150">
               {/* Informational */}
               <Dialog>
                 <DialogTrigger asChild>
@@ -589,11 +589,11 @@ export function ComponentLibrary() {
                 </DialogTrigger>
                 <DialogContent className="max-w-md">
                   <DialogTitle>Dialog title</DialogTitle>
-                  <DialogDescription className="mt-2">
+                  <DialogDescription className="mt-100">
                     Use a dialog for one focused task, or a message that needs the reader&apos;s full attention
                     before they move on. Keep the content short and the actions obvious.
                   </DialogDescription>
-                  <div className="mt-6 flex justify-end">
+                  <div className="mt-300 flex justify-end">
                     <DialogClose asChild>
                       <Button size="sm">Got it</Button>
                     </DialogClose>
@@ -608,10 +608,10 @@ export function ComponentLibrary() {
                 </DialogTrigger>
                 <DialogContent className="max-w-md">
                   <DialogTitle>Publish changes?</DialogTitle>
-                  <DialogDescription className="mt-2">
+                  <DialogDescription className="mt-100">
                     Your draft will go live immediately and be visible to everyone. You can unpublish it later.
                   </DialogDescription>
-                  <div className="mt-6 flex justify-end gap-3">
+                  <div className="mt-300 flex justify-end gap-150">
                     <DialogClose asChild>
                       <Button size="sm" variant="secondary">Cancel</Button>
                     </DialogClose>
@@ -629,10 +629,10 @@ export function ComponentLibrary() {
                 </DialogTrigger>
                 <DialogContent className="max-w-md">
                   <DialogTitle>Delete this item?</DialogTitle>
-                  <DialogDescription className="mt-2">
+                  <DialogDescription className="mt-100">
                     This can&apos;t be undone. The item and everything in it will be permanently removed.
                   </DialogDescription>
-                  <div className="mt-6 flex justify-end gap-3">
+                  <div className="mt-300 flex justify-end gap-150">
                     <DialogClose asChild>
                       <Button size="sm" variant="secondary">Cancel</Button>
                     </DialogClose>
@@ -650,10 +650,10 @@ export function ComponentLibrary() {
                 </DialogTrigger>
                 <DialogContent className="max-w-sm">
                   <DialogTitle>Quick note</DialogTitle>
-                  <DialogDescription className="mt-2">
+                  <DialogDescription className="mt-100">
                     A compact dialog (max-w-sm) for a short message or a single confirmation.
                   </DialogDescription>
-                  <div className="mt-6 flex justify-end">
+                  <div className="mt-300 flex justify-end">
                     <DialogClose asChild>
                       <Button size="sm">OK</Button>
                     </DialogClose>
@@ -668,18 +668,18 @@ export function ComponentLibrary() {
                 </DialogTrigger>
                 <DialogContent className="max-w-2xl">
                   <DialogTitle>Large dialog</DialogTitle>
-                  <DialogDescription className="mt-2">
+                  <DialogDescription className="mt-100">
                     A wider panel (max-w-2xl) for richer content, like a form, a comparison, or a preview.
                   </DialogDescription>
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-card border border-border-default bg-background-surface-subtle/50 p-4 text-body-sm text-text-secondary">
+                  <div className="mt-200 grid grid-cols-1 gap-150 sm:grid-cols-2">
+                    <div className="rounded-card border border-border-default bg-background-surface-subtle/50 p-200 text-body-sm text-text-secondary">
                       Column one. Drop any content here.
                     </div>
-                    <div className="rounded-card border border-border-default bg-background-surface-subtle/50 p-4 text-body-sm text-text-secondary">
+                    <div className="rounded-card border border-border-default bg-background-surface-subtle/50 p-200 text-body-sm text-text-secondary">
                       Column two. The panel grows to fit.
                     </div>
                   </div>
-                  <div className="mt-6 flex justify-end">
+                  <div className="mt-300 flex justify-end">
                     <DialogClose asChild>
                       <Button size="sm">Done</Button>
                     </DialogClose>
@@ -694,8 +694,8 @@ export function ComponentLibrary() {
                 </DialogTrigger>
                 <DialogContent className="max-w-lg">
                   <DialogTitle>Terms of service</DialogTitle>
-                  <DialogDescription className="mt-2">Review the details below before you continue.</DialogDescription>
-                  <div className="mt-4 max-h-[45vh] space-y-3 overflow-y-auto pr-1 text-body-sm text-text-secondary">
+                  <DialogDescription className="mt-100">Review the details below before you continue.</DialogDescription>
+                  <div className="mt-200 max-h-[45vh] space-y-150 overflow-y-auto pr-50 text-body-sm text-text-secondary">
                     <p>
                       This is placeholder content standing in for a long agreement or policy. It exists only to
                       show how a dialog behaves when its body is taller than the space available.
@@ -718,7 +718,7 @@ export function ComponentLibrary() {
                     </p>
                     <p>When you have read enough, use the actions below. Both simply close this demo dialog.</p>
                   </div>
-                  <div className="mt-6 flex justify-end gap-3">
+                  <div className="mt-300 flex justify-end gap-150">
                     <DialogClose asChild>
                       <Button size="sm" variant="secondary">Decline</Button>
                     </DialogClose>
@@ -735,7 +735,7 @@ export function ComponentLibrary() {
         {/* ---------------- CONTENT & LAYOUT ---------------- */}
         <Category title="Content & layout">
           <Demo title="Card" note="A surface for grouping content. It lifts on hover.">
-            <div className="grid w-full grid-cols-1 gap-6 sm:max-w-xl sm:grid-cols-2">
+            <div className="grid w-full grid-cols-1 gap-300 sm:max-w-xl sm:grid-cols-2">
               <Card>
                 <CardBody>
                   <p className="text-body-sm text-text-secondary">Default elevation</p>
@@ -750,7 +750,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Tag" note="Labels a category. Filter tags switch on and off.">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-150">
               <Tag variant="neutral">Neutral</Tag>
               <Tag variant="accent">Accent</Tag>
               <FilterTag active={false}>Filter — default</FilterTag>
@@ -762,7 +762,7 @@ export function ComponentLibrary() {
         {/* ---------------- ICONOGRAPHY ---------------- */}
         <Category title="Iconography">
           <Demo title="Lucide" note="The general-purpose icon set (lucide-react).">
-            <div className="flex flex-wrap items-center gap-4 text-text-primary">
+            <div className="flex flex-wrap items-center gap-200 text-text-primary">
               {LUCIDE.map((Icon, i) => (
                 <Icon key={i} className="h-5 w-5" aria-hidden="true" />
               ))}
@@ -770,7 +770,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Material" note="Material Symbols, outlined, for icons Lucide doesn't have.">
-            <div className="flex flex-wrap items-center gap-4 text-text-primary" style={{ fontSize: 24 }}>
+            <div className="flex flex-wrap items-center gap-200 text-text-primary" style={{ fontSize: 24 }}>
               {MATERIAL.map((n) => (
                 <MaterialIcon key={n} name={n} />
               ))}

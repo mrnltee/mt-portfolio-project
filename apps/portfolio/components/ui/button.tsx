@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * brand-aware via the --mt-* CSS variables.
  */
 export const buttonVariants = cva(
-  "focus-ring inline-flex items-center justify-center gap-2 rounded-control font-display font-semibold transition-colors duration-normal ease-standard disabled:pointer-events-none disabled:opacity-40",
+  "focus-ring inline-flex items-center justify-center gap-100 rounded-control font-display font-semibold transition-colors duration-normal ease-standard disabled:pointer-events-none disabled:opacity-40",
   {
     variants: {
       variant: {
@@ -23,9 +23,9 @@ export const buttonVariants = cva(
         "on-dark": "border border-text-inverse/40 bg-transparent text-text-inverse hover:bg-text-inverse/10",
       },
       size: {
-        sm: "h-control-sm px-3.5 text-body-sm",
-        md: "h-control-md px-5 text-body",
-        lg: "h-control-lg px-6 text-body-lg",
+        sm: "h-control-sm px-175 text-body-sm",
+        md: "h-control-md px-250 text-body",
+        lg: "h-control-lg px-300 text-body-lg",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

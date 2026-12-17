@@ -27,7 +27,7 @@ export function ProjectCard({ project, headingLevel = "h2" }: { project: CaseStu
           className="rounded-none border-0 border-b bg-transparent"
         />
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-6">
+      <div className="flex flex-1 flex-col gap-150 p-300">
         <div>
           <Tag variant="accent">{project.category}</Tag>
         </div>
@@ -37,10 +37,10 @@ export function ProjectCard({ project, headingLevel = "h2" }: { project: CaseStu
           </Link>
         </Heading>
         <p className="flex-1 text-body-sm text-text-secondary">{project.summary}</p>
-        <p className="border-t border-border-subtle pt-3 text-caption text-text-tertiary">
+        <p className="border-t border-border-subtle pt-150 text-caption text-text-tertiary">
           {project.role} · {project.timeframe}
         </p>
-        <span aria-hidden="true" className="inline-flex items-center gap-1.5 font-display text-body-sm font-semibold text-text-link group-hover:underline">
+        <span aria-hidden="true" className="inline-flex items-center gap-75 font-display text-body-sm font-semibold text-text-link group-hover:underline">
           Read the case study
           <ArrowRight className="h-icon-sm w-icon-sm" />
         </span>

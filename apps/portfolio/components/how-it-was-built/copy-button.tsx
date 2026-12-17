@@ -21,7 +21,7 @@ export function CopyButton({ text }: { text: string }) {
   };
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="flex flex-col items-end gap-50">
       <Button type="button" variant="secondary" size="sm" onClick={handleCopy}>
         {copyState === "copied" ? "Copied!" : copyState === "error" ? "Copy unavailable" : "Copy prompt"}
       </Button>

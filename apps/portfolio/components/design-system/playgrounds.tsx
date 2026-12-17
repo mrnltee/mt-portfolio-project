@@ -158,7 +158,7 @@ function ControlField({ control, value, onChange }: { control: Control; value: s
   const id = useId();
   if (control.kind === "toggle") {
     return (
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-150">
         <label htmlFor={id} className="text-body-sm font-medium text-text-primary">
           {control.label}
         </label>
@@ -170,14 +170,14 @@ function ControlField({ control, value, onChange }: { control: Control; value: s
     return (
       <div>
         <Label htmlFor={id}>{control.label}</Label>
-        <Input id={id} value={String(value)} onChange={(e) => onChange(e.target.value)} className="py-1.5 text-body-sm" />
+        <Input id={id} value={String(value)} onChange={(e) => onChange(e.target.value)} className="py-75 text-body-sm" />
       </div>
     );
   }
   // Up to three short options read best as a segmented control; longer lists use a select.
   return (
     <div>
-      <p id={id} className="mb-1.5 text-body-sm font-medium text-text-primary">
+      <p id={id} className="mb-75 text-body-sm font-medium text-text-primary">
         {control.label}
       </p>
       {control.options.length <= 3 ? (
@@ -219,11 +219,11 @@ export function PlaygroundPanel({ title, stageTheme }: { title: string; stageThe
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_17rem]">
         <div
           data-theme={stageTheme}
-          className="ds-preview-stage flex min-h-56 items-center justify-center bg-background-surface p-8 text-text-primary"
+          className="ds-preview-stage flex min-h-56 items-center justify-center bg-background-surface p-400 text-text-primary"
         >
           {pg.render(values)}
         </div>
-        <fieldset className="space-y-4 border-t border-border-default p-5 md:border-l md:border-t-0">
+        <fieldset className="space-y-200 border-t border-border-default p-250 md:border-l md:border-t-0">
           <legend className="sr-only">{title} props</legend>
           {pg.controls.map((c) => (
             <ControlField key={c.name} control={c} value={values[c.name]} onChange={(v) => setValues((prev) => ({ ...prev, [c.name]: v }))} />

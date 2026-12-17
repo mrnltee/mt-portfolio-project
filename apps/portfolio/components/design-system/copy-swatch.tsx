@@ -29,17 +29,17 @@ export function RampSwatch({ ramp, step, hex }: { ramp: string; step: string; he
       onClick={() => copy(hex, `${ramp}-${step}`)}
       aria-label={`${ramp} ${step}, ${hex}. Copy hex`}
       title={`Copy ${hex}`}
-      className="focus-ring group flex min-w-0 flex-col items-stretch gap-1.5 rounded-field text-left"
+      className="focus-ring group flex min-w-0 flex-col items-stretch gap-75 rounded-field text-left"
     >
       <span
         aria-hidden="true"
-        className="h-12 rounded-field border border-border-default transition-transform duration-fast ease-standard group-hover:-translate-y-0.5 group-hover:shadow-raised"
+        className="h-12 rounded-field border border-border-default transition-transform duration-fast ease-standard group-hover:-translate-y-25 group-hover:shadow-raised"
         style={{ backgroundColor: hex }}
       />
-      <span aria-hidden="true" className="px-0.5 text-caption font-medium text-text-primary">
+      <span aria-hidden="true" className="px-25 text-caption font-medium text-text-primary">
         {step}
       </span>
-      <span aria-hidden="true" className="hidden truncate px-0.5 font-mono text-caption text-text-tertiary sm:block">
+      <span aria-hidden="true" className="hidden truncate px-25 font-mono text-caption text-text-tertiary sm:block">
         {hex.replace("#", "")}
       </span>
     </button>
@@ -55,7 +55,7 @@ export function CopyValue({ value, what, children, className }: { value: string;
       onClick={() => copy(value, what)}
       title={`Copy ${value}`}
       className={cn(
-        "focus-ring -mx-1 rounded-control px-1 py-0.5 text-left transition-colors duration-fast hover:bg-background-surface-subtle hover:text-text-primary",
+        "focus-ring -mx-50 rounded-control px-50 py-25 text-left transition-colors duration-fast hover:bg-background-surface-subtle hover:text-text-primary",
         className,
       )}
     >

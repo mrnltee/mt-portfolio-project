@@ -14,7 +14,7 @@ export function Stepper({ steps, current, className }: { steps: Step[]; current:
         const state = i < current ? "complete" : i === current ? "current" : "upcoming";
         return (
           <Fragment key={i}>
-            <li className="flex items-center gap-2">
+            <li className="flex items-center gap-100">
               <span
                 aria-current={state === "current" ? "step" : undefined}
                 className={cn(
@@ -29,7 +29,7 @@ export function Stepper({ steps, current, className }: { steps: Step[]; current:
               <span className={cn("text-body-sm", state === "upcoming" ? "text-text-tertiary" : "text-text-primary")}>{step.label}</span>
             </li>
             {i < steps.length - 1 && (
-              <span className={cn("mx-3 h-px w-8 shrink-0", i < current ? "bg-action-primary" : "bg-border-default")} aria-hidden="true" />
+              <span className={cn("mx-150 h-px w-8 shrink-0", i < current ? "bg-action-primary" : "bg-border-default")} aria-hidden="true" />
             )}
           </Fragment>
         );

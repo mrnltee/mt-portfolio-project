@@ -54,18 +54,18 @@ const CONTACT_LINKS: {
 
 export default function ContactPage() {
   return (
-    <Section className="pt-16 sm:pt-20">
+    <Section className="pt-800 sm:pt-1000">
       <h1 className="font-display text-h1 font-bold text-text-primary">Contact</h1>
-      <p className="mt-4 max-w-xl text-body-lg text-text-secondary">
+      <p className="mt-200 max-w-xl text-body-lg text-text-secondary">
         Open to full-time and contract product design roles. Reach out and I usually reply within a couple of
         days.
       </p>
 
-      <div className={cn("mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2", CONTACT_LINKS.length > 2 ? "lg:max-w-5xl lg:grid-cols-3" : "sm:max-w-2xl")}>
+      <div className={cn("mt-500 grid grid-cols-1 gap-300 sm:grid-cols-2", CONTACT_LINKS.length > 2 ? "lg:max-w-5xl lg:grid-cols-3" : "sm:max-w-2xl")}>
         {CONTACT_LINKS.map((link) => (
           <Card key={link.label} className="h-full">
             <CardBody className="flex h-full flex-col">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-125">
                 <span
                   className="grid h-9 w-9 shrink-0 place-items-center rounded-field bg-action-accent-subtle text-action-primary"
                   aria-hidden="true"
@@ -74,15 +74,15 @@ export default function ContactPage() {
                 </span>
                 <p className="text-overline text-action-primary">{link.label}</p>
               </div>
-              <p className="mt-3 break-all text-body font-medium text-text-primary">{link.value}</p>
-              <p className="mt-1.5 text-body-sm text-text-secondary">{link.description}</p>
+              <p className="mt-150 break-all text-body font-medium text-text-primary">{link.value}</p>
+              <p className="mt-75 text-body-sm text-text-secondary">{link.description}</p>
               <ButtonLink
                 href={link.href}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
                 rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 variant="secondary"
                 size="sm"
-                className="mt-4 self-start"
+                className="mt-200 self-start"
               >
                 {link.cta}
                 {link.href.startsWith("http") && <span className="sr-only">(opens in a new tab)</span>}

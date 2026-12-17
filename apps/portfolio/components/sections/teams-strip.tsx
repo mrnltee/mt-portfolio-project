@@ -7,13 +7,13 @@ import { EMPLOYERS } from "@/lib/content";
  */
 export function TeamsStrip() {
   return (
-    <section aria-labelledby="teams-heading" className="pt-3 sm:pt-5">
+    <section aria-labelledby="teams-heading" className="pt-150 sm:pt-250">
       <Container>
-        <div className="flex flex-col gap-5 rounded-container bg-background-logo-plate px-6 py-6 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+        <div className="flex flex-col gap-250 rounded-container bg-background-logo-plate px-300 py-300 sm:px-500 lg:flex-row lg:items-center lg:justify-between lg:gap-500">
           <h2 id="teams-heading" className="shrink-0 text-overline uppercase text-text-on-logo-plate lg:max-w-[9rem]">
             Teams I&apos;ve built things with
           </h2>
-          <ul className="flex flex-wrap items-center gap-x-7 gap-y-5 lg:flex-nowrap lg:justify-between lg:gap-x-6">
+          <ul className="flex flex-wrap items-center gap-x-350 gap-y-250 lg:flex-nowrap lg:justify-between lg:gap-x-300">
             {EMPLOYERS.map((e) => (
               <li key={e.name} className="flex h-7 items-center">
                 {e.logo ? (

@@ -26,10 +26,10 @@ export function Hero() {
   });
 
   return (
-    <section aria-labelledby="hero-heading" className="pb-4 pt-4 sm:pt-12">
-      <Container className="grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_28rem]">
-        <motion.div {...rise(0)} className={`${card} flex flex-col items-start justify-center gap-5 p-6 sm:p-10 lg:min-h-[32rem] lg:p-12`}>
-          <p className="inline-flex items-center gap-2 rounded-pill border border-border-default px-3 py-1.5 text-caption text-text-primary">
+    <section aria-labelledby="hero-heading" className="pb-200 pt-200 sm:pt-600">
+      <Container className="grid grid-cols-1 gap-150 sm:gap-250 lg:grid-cols-[minmax(0,1fr)_28rem]">
+        <motion.div {...rise(0)} className={`${card} flex flex-col items-start justify-center gap-250 p-300 sm:p-500 lg:min-h-[32rem] lg:p-600`}>
+          <p className="inline-flex items-center gap-100 rounded-pill border border-border-default px-150 py-75 text-caption text-text-primary">
             <span aria-hidden="true" className="h-2 w-2 rounded-pill bg-feedback-success" />
             Open to product design roles
           </p>
@@ -41,7 +41,7 @@ export function Hero() {
             I work on enterprise and SaaS products — the research, the UX, and the design systems behind them. I like getting
             into the messy details, and I work closely with engineers so the thing we ship matches the thing we designed.
           </p>
-          <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <div className="mt-100 flex w-full flex-col gap-150 sm:w-auto sm:flex-row">
             <ButtonLink href="/case-studies">View my work</ButtonLink>
             <ButtonLink href={CV_URL} variant="secondary" download>
               Download CV
@@ -49,7 +49,7 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-rows-[17.5rem_1fr]">
+        <div className="grid grid-cols-2 gap-150 sm:gap-250 lg:grid-rows-[17.5rem_1fr]">
           <motion.div {...rise(0.08)} className={`${card} min-h-[12.5rem] bg-background-surface-subtle`}>
             <Image
               src="/mernel-avatar.png"
@@ -59,20 +59,20 @@ export function Hero() {
               sizes="(max-width: 1024px) 50vw, 216px"
               className="object-cover object-top"
             />
-            <FrameLabel className="absolute left-3 top-3">mernel.png</FrameLabel>
+            <FrameLabel className="absolute left-150 top-150">mernel.png</FrameLabel>
           </motion.div>
-          <motion.div {...rise(0.12)} className={`${card} flex flex-col justify-between gap-4 p-4 sm:p-6`}>
+          <motion.div {...rise(0.12)} className={`${card} flex flex-col justify-between gap-200 p-200 sm:p-300`}>
             <div>
               <p className="text-overline uppercase text-text-tertiary">Local time</p>
-              <LocalTime className="mt-1 block font-display text-h3 font-bold text-text-primary sm:text-h2" />
-              <p className="mt-1 text-caption text-text-secondary">Philippines · GMT+8</p>
+              <LocalTime className="mt-50 block font-display text-h3 font-bold text-text-primary sm:text-h2" />
+              <p className="mt-50 text-caption text-text-secondary">Philippines · GMT+8</p>
             </div>
-            <p className="border-t border-border-subtle pt-3 text-body-sm text-text-primary">Open to remote work and relocation</p>
+            <p className="border-t border-border-subtle pt-150 text-body-sm text-text-primary">Open to remote work and relocation</p>
           </motion.div>
-          <motion.div {...rise(0.16)} className={`${card} col-span-2 flex items-center justify-between gap-4 p-4 sm:p-6`}>
+          <motion.div {...rise(0.16)} className={`${card} col-span-2 flex items-center justify-between gap-200 p-200 sm:p-300`}>
             <div>
               <p className="font-display text-h4 font-semibold text-text-primary">Curious about the box?</p>
-              <p className="mt-1 text-body-sm text-text-secondary">Click to find out.</p>
+              <p className="mt-50 text-body-sm text-text-secondary">Click to find out.</p>
             </div>
             <BrandMark compact />
           </motion.div>

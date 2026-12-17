@@ -21,14 +21,14 @@ export const DialogContent = forwardRef<
       ref={ref}
       className={cn(
         "fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2",
-        "max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-card border border-border-default bg-background-surface p-6 shadow-overlay sm:p-8",
+        "max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-card border border-border-default bg-background-surface p-300 shadow-overlay sm:p-400",
         className,
       )}
       {...props}
     >
       {children}
       <DialogPrimitive.Close
-        className="focus-ring absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-field text-text-tertiary transition-colors hover:bg-background-surface-subtle hover:text-text-primary"
+        className="focus-ring absolute right-200 top-200 grid h-8 w-8 place-items-center rounded-field text-text-tertiary transition-colors hover:bg-background-surface-subtle hover:text-text-primary"
         aria-label="Close"
       >
         <X className="h-4 w-4" aria-hidden="true" />

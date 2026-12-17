@@ -32,8 +32,8 @@ export function ProjectGrid({ projects }: { projects: CaseStudy[] }) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+      <div className="mb-400 flex flex-col gap-200 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-100" role="group" aria-label="Filter projects by category">
           <FilterTag active={activeCategory === null} onClick={() => setActiveCategory(null)}>
             All
           </FilterTag>
@@ -48,12 +48,12 @@ export function ProjectGrid({ projects }: { projects: CaseStudy[] }) {
           ))}
         </div>
 
-        <label className="flex items-center gap-2 text-caption text-text-secondary">
+        <label className="flex items-center gap-100 text-caption text-text-secondary">
           Sort
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortOrder)}
-            className="focus-ring rounded-field border border-border-default bg-background-surface px-2 py-1.5 text-caption text-text-primary"
+            className="focus-ring rounded-field border border-border-default bg-background-surface px-100 py-75 text-caption text-text-primary"
           >
             <option value="featured">Featured</option>
             <option value="az">A–Z</option>
@@ -67,7 +67,7 @@ export function ProjectGrid({ projects }: { projects: CaseStudy[] }) {
         {sort === "az" ? ", sorted A to Z." : "."}
       </p>
 
-      <motion.div layout={!reduceMotion} className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout={!reduceMotion} className="grid grid-cols-1 gap-300 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((project) => (
             <motion.div
@@ -85,7 +85,7 @@ export function ProjectGrid({ projects }: { projects: CaseStudy[] }) {
       </motion.div>
 
       {visible.length === 0 && (
-        <p className="py-16 text-center text-body text-text-secondary">No projects match the selected filters.</p>
+        <p className="py-800 text-center text-body text-text-secondary">No projects match the selected filters.</p>
       )}
     </div>
   );

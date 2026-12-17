@@ -63,7 +63,7 @@ export function CopyCodeButton({ text, label = "Copy code", className }: { text:
       type="button"
       onClick={copy}
       className={cn(
-        "focus-ring inline-flex h-control-sm items-center gap-1.5 rounded-control border border-border-default bg-background-surface px-3 text-body-sm font-medium text-text-primary transition-colors duration-fast hover:bg-background-surface-subtle",
+        "focus-ring inline-flex h-control-sm items-center gap-75 rounded-control border border-border-default bg-background-surface px-150 text-body-sm font-medium text-text-primary transition-colors duration-fast hover:bg-background-surface-subtle",
         className,
       )}
     >
@@ -79,11 +79,11 @@ export function CopyCodeButton({ text, label = "Copy code", className }: { text:
 export function CodeBlock({ code, label }: { code: string; label: string }) {
   return (
     <div className="relative">
-      <CopyCodeButton text={code} label={label} className="absolute right-3 top-3" />
+      <CopyCodeButton text={code} label={label} className="absolute right-150 top-150" />
       <pre
         tabIndex={0}
         aria-label={`${label} code`}
-        className="focus-ring max-h-[28rem] overflow-auto p-5 pr-28 font-mono text-code text-text-primary"
+        className="focus-ring max-h-[28rem] overflow-auto p-250 pr-1400 font-mono text-code text-text-primary"
       >
         <code>{highlight(code)}</code>
       </pre>

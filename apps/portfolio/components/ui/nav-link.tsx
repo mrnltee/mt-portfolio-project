@@ -20,7 +20,7 @@ export function NavLink({ href, exact = false, className, children, ...props }: 
       href={href}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "focus-ring relative rounded-field px-1 py-1 text-body-sm font-medium text-text-secondary transition-colors duration-normal hover:text-text-primary",
+        "focus-ring relative rounded-field px-50 py-50 text-body-sm font-medium text-text-secondary transition-colors duration-normal hover:text-text-primary",
         isActive && "text-action-primary hover:text-action-primary",
         className
       )}

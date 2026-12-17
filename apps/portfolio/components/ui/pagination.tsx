@@ -16,11 +16,11 @@ export function Pagination({
   className?: string;
 }) {
   const pages = Array.from({ length: pageCount }, (_, i) => i + 1);
-  const cell = "focus-ring grid h-9 min-w-9 place-items-center rounded-field px-2 text-body-sm";
+  const cell = "focus-ring grid h-9 min-w-9 place-items-center rounded-field px-100 text-body-sm";
   const quiet = "text-text-secondary hover:bg-background-surface-subtle disabled:pointer-events-none disabled:opacity-40";
 
   return (
-    <nav aria-label="Pagination" className={cn("flex items-center gap-1", className)}>
+    <nav aria-label="Pagination" className={cn("flex items-center gap-50", className)}>
       <button type="button" aria-label="Previous page" disabled={page <= 1} onClick={() => onPageChange(page - 1)} className={cn(cell, quiet)}>
         <ChevronLeft className="h-4 w-4" />
       </button>

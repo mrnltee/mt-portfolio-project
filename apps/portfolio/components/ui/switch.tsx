@@ -18,8 +18,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(({ className, ..
       "checked:border-action-primary checked:bg-action-primary",
       "disabled:cursor-not-allowed disabled:opacity-40",
       // thumb
-      "after:absolute after:left-0.5 after:top-1/2 after:h-5 after:w-5 after:-translate-y-1/2 after:rounded-pill after:bg-background-surface after:shadow-raised after:transition-transform after:content-['']",
-      "checked:after:translate-x-5",
+      "after:absolute after:left-25 after:top-1/2 after:h-5 after:w-5 after:-translate-y-1/2 after:rounded-pill after:bg-background-surface after:shadow-raised after:transition-transform after:content-['']",
+      "checked:after:translate-x-250",
       className,
     )}
     {...props}

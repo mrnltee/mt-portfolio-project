@@ -52,7 +52,7 @@ export function Combobox({
           aria-haspopup="listbox"
           {...a11y}
           className={cn(
-            "focus-ring inline-flex h-control-md w-full items-center justify-between gap-2 rounded-field border border-border-default bg-background-surface px-3.5 text-body transition-colors hover:border-border-strong",
+            "focus-ring inline-flex h-control-md w-full items-center justify-between gap-100 rounded-field border border-border-default bg-background-surface px-175 text-body transition-colors hover:border-border-strong",
             selected ? "text-text-primary" : "text-text-tertiary",
             className,
           )}
@@ -63,14 +63,14 @@ export function Combobox({
       </PopoverTrigger>
       <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0">
         <Command className="w-full">
-          <div className="border-b border-border-default px-2">
+          <div className="border-b border-border-default px-100">
             <Command.Input
               placeholder={searchPlaceholder}
               className="h-10 w-full bg-transparent text-body-sm text-text-primary outline-none placeholder:text-text-tertiary"
             />
           </div>
-          <Command.List id={listboxId} className="max-h-56 overflow-auto p-1">
-            <Command.Empty className="px-2.5 py-6 text-center text-body-sm text-text-secondary">{emptyText}</Command.Empty>
+          <Command.List id={listboxId} className="max-h-56 overflow-auto p-50">
+            <Command.Empty className="px-125 py-300 text-center text-body-sm text-text-secondary">{emptyText}</Command.Empty>
             {options.map((o) => (
               <Command.Item
                 key={o.value}
@@ -79,7 +79,7 @@ export function Combobox({
                   onValueChange?.(o.value);
                   setOpen(false);
                 }}
-                className="flex cursor-pointer items-center justify-between rounded-field px-2.5 py-1.5 text-body-sm text-text-primary data-[selected=true]:bg-background-surface-subtle"
+                className="flex cursor-pointer items-center justify-between rounded-field px-125 py-75 text-body-sm text-text-primary data-[selected=true]:bg-background-surface-subtle"
               >
                 {o.label}
                 {value === o.value && <Check className="h-4 w-4 text-action-primary" />}

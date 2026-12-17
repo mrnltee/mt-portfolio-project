@@ -8,7 +8,7 @@ interface SectionProps extends HTMLAttributes<HTMLElement> {
 
 export function Section({ className, containerClassName, children, ...props }: SectionProps) {
   return (
-    <section className={cn("py-16 sm:py-24", className)} {...props}>
+    <section className={cn("py-800 sm:py-1200", className)} {...props}>
       <Container className={containerClassName}>{children}</Container>
     </section>
   );

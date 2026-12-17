@@ -17,20 +17,20 @@ export default function Home() {
       <Hero />
       <TeamsStrip />
 
-      <section aria-labelledby="selected-work-heading" className="pt-20 sm:pt-28">
+      <section aria-labelledby="selected-work-heading" className="pt-1000 sm:pt-1400">
         <Container>
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-400 flex flex-col gap-200 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mb-3 text-overline uppercase text-text-link">Selected work</p>
+              <p className="mb-150 text-overline uppercase text-text-link">Selected work</p>
               <h2 id="selected-work-heading" className="text-balance font-display text-h2 font-bold text-text-primary">
                 Three projects, from problem to shipped
               </h2>
             </div>
-            <Link href="/case-studies" className="focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
+            <Link href="/case-studies" className="focus-ring inline-flex shrink-0 items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
               See all {caseStudies.length} projects <ArrowRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
             </Link>
           </div>
-          <div className="space-y-6">
+          <div className="space-y-300">
             {featured.map((project) => (
               <RevealOnScroll key={project.slug}>
                 <WorkBand project={project} />
@@ -40,13 +40,13 @@ export default function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="what-i-bring-heading" className="pt-20 sm:pt-28">
+      <section aria-labelledby="what-i-bring-heading" className="pt-1000 sm:pt-1400">
         <Container>
           <WhatIBring />
         </Container>
       </section>
 
-      <ContactBand className="pb-16 pt-20 sm:pb-24 sm:pt-28" />
+      <ContactBand className="pb-800 pt-1000 sm:pb-1200 sm:pt-1400" />
     </>
   );
 }

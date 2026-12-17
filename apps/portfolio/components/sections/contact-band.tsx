@@ -14,26 +14,26 @@ import { cn } from "@/lib/utils";
 export function ContactBand({ className, headingLevel = "h2" }: { className?: string; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
   return (
-    <section aria-labelledby="contact-band-heading" className={cn("py-12 sm:py-16", className)}>
+    <section aria-labelledby="contact-band-heading" className={cn("py-600 sm:py-800", className)}>
       <Container>
-        <div className="flex flex-col gap-8 rounded-container bg-background-inverse p-7 text-text-inverse sm:p-10 lg:flex-row lg:items-center lg:gap-12 lg:p-14">
+        <div className="flex flex-col gap-400 rounded-container bg-background-inverse p-350 text-text-inverse sm:p-500 lg:flex-row lg:items-center lg:gap-600 lg:p-700">
           <Avatar src="/mernel-avatar-head.png" alt="" size={96} className="h-20 w-20 shrink-0 bg-background-surface-subtle sm:h-24 sm:w-24" />
           <div className="flex-1">
             <p className="text-overline uppercase text-text-inverse/80">Let&apos;s talk</p>
-            <Heading id="contact-band-heading" className="mt-2 text-balance font-display text-h2 font-bold text-text-inverse">
+            <Heading id="contact-band-heading" className="mt-100 text-balance font-display text-h2 font-bold text-text-inverse">
               Looking for a product designer?
             </Heading>
-            <p className="mt-3 max-w-xl text-body-lg text-text-inverse/80">
+            <p className="mt-150 max-w-xl text-body-lg text-text-inverse/80">
               Open to full-time and contract product design roles, remote or relocation. I usually reply within a couple of days.
             </p>
           </div>
-          <div className="flex flex-col gap-4 lg:items-end">
-            <a href={`mailto:${EMAIL}`} className="focus-ring inline-flex items-center gap-2.5 rounded-field font-display text-h4 font-semibold text-text-inverse underline-offset-4 hover:underline">
+          <div className="flex flex-col gap-200 lg:items-end">
+            <a href={`mailto:${EMAIL}`} className="focus-ring inline-flex items-center gap-125 rounded-field font-display text-h4 font-semibold text-text-inverse underline-offset-4 hover:underline">
               <Mail className="h-icon-md w-icon-md" aria-hidden="true" />
               {EMAIL}
             </a>
             {/* With the booking button there are four; two rows of two keep the heading from being squeezed. */}
-            <div className={cn("flex flex-col gap-3 sm:flex-row sm:flex-wrap", BOOKING_URL && "lg:grid lg:grid-cols-2")}>
+            <div className={cn("flex flex-col gap-150 sm:flex-row sm:flex-wrap", BOOKING_URL && "lg:grid lg:grid-cols-2")}>
               <ButtonLink href={`mailto:${EMAIL}`}>Email me</ButtonLink>
               {BOOKING_URL && (
                 <ButtonLink href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="on-dark">

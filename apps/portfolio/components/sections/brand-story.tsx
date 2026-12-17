@@ -65,12 +65,12 @@ export function BrandStoryDialog({ open, onOpenChange }: { open: boolean; onOpen
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl">
         <DialogTitle>Why the box is empty</DialogTitle>
-        <DialogDescription className="mt-1">The story behind the mark.</DialogDescription>
+        <DialogDescription className="mt-50">The story behind the mark.</DialogDescription>
 
-        <div className="mt-6 space-y-6 [text-wrap:pretty]">
+        <div className="mt-300 space-y-300 [text-wrap:pretty]">
           <section>
             <h3 className="text-overline text-action-primary">It starts empty</h3>
-            <p className="mt-2 text-body-sm text-text-secondary">
+            <p className="mt-100 text-body-sm text-text-secondary">
               Everything starts from one empty block. Fill it with color, multiply it, and the block becomes
               an object, the way a single atom combines into matter. The box is that first block, caught
               before anything fills it in.
@@ -79,31 +79,31 @@ export function BrandStoryDialog({ open, onOpenChange }: { open: boolean; onOpen
 
           <section>
             <h3 className="text-overline text-action-primary">M.T, and &quot;empty&quot;</h3>
-            <p className="mt-2 text-body-sm text-text-secondary">
+            <p className="mt-100 text-body-sm text-text-secondary">
               Each face is outlined in Morse code, my initials: <Dash /> <Dash /> for <strong className="font-semibold text-text-primary">M</strong>,{" "}
               <Dash /> for <strong className="font-semibold text-text-primary">T</strong>. Say them together and{" "}
               <em>M.T</em> sounds like <em>empty</em>. So the box is empty on purpose. And an empty box is a box of surprises.
             </p>
-            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-caption text-text-tertiary">
-              <span className="inline-flex items-center gap-2"><strong className="font-semibold text-text-secondary">M</strong> <Dash /> <Dash /></span>
-              <span className="inline-flex items-center gap-2"><strong className="font-semibold text-text-secondary">T</strong> <Dash /></span>
+            <div className="mt-150 flex flex-wrap gap-x-300 gap-y-100 text-caption text-text-tertiary">
+              <span className="inline-flex items-center gap-100"><strong className="font-semibold text-text-secondary">M</strong> <Dash /> <Dash /></span>
+              <span className="inline-flex items-center gap-100"><strong className="font-semibold text-text-secondary">T</strong> <Dash /></span>
             </div>
           </section>
 
           <section>
             <h3 className="text-overline text-action-primary">It hides an M and a T</h3>
-            <p className="mt-2 text-body-sm text-text-secondary">
+            <p className="mt-100 text-body-sm text-text-secondary">
               As the box turns, its own edges line up into letters. Catch it at one angle and you see an M.
               Keep watching and it resolves into a T, drawn as an arrow pointing up: a reminder that I keep
               looking ahead.
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-4">
+            <div className="mt-200 grid grid-cols-2 gap-200">
               {(["M", "T"] as const).map((l) => (
-                <figure key={l} className="rounded-card border border-border-default bg-background-surface-subtle/50 p-3">
+                <figure key={l} className="rounded-card border border-border-default bg-background-surface-subtle/50 p-150">
                   <div className="mx-auto aspect-square w-full max-w-[140px]">
                     <LetterCube letter={l} />
                   </div>
-                  <figcaption className="mt-1 text-center text-caption text-text-tertiary">
+                  <figcaption className="mt-50 text-center text-caption text-text-tertiary">
                     the box as <strong className="font-semibold text-action-primary">{l}</strong>
                   </figcaption>
                 </figure>
@@ -113,7 +113,7 @@ export function BrandStoryDialog({ open, onOpenChange }: { open: boolean; onOpen
 
           <section>
             <h3 className="text-overline text-action-primary">It never stops</h3>
-            <p className="mt-2 text-body-sm text-text-secondary">
+            <p className="mt-100 text-body-sm text-text-secondary">
               The spin doesn&apos;t end because learning and creativity don&apos;t either. It just keeps rolling.
             </p>
           </section>

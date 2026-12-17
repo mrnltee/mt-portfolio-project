@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 /** Consumes @mt/tokens: bg-background-surface-subtle, bg-action-accent-subtle / text-action-on-accent-subtle
  *  (the accent pair resolves to an AA-safe value per theme — no per-component dark: override needed). */
 export const tagVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-pill text-overline uppercase transition-colors duration-normal",
+  "inline-flex items-center gap-75 rounded-pill text-overline uppercase transition-colors duration-normal",
   {
     variants: {
       variant: {
@@ -13,8 +13,8 @@ export const tagVariants = cva(
         accent: "bg-action-accent-subtle text-action-on-accent-subtle",
       },
       size: {
-        sm: "px-2.5 py-1",
-        md: "px-3 py-1.5",
+        sm: "px-125 py-50",
+        md: "px-150 py-75",
       },
     },
     defaultVariants: { variant: "neutral", size: "sm" },

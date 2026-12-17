@@ -19,7 +19,7 @@ export default function CaseStudiesPage() {
         eyebrow="Work"
         title="Case studies & projects"
         description="Deep dives into product design work, alongside projects I've shipped."
-        className="mb-10"
+        className="mb-500"
       />
       <ProjectGrid projects={caseStudies} />
     </Section>
