@@ -178,7 +178,8 @@
           ],
           "alpha": 0.7,
           "hex": "#000000"
-        }
+        },
+        "$description": "Dims the page behind a dialog. Black at 70%: any tint would sit lighter than the dark canvas and lift the page instead of dimming it."
       }
     },
     "shadow": {

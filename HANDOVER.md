@@ -98,7 +98,7 @@ code.** These are what a quick review found, from most to least likely to be wor
 4. **Hardcoded values: done and enforced (Dec 2026).** Spacing, sizes, radius, borders, shadow, colour and blur
    come from `@mt/tokens`; `tailwind.config.ts` replaces Tailwind's own scales and `npm run lint` fails on a class
    that doesn't generate or on a raw value in brackets (see "Tokens only" in `apps/portfolio/CLAUDE.md`). The dialog
-   overlay now uses `overlay.scrim` (slate 50% light, black 70% dark), the one visible change. Next: motion.
+   overlay now uses `overlay.scrim` (warm sand-900 at 50% in light, black 70% in dark), the one visible change. Next: motion.
 5. **No unused components found (checked Dec 2026).** An earlier note listed `BrandStory`, `CareerTimeline` and
    `LinkList` as possibly unused; all three are in use. `brand-mark.tsx` opens `BrandStoryDialog` (the "Why the box
    is empty" dialog behind the hero box), the About page renders `CareerTimeline`, and `LinkList` is a

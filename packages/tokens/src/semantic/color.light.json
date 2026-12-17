@@ -173,13 +173,14 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0588,
-            0.0902,
-            0.1647
+            0.1412,
+            0.1294,
+            0.1098
           ],
           "alpha": 0.5,
-          "hex": "#0F172A"
-        }
+          "hex": "#24211C"
+        },
+        "$description": "Dims the page behind a dialog. Warm sand-900 at 50%, so the dimmed page keeps the sand palette's warmth."
       }
     },
     "shadow": {
