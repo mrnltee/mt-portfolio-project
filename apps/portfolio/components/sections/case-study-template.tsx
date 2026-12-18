@@ -6,11 +6,12 @@ import { Tag } from "@/components/ui/tag";
 import { FrameLabel, frameName } from "@/components/ui/frame-label";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 import { BrowserShot, MediaPanel, PhoneShot, type Device } from "@/components/sections/project-media";
+import { ComparePhone } from "@/components/sections/compare-phone";
 import { ContactBand } from "@/components/sections/contact-band";
 import { PrototypeEmbed } from "@/components/sections/prototype-embed";
 import { ImageModeScope } from "@/components/ui/image-mode-toggle";
 import { cn } from "@/lib/utils";
-import type { CaseStudy } from "@/types/project";
+import type { CaseStudy, ProcessBlock } from "@/types/project";
 
 /** Minimal shape needed to link to a neighbouring case study. */
 type CaseStudyLink = Pick<CaseStudy, "slug" | "title">;
@@ -21,25 +22,41 @@ const h2 = "text-balance font-display text-h2 font-bold text-text-primary";
 const SPLIT = "grid grid-cols-1 gap-250 lg:grid-cols-heading-start lg:gap-x-800";
 
 /** Spacing rule: a caption sits 8px under its own figure; the next item is ≥24px away. */
-function Figure({ project, src, srcDark, label, aspect, caption, device }: { project: CaseStudy; src?: string; srcDark?: string; label: string; aspect?: CaseStudy["coverAspect"]; caption?: string; device?: Device }) {
+function Figure({ project, src, srcDark, label, aspect, caption, device, compare }: { project: CaseStudy; src?: string; srcDark?: string; label: string; aspect?: CaseStudy["coverAspect"]; caption?: string; device?: Device; compare?: ProcessBlock["compareWith"] }) {
   const short = project.title.split(" —")[0].split(":")[0];
   const portrait = aspect === "portrait";
+  const comparing = Boolean(portrait && src && compare);
   return (
     <figure>
-      <ImageModeScope enabled={Boolean(src && srcDark)}>
+      <ImageModeScope enabled={Boolean(src && (srcDark || (comparing && compare?.imageDark)))}>
         <MediaPanel
           tint={project.tint}
-          label={src ? <FrameLabel>{frameName(short, src)}</FrameLabel> : undefined}
+          label={src ? <FrameLabel>{comparing ? `${short.toLowerCase()} / before → after` : frameName(short, src)}</FrameLabel> : undefined}
           className={cn("rounded-card", portrait ? "px-300 pb-300 pt-700 sm:pb-500" : "p-200 pt-700 sm:p-400 sm:pt-700")}
         >
-          {portrait && src ? (
+          {comparing && src && compare ? (
+            <div className="flex w-phone-xl flex-col gap-200 sm:w-phone-2xl">
+              <ComparePhone
+                before={{ src, srcDark, label }}
+                after={{ src: compare.image, srcDark: compare.imageDark, label: compare.imageLabel }}
+                device={device}
+                className="w-full"
+              />
+              <div aria-hidden="true" className="flex justify-between">
+                <Tag>Before</Tag>
+                <Tag>After</Tag>
+              </div>
+            </div>
+          ) : portrait && src ? (
             <PhoneShot shot={{ src, srcDark, label, device }} zoomable className="w-phone-xl sm:w-phone-2xl" sizes="240px" />
           ) : (
             <ImagePlaceholder label={label} src={src} srcDark={srcDark} aspect={aspect ?? "video"} zoomable sizes="(max-width: 768px) 100vw, 1152px" className="w-full shadow-overlay" />
           )}
         </MediaPanel>
       </ImageModeScope>
-      <figcaption className="mt-100 text-caption text-text-tertiary">{caption ?? label}</figcaption>
+      <figcaption className="mt-100 text-caption text-text-tertiary">
+        {comparing ? "Drag the handle to compare before and after." : (caption ?? label)}
+      </figcaption>
     </figure>
   );
 }
@@ -177,7 +194,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                 </>
               );
               const figure = (
-                <Figure project={project} src={block.image} srcDark={block.imageDark} label={block.imageLabel} aspect={block.aspect} device={block.device} />
+                <Figure project={project} src={block.image} srcDark={block.imageDark} label={block.imageLabel} aspect={block.aspect} device={block.device} compare={block.compareWith} />
               );
               return (
                 <li key={block.heading}>
