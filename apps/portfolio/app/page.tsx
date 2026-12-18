@@ -6,7 +6,6 @@ import { WorkBand } from "@/components/sections/work-band";
 import { WhatIBring } from "@/components/sections/what-i-bring";
 import { ContactBand } from "@/components/sections/contact-band";
 import { Container } from "@/components/layout/container";
-import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { caseStudies } from "@/lib/projects-data";
 
 export default function Home() {
@@ -32,9 +31,9 @@ export default function Home() {
           </div>
           <div className="space-y-300">
             {featured.map((project) => (
-              <RevealOnScroll key={project.slug}>
+              <div key={project.slug}>
                 <WorkBand project={project} />
-              </RevealOnScroll>
+              </div>
             ))}
           </div>
         </Container>

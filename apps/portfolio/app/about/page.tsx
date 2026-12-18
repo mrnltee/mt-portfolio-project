@@ -5,7 +5,6 @@ import { Section } from "@/components/layout/section";
 import { Avatar } from "@/components/ui/avatar";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
-import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { CareerTimeline } from "@/components/sections/career-timeline";
 import { DailyTools, TOOL_COUNT, ToolsGrid } from "@/components/sections/tools-grid";
 import { ContactBand } from "@/components/sections/contact-band";
@@ -142,8 +141,8 @@ export default function AboutPage() {
           Selected work
         </h2>
         <div className="mt-400 grid grid-cols-1 gap-300 md:grid-cols-2">
-          {SELECTED_WORK.map((item, i) => (
-            <RevealOnScroll key={item.title} order={i} className={cn(item.wide && "md:col-span-2")}>
+          {SELECTED_WORK.map((item) => (
+            <div key={item.title} className={cn(item.wide && "md:col-span-2")}>
               <Card className="h-full">
                 <CardBody className={cn("flex h-full flex-col", item.wide && "lg:grid lg:grid-cols-sidebar-wide-start lg:gap-500")}>
                   <div>
@@ -166,7 +165,7 @@ export default function AboutPage() {
                   </div>
                 </CardBody>
               </Card>
-            </RevealOnScroll>
+            </div>
           ))}
         </div>
       </Section>

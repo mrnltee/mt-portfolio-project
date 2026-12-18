@@ -117,8 +117,7 @@ use a token class or `--mt-*` CSS variable.
   a numeric `duration` / `delay` / spring value, a timing prop (`duration={4000}`, `delayDuration={200}`) or a
   `setTimeout` wait; `0` (off) is allowed.
 - **Motion** — durations `duration-fast` (75ms) / `-quick` (150) / `-normal` (250) / `-slow` (400); easing
-  `ease-standard` / `-emphasized`; delays `delay-linger` (500, a hint staying after hover), `-tooltip`, `-stagger`,
-  `-debounce`. A bare `transition-*` class gets `quick` + `standard`. `animate-spin` / `animate-pulse` run on
+  `ease-standard` / `-emphasized`; delays `delay-linger` (500, a hint staying after hover), `-tooltip`, `-debounce`. A bare `transition-*` class gets `quick` + `standard`. `animate-spin` / `animate-pulse` run on
   `motion.loop`. JS reads raw milliseconds from `@mt/tokens/motion`: `motion.duration`, `motion.delay`,
   `motion.dwell` (`confirmation` 2s for "Copied", `toast` 4s), `motion.loop`, `motion.easing`; divide by 1000 for
   Framer Motion. Springs take `visualDuration` from a duration token with `bounce: 0` (the header highlight).
@@ -152,7 +151,7 @@ components/
                              BrandMark — the interactive 3D Morse-wireframe hero mark)
   design-system/            Sections for the /design-system page (color/type/spacing/component)
   how-it-was-built/         PromptPanel + CopyButton for /how-this-was-built
-  motion/                   PageTransition, RevealOnScroll, SmoothScroll (Lenis, mounted once in layout)
+  motion/                   PageTransition, SmoothScroll (Lenis, mounted once in layout)
   theme-provider.tsx        next-themes wrapper
 
 lib/
@@ -234,8 +233,8 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
   `aria-invalid` — the Input's `aria-invalid:*` classes plus the `.focus-ring[aria-invalid]`
   rule in `globals.css` give the red border/ring/surface (see `input.tsx`).
 - **Dark mode**: use semantic classes; never a component-level `dark:` color override.
-- **Motion**: keep it purposeful. Use `RevealOnScroll` sparingly; prefer the `duration-*`/`ease-*`
-  tokens; drive Framer Motion from `@mt/tokens/motion`. All motion respects
+- **Motion**: keep it purposeful. There are no scroll reveals or entrance animations (removed Dec 2026 as
+  decorative); motion answers an interaction. Use the `duration-*`/`ease-*` tokens; drive Framer Motion from `@mt/tokens/motion`. All motion respects
   `prefers-reduced-motion` (globally in `globals.css` and per-component `useReducedMotion()`).
 - **Smooth scroll**: `components/motion/smooth-scroll.tsx` runs Lenis for wheel and trackpad scrolling (phones keep
   native touch). It is off under reduced motion, pauses while a Radix dialog locks the page (`body[data-scroll-locked]`),

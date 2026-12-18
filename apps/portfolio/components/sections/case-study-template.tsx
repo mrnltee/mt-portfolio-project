@@ -5,7 +5,6 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Tag } from "@/components/ui/tag";
 import { FrameLabel, frameName } from "@/components/ui/frame-label";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
-import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { BrowserShot, MediaPanel, PhoneShot, type Device } from "@/components/sections/project-media";
 import { ContactBand } from "@/components/sections/contact-band";
 import { PrototypeEmbed } from "@/components/sections/prototype-embed";
@@ -152,7 +151,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
       {/* Problem */}
       <section aria-labelledby="problem-heading" className="pt-800 sm:pt-1200">
         <Container>
-          <RevealOnScroll className={PROSE}>
+          <div className={PROSE}>
             <p className={eyebrow}>The problem</p>
             <h2 id="problem-heading" className={h2}>
               Problem &amp; context
@@ -162,7 +161,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                 <p key={i}>{p}</p>
               ))}
             </div>
-          </RevealOnScroll>
+          </div>
         </Container>
       </section>
 
@@ -178,7 +177,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
               const portrait = block.aspect === "portrait";
               return (
                 <li key={block.heading}>
-                  <RevealOnScroll className={cn("grid grid-cols-1 gap-400", portrait && "items-center lg:grid-cols-media-end lg:gap-800")}>
+                  <div className={cn("grid grid-cols-1 gap-400", portrait && "items-center lg:grid-cols-media-end lg:gap-800")}>
                     <div className={PROSE}>
                       <p aria-hidden="true" className="font-mono text-caption text-text-link">
                         {String(i + 1).padStart(2, "0")}
@@ -187,7 +186,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                       <p className="mt-150 text-body text-text-secondary">{block.body}</p>
                     </div>
                     <Figure project={project} src={block.image} srcDark={block.imageDark} label={block.imageLabel} aspect={block.aspect} device={block.device} />
-                  </RevealOnScroll>
+                  </div>
                 </li>
               );
             })}

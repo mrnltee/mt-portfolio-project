@@ -28,10 +28,6 @@
         "$value": "{duration.quick}",
         "$description": "Hover intent before a tooltip opens."
       },
-      "stagger": {
-        "$value": "{duration.fast}",
-        "$description": "Step between items revealed in sequence."
-      },
       "debounce": {
         "$value": "{duration.normal}",
         "$description": "Pause in typing before live work runs again, such as the sandbox recompiling."

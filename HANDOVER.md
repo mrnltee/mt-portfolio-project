@@ -75,7 +75,7 @@ apps/portfolio/
   components/ui/       ~45 design-system primitives (Radix + cva)
   components/sections/ page composites (Hero, WorkBand, CaseStudyTemplate, ProjectCard, BrandMark, …)
   components/design-system/  the live /design-system documentation page
-  components/motion/   PageTransition, RevealOnScroll, SmoothScroll
+  components/motion/   PageTransition, SmoothScroll
   lib/                 data + helpers (projects-data, content, site, utils, color, use-mounted)
   types/project.ts     CaseStudy types
   scripts/check-scroll-restore.mjs   Playwright e2e
