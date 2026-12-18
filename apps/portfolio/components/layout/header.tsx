@@ -25,7 +25,7 @@ const iconButton =
 /**
  * Site header. It has its own surface (it is sticky, so without one the name would sit on
  * top of body text while scrolling). The current page uses text-on-accent-subtle on
- * accent-subtle (≥7.6:1); Contact is the one primary action, so it is a button, not a
+ * accent-subtle (≥7.6:1); Contact ("Let's talk") is the one primary action, so it is a button, not a
  * nav item, and never reads as "current page".
  */
 export function Header() {
@@ -112,7 +112,7 @@ export function Header() {
           </a>
           <ThemeToggle className="hidden sm:inline-flex" />
           <ButtonLink href="/contact" size="sm">
-            Contact
+            Let&apos;s talk
           </ButtonLink>
           <button
             ref={toggleRef}
