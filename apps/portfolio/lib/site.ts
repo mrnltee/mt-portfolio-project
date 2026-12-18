@@ -18,6 +18,14 @@ export const CV_URL = "/MTusoy_Product_Designer_CV.pdf";
  */
 export const BOOKING_URL: string = "";
 
+/**
+ * SITE SETTING — the contact form's Cloudflare Turnstile site key (public; Cloudflare → Turnstile →
+ * your widget). Paste it here and the "Send a message" form appears on the Contact page. It pairs with two
+ * secrets set in the Pages project's settings, never here: TURNSTILE_SECRET_KEY and RESEND_API_KEY
+ * (see HANDOVER.md). Leave it empty to hide the form.
+ */
+export const TURNSTILE_SITE_KEY: string = "";
+
 /** IANA zone for the "local time" card. */
 export const TIME_ZONE = "Asia/Manila";
 
