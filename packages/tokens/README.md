@@ -124,7 +124,7 @@ import { tokens } from '@mt/tokens'; // tokens.color.action.primary === 'var(--m
   and from component tokens whose name holds a size property: `dialog.max-width` → `max-w-dialog`,
   `code-block.max-height-tall` → `max-h-code-block-tall`. Columns emit `grid-cols-<name>-start|end`.
 - **Borders:** `shape.border-width.default` is also the preset's `DEFAULT`, so plain `border`, `border-b` and
-  `divide-y` draw the token hairline. tw-merge groups include the per-side widths (`border-l-accent`).
+  `divide-y` draw the token hairline. tw-merge groups include the per-side widths (`border-l-strong`). There is no accent-bar width: side accent stripes are ruled out (`.impeccable.md` → Avoid).
 - **Units outside DTCG:** a `number` token with `$extensions["org.mt"].cssUnit` (e.g. `ch` for
   `layout.measure.prose`) emits that unit.
 - **Advanced:** `@mt/tokens/permutations/css/<name>.css` and `/permutations/figma/<name>.json`

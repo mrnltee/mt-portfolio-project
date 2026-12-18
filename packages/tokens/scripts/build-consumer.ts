@@ -265,7 +265,7 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
     ['font-size', 'text', fontSize], ['w', 'w', preset.theme.extend.width], ['h', 'h', preset.theme.extend.height],
     ['size', 'size', sizing], ['min-w', 'min-w', minWidth], ['max-w', 'max-w', maxWidth], ['min-h', 'min-h', preset.theme.extend.minHeight],
     ['max-h', 'max-h', maxHeight], ['border-w', 'border', borderWidth], ['backdrop-blur', 'backdrop-blur', backdropBlur],
-    // Per-side widths too: unregistered, border-l-accent reads as a side COLOUR and a later border-<colour> drops it.
+    // Per-side widths too: unregistered, border-l-strong reads as a side COLOUR and a later border-<colour> drops it.
     ...(['x', 'y', 's', 'e', 't', 'r', 'b', 'l'] as const).map((d): [string, string, Json] => [`border-w-${d}`, `border-${d}`, borderWidth]),
     ['grid-cols', 'grid-cols', gridTemplateColumns], ['grid-rows', 'grid-rows', gridTemplateRows],
   ];

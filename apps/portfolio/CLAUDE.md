@@ -103,7 +103,7 @@ use a token class or `--mt-*` CSS variable.
 - **Radius** — `rounded-control` / `-field` / `-card` / `-container` / `-dialog` / `-pill`; `rounded-inline` (4px:
   inline code, links in running text) and `rounded-mark` (2px: small square marks).
 - **Borders** — `border` / `border-b` / `divide-y` / `ring` are the default hairline token; `border-strong` (2px),
-  `border-control` (1.5px). Never `border-2` / `border-l-4`. `border-l-accent` (4px) still exists but is unused:
+  `border-control` (1.5px). Never `border-2` / `border-l-4`. There is no accent-bar width (removed Dec 2026):
   the owner rules out side accent stripes (see `.impeccable.md` → Avoid); toasts and alerts show status with an icon.
 - **Shadow** — `shadow-surface` / `-raised` / `-overlay` / `-modal` (elevation scale).
 - **Blur and underline** — `backdrop-blur-chrome` (sticky bars), `-control` (buttons over artwork), `-dialog`;

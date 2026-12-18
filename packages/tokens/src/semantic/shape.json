@@ -44,10 +44,6 @@
       "control": {
         "$value": "{border-width.200}",
         "$description": "Checkbox and radio outline (1.5px)."
-      },
-      "accent": {
-        "$value": "{border-width.400}",
-        "$description": "Accent bar on one edge of a callout or toast (4px)."
       }
     }
   }
