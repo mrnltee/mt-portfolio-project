@@ -473,8 +473,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "The empty state",
-        body: "The empty state never says a road is passable. It says no one has reported there, and that this doesn't mean there's no flood. Reports go stale after three hours and expire after six, so an old sighting stops answering a question about now.",
-        imageLabel: "The two empty states: no recent report at a point, and across a whole city",
+        body: "The empty state never says a road is passable. It says no one has reported there, and that this doesn't mean there's no flood. Reports go stale after three hours and expire after six, so an old sighting stops answering a question about now. Wherever the app can't vouch for the road right now, it uses a hatched fill, the usual chart mark for missing data, and says why in words.",
+        imageLabel: "No recent report at a point, and a report older than three hours, both drawn with a hatched fill",
         image: `${MAYBAHABA}/honesty-light.png`,
         imageDark: `${MAYBAHABA}/honesty.png`,
       },
