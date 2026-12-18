@@ -52,7 +52,7 @@ portfolio never defines its own design values.
   ad-hoc `className` strings.
 - **Content lives in data files.** Case studies are in `lib/projects-data.ts` (keep exactly three
   `featured: true`). Shared copy is in `lib/content.ts`. Site settings (URL, email, `SITE_ACCENT`,
-  `BOOKING_URL`) are in `lib/site.ts`.
+  `BOOKING_URL`, `TURNSTILE_SITE_KEY`) are in `lib/site.ts`.
 - **Next 16 / React 19 gotchas:** route `params` is a Promise (`await params`, or every case study
   404s). Don't `setState` in `useEffect`; use `useMounted()` from `lib/use-mounted.ts`.
 - **Accessibility:** every focusable element uses `.focus-ring`. All motion respects
@@ -60,8 +60,9 @@ portfolio never defines its own design values.
   `aria-label`.
 - **Scroll:** Lenis owns wheel scrolling (`components/motion/smooth-scroll.tsx`). Don't add CSS
   `scroll-behavior: smooth`, and give anchor targets `scroll-mt-*`.
-- **Static export only:** no server actions, API routes or on-demand image optimisation
-  (`images.unoptimized`).
+- **Static export only:** no server actions, Next API routes or on-demand image optimisation
+  (`images.unoptimized`). The one server-side piece is the contact form's Cloudflare Pages Function in
+  `functions/api/contact.ts` (repo root; tests in `tests/`, run with `npm test`).
 
 ## 4. Map of the code
 
@@ -123,9 +124,20 @@ code.** These are what a quick review found, from most to least likely to be wor
 - **Copy and content:** don't rewrite the owner's case-study wording or the "highlight" facts.
   Leave visible `[REPLACE]` markers for anything that needs their input.
 - **Owner-only decisions:** which tools and skills are listed on About, which projects are
-  featured, `SITE_ACCENT`, `BOOKING_URL`, and the Figma target (Phase 3 in the root README).
+  featured, `SITE_ACCENT`, `BOOKING_URL`, `TURNSTILE_SITE_KEY`, and the Figma target (Phase 3 in the root README).
 
 ## 7. Recent history (newest first)
+
+- **Contact form** on `/contact` that emails the owner through Resend, guarded by Cloudflare Turnstile and a honeypot.
+  Files: `components/sections/contact-form.tsx`, `lib/contact.ts`, `functions/api/contact.ts`, `tests/`. It stays
+  hidden until the owner finishes this one-time setup:
+  1. Verify `merneldesign.dev` in Resend (added to the owner's account Dec 2026; approve the Cloudflare DNS link Resend
+     gives, then wait for "Verified").
+  2. In Resend, create an API key with **sending access** to `merneldesign.dev` only.
+  3. In Cloudflare, create a **Turnstile** widget for `merneldesign.dev` (Managed mode).
+  4. In the Pages project → Settings → Variables and Secrets, add `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` as
+     encrypted secrets for Production (and Preview if wanted).
+  5. Paste the Turnstile **site key** (public) into `TURNSTILE_SITE_KEY` in `lib/site.ts` and push.
 
 - Per-image **System / Light / Dark switch** on case-study screenshots that have both a light and a dark file
   (cover, Process figures, Solution gallery; the enlarged view follows it). System = the browser/OS colour scheme.
