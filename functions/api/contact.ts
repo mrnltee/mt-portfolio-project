@@ -75,11 +75,15 @@ export async function handleContact(
     return trapped ? reply(200, { ok: true }) : reply(403, { ok: false, error: "verification" });
   }
 
-  const name = values.name.replace(/[\r\n]+/g, " ");
-  const text = `Name: ${name}\nEmail: ${values.email}\n\n${values.message}`;
+  const oneLine = (v: string) => v.replace(/[\r\n]+/g, " ");
+  const name = oneLine(values.name);
+  const company = oneLine(values.company);
+  const text =
+    `Name: ${name}\nEmail: ${values.email}\n` + (company ? `Company: ${company}\n` : "") + `\n${values.message}`;
   const html =
-    `<p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(values.email)}</p>` +
-    `<p>${escapeHtml(values.message).replace(/\r?\n/g, "<br>")}</p>`;
+    `<p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(values.email)}` +
+    (company ? `<br><strong>Company:</strong> ${escapeHtml(company)}` : "") +
+    `</p><p>${escapeHtml(values.message).replace(/\r?\n/g, "<br>")}</p>`;
 
   try {
     const res = await fetchFn(RESEND_URL, {
@@ -89,7 +93,7 @@ export async function handleContact(
         from: FROM,
         to: [EMAIL],
         reply_to: values.email,
-        subject: `Portfolio message from ${name}`,
+        subject: `Portfolio message from ${name}` + (company ? ` (${company})` : ""),
         text,
         html,
       }),

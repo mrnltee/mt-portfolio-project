@@ -124,3 +124,30 @@ test("HTML in the message is escaped in the html body", async () => {
   assert.match(body.html, /&lt;script&gt;/);
   assert.doesNotMatch(body.html, /<script>/);
 });
+
+test("company, when given, goes in the subject (no line breaks) and both bodies (escaped in html)", async () => {
+  const { fn, calls } = stubFetch();
+  await handleContact(post({ ...VALID, company: "<b>Acme</b>\r\nLabs" }), ENV, fn);
+  const body = JSON.parse(String(resendCall(calls)?.init?.body));
+  assert.equal(body.subject, "Portfolio message from Ana (<b>Acme</b> Labs)");
+  assert.match(body.text, /^Company: <b>Acme<\/b> Labs$/m);
+  assert.match(body.html, /&lt;b&gt;Acme&lt;\/b&gt; Labs/);
+  assert.doesNotMatch(body.html, /<b>Acme/);
+});
+
+test("no company → plain subject and no Company line", async () => {
+  const { fn, calls } = stubFetch();
+  await handleContact(post(VALID), ENV, fn);
+  const body = JSON.parse(String(resendCall(calls)?.init?.body));
+  assert.equal(body.subject, "Portfolio message from Ana");
+  assert.doesNotMatch(body.text, /Company:/);
+  assert.doesNotMatch(body.html, /Company:/);
+});
+
+test("company over 100 characters → 400 with a company field error, no fetch", async () => {
+  const { fn, calls } = stubFetch();
+  const res = await handleContact(post({ ...VALID, company: "a".repeat(101) }), ENV, fn);
+  assert.equal(res.status, 400);
+  assert.deepEqual((await res.json()).fields, { company: "Keep this under 100 characters." });
+  assert.equal(calls.length, 0);
+});

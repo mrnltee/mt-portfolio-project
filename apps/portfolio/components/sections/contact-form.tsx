@@ -66,7 +66,7 @@ function StatusBox({ tone, title, children, boxRef }: { tone: "success" | "error
  * Resend. Rendered only when TURNSTILE_SITE_KEY is set in lib/site.ts.
  */
 export function ContactForm({ siteKey }: { siteKey: string }) {
-  const [values, setValues] = useState<ContactInput>({ name: "", email: "", message: "" });
+  const [values, setValues] = useState<ContactInput>({ name: "", email: "", company: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [sentName, setSentName] = useState("");
@@ -107,6 +107,8 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
   const update = (field: ContactField) => (e: { target: { value: string } }) => {
     const value = e.target.value;
     setValues((v) => ({ ...v, [field]: value }));
+    // Starting a new message clears the last confirmation.
+    if (status === "sent") setStatus("idle");
     if (errors[field]) setErrors((er) => ({ ...er, [field]: validateField(field, value) }));
   };
   const check = (field: ContactField) => () => setErrors((er) => ({ ...er, [field]: validateField(field, values[field]) }));
@@ -128,6 +130,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Errors };
       if (res.ok && data.ok) {
         setSentName(result.values.name.split(/\s+/)[0]);
+        setValues({ name: "", email: "", company: "", message: "" });
         setStatus("sent");
         return;
       }
@@ -145,14 +148,6 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
     }
   }
 
-  if (status === "sent") {
-    return (
-      <StatusBox tone="success" title="Message sent" boxRef={boxRef}>
-        Thanks, {sentName}. I usually reply within a couple of days.
-      </StatusBox>
-    );
-  }
-
   const sending = status === "sending";
   return (
     <form noValidate onSubmit={onSubmit} aria-labelledby="contact-form-heading" className="flex flex-col gap-250">
@@ -167,6 +162,11 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
       <FormField label="Email" required error={errors.email}>
         {(p) => (
           <Input {...p} type="email" name="email" autoComplete="email" maxLength={CONTACT_LIMITS.email} value={values.email} onChange={update("email")} onBlur={check("email")} />
+        )}
+      </FormField>
+      <FormField label="Company or organization (optional)" error={errors.company}>
+        {(p) => (
+          <Input {...p} name="company" autoComplete="organization" maxLength={CONTACT_LIMITS.company} value={values.company} onChange={update("company")} onBlur={check("company")} />
         )}
       </FormField>
       <FormField label="Message" required error={errors.message}>
@@ -202,6 +202,13 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
         </Button>
         <p className="text-caption text-text-tertiary">Sent straight to my inbox. Your email is used only to reply.</p>
       </div>
+
+      {/* The form stays after a send (cleared for a new message); the confirmation sits underneath it. */}
+      {status === "sent" && (
+        <StatusBox tone="success" title="Message sent" boxRef={boxRef}>
+          Thanks, {sentName}. I usually reply within a couple of days.
+        </StatusBox>
+      )}
     </form>
   );
 }

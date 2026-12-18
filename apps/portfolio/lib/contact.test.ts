@@ -31,6 +31,19 @@ test("over-long → limit error", () => {
 
 test("non-string values → treated as empty", () => {
   const { values, errors } = validateContact({ name: 42, email: null, message: undefined });
-  assert.deepEqual(values, { name: "", email: "", message: "" });
+  assert.deepEqual(values, { name: "", email: "", company: "", message: "" });
   assert.equal(errors.name, "Enter your name.");
+});
+
+test("company is optional: left out or blank → no error, empty value", () => {
+  const { values, errors } = validateContact({ name: "Ana", email: "ana@example.com", message: "Hi", company: "  " });
+  assert.deepEqual(errors, {});
+  assert.equal(values.company, "");
+  assert.equal(validateField("company", ""), undefined);
+});
+
+test("company is trimmed, and over 100 characters → limit error", () => {
+  const { values } = validateContact({ name: "Ana", email: "ana@example.com", message: "Hi", company: " Acme " });
+  assert.equal(values.company, "Acme");
+  assert.equal(validateField("company", "a".repeat(101)), "Keep this under 100 characters.");
 });
