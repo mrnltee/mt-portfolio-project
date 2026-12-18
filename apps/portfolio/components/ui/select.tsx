@@ -19,6 +19,8 @@ export const SelectTrigger = forwardRef<
     className={cn(
       "focus-ring inline-flex h-control-md w-full items-center justify-between gap-100 rounded-field border border-border-default bg-background-surface px-175 text-body text-text-primary transition-colors hover:border-border-strong",
       "data-[placeholder]:text-text-tertiary disabled:cursor-not-allowed disabled:opacity-40",
+      // Same error look as Input (FormField sets aria-invalid when the field has an error).
+      "aria-invalid:border-feedback-error aria-invalid:bg-feedback-error-surface",
       className,
     )}
     {...props}

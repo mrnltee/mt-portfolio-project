@@ -6,7 +6,8 @@ import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
 import { Input, Textarea } from "@/components/ui/input";
-import { CONTACT_LIMITS, validateContact, validateField } from "@/lib/contact";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { CONTACT_LIMITS, CONTACT_PURPOSES, contactPurpose, validateContact, validateField } from "@/lib/contact";
 import type { ContactField, ContactInput } from "@/lib/contact";
 import { EMAIL } from "@/lib/site";
 
@@ -23,6 +24,8 @@ declare global {
     turnstile?: TurnstileApi;
   }
 }
+
+const EMPTY_VALUES: ContactInput = { name: "", email: "", company: "", purpose: "", message: "" };
 
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
@@ -66,7 +69,7 @@ function StatusBox({ tone, title, children, boxRef }: { tone: "success" | "error
  * Resend. Rendered only when TURNSTILE_SITE_KEY is set in lib/site.ts.
  */
 export function ContactForm({ siteKey }: { siteKey: string }) {
-  const [values, setValues] = useState<ContactInput>({ name: "", email: "", company: "", message: "" });
+  const [values, setValues] = useState<ContactInput>(EMPTY_VALUES);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [sentName, setSentName] = useState("");
@@ -130,7 +133,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Errors };
       if (res.ok && data.ok) {
         setSentName(result.values.name.split(/\s+/)[0]);
-        setValues({ name: "", email: "", company: "", message: "" });
+        setValues(EMPTY_VALUES);
         setStatus("sent");
         return;
       }
@@ -169,7 +172,24 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           <Input {...p} name="company" autoComplete="organization" maxLength={CONTACT_LIMITS.company} value={values.company} onChange={update("company")} onBlur={check("company")} />
         )}
       </FormField>
-      <FormField label="Message" required error={errors.message}>
+      {/* Validated on change and on submit, not on blur: opening the list moves focus away from the trigger. */}
+      <FormField label="What's this about?" required error={errors.purpose}>
+        {(p) => (
+          <Select value={values.purpose} onValueChange={(value) => update("purpose")({ target: { value } })}>
+            <SelectTrigger {...p}>
+              <SelectValue placeholder="Choose one" />
+            </SelectTrigger>
+            <SelectContent>
+              {CONTACT_PURPOSES.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      </FormField>
+      <FormField label="Message" required hint={contactPurpose(values.purpose)?.hint} error={errors.message}>
         {(p) => (
           <Textarea {...p} name="message" rows={6} maxLength={CONTACT_LIMITS.message} value={values.message} onChange={update("message")} onBlur={check("message")} />
         )}

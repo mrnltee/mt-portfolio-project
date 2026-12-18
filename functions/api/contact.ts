@@ -6,7 +6,7 @@
  * Secrets, set in the Pages project's settings (never in the repo): RESEND_API_KEY, TURNSTILE_SECRET_KEY.
  * Tests: tests/contact-function.test.ts (kept outside functions/, where every file becomes a route).
  */
-import { validateContact } from "../../apps/portfolio/lib/contact.ts";
+import { contactPurpose, validateContact } from "../../apps/portfolio/lib/contact.ts";
 import { EMAIL } from "../../apps/portfolio/lib/site.ts";
 
 export interface ContactEnv {
@@ -59,7 +59,9 @@ export async function handleContact(
     return reply(400, { ok: false, error: "invalid", fields: {} });
   }
 
-  const { values, errors } = validateContact(raw);
+  // A page loaded before the purpose field existed sends none; treat that as "Something else" rather than
+  // refusing a message whose form can't show the error.
+  const { values, errors } = validateContact({ purpose: "other", ...raw });
   if (Object.keys(errors).length) return reply(400, { ok: false, error: "invalid", fields: errors });
 
   if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET_KEY) return reply(500, { ok: false, error: "config" });
@@ -78,11 +80,16 @@ export async function handleContact(
   const oneLine = (v: string) => v.replace(/[\r\n]+/g, " ");
   const name = oneLine(values.name);
   const company = oneLine(values.company);
+  // validateContact only lets a listed purpose through, so this always finds one.
+  const purpose = contactPurpose(values.purpose)!;
   const text =
-    `Name: ${name}\nEmail: ${values.email}\n` + (company ? `Company: ${company}\n` : "") + `\n${values.message}`;
+    `Name: ${name}\nEmail: ${values.email}\n` +
+    (company ? `Company: ${company}\n` : "") +
+    `About: ${purpose.label}\n\n${values.message}`;
   const html =
     `<p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(values.email)}` +
     (company ? `<br><strong>Company:</strong> ${escapeHtml(company)}` : "") +
+    `<br><strong>About:</strong> ${escapeHtml(purpose.label)}` +
     `</p><p>${escapeHtml(values.message).replace(/\r?\n/g, "<br>")}</p>`;
 
   try {
@@ -93,7 +100,7 @@ export async function handleContact(
         from: FROM,
         to: [EMAIL],
         reply_to: values.email,
-        subject: `Portfolio message from ${name}` + (company ? ` (${company})` : ""),
+        subject: `${purpose.subject} from ${name}` + (company ? ` (${company})` : ""),
         text,
         html,
       }),
