@@ -16,8 +16,9 @@ import type { CaseStudy } from "@/types/project";
 type CaseStudyLink = Pick<CaseStudy, "slug" | "title">;
 
 const PROSE = "max-w-measure-prose";
-const eyebrow = "text-overline uppercase text-text-link";
-const h2 = "mt-100 font-display text-h2 font-bold text-text-primary";
+const h2 = "text-balance font-display text-h2 font-bold text-text-primary";
+/** A text section on wide screens: the heading in a narrow left column, the copy beside it (stacked below lg). */
+const SPLIT = "grid grid-cols-1 gap-250 lg:grid-cols-heading-start lg:gap-x-800";
 
 /** Spacing rule: a caption sits 8px under its own figure; the next item is ≥24px away. */
 function Figure({ project, src, srcDark, label, aspect, caption, device }: { project: CaseStudy; src?: string; srcDark?: string; label: string; aspect?: CaseStudy["coverAspect"]; caption?: string; device?: Device }) {
@@ -129,12 +130,9 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
         <section aria-labelledby="contribution-heading">
           <Container>
             <div className="grid gap-300 rounded-card border border-border-default bg-background-surface p-300 sm:p-500 lg:grid-cols-sidebar-start lg:gap-600">
-              <div>
-                <p className={eyebrow}>What I did</p>
-                <h2 id="contribution-heading" className="mt-100 font-display text-h4 font-semibold text-text-primary">
-                  What I did on this project
-                </h2>
-              </div>
+              <h2 id="contribution-heading" className="font-display text-h4 font-semibold text-text-primary">
+                What I did
+              </h2>
               <ul className="space-y-150">
                 {project.contribution.map((c) => (
                   <li key={c} className="flex gap-150 text-body text-text-primary">
@@ -150,17 +148,14 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
 
       {/* Problem */}
       <section aria-labelledby="problem-heading" className="pt-800 sm:pt-1200">
-        <Container>
-          <div className={PROSE}>
-            <p className={eyebrow}>The problem</p>
-            <h2 id="problem-heading" className={h2}>
-              Problem &amp; context
-            </h2>
-            <div className="mt-250 space-y-200 text-body-lg text-text-secondary">
-              {project.problem.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
+        <Container className={SPLIT}>
+          <h2 id="problem-heading" className={h2}>
+            The problem
+          </h2>
+          <div className={cn(PROSE, "space-y-200 text-body-lg text-text-secondary")}>
+            {project.problem.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
         </Container>
       </section>
@@ -168,25 +163,43 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
       {/* Process */}
       <section aria-labelledby="process-heading" className="pt-800 sm:pt-1200">
         <Container>
-          <p className={eyebrow}>How it came together</p>
           <h2 id="process-heading" className={h2}>
             Process
           </h2>
           <ol className="mt-500 space-y-800 sm:space-y-1000">
             {project.process.map((block, i) => {
-              const portrait = block.aspect === "portrait";
+              const title = (
+                <>
+                  <p aria-hidden="true" className="font-mono text-caption text-text-link">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-100 text-balance font-display text-h3 font-semibold text-text-primary">{block.heading}</h3>
+                </>
+              );
+              const figure = (
+                <Figure project={project} src={block.image} srcDark={block.imageDark} label={block.imageLabel} aspect={block.aspect} device={block.device} />
+              );
               return (
                 <li key={block.heading}>
-                  <div className={cn("grid grid-cols-1 gap-400", portrait && "items-center lg:grid-cols-media-end lg:gap-800")}>
-                    <div className={PROSE}>
-                      <p aria-hidden="true" className="font-mono text-caption text-text-link">
-                        {String(i + 1).padStart(2, "0")}
-                      </p>
-                      <h3 className="mt-100 text-balance font-display text-h3 font-semibold text-text-primary">{block.heading}</h3>
-                      <p className="mt-150 text-body text-text-secondary">{block.body}</p>
+                  {block.aspect === "portrait" ? (
+                    // A phone screen: the text beside it.
+                    <div className="grid grid-cols-1 items-center gap-400 lg:grid-cols-media-end lg:gap-800">
+                      <div className={PROSE}>
+                        {title}
+                        <p className="mt-150 text-body text-text-secondary">{block.body}</p>
+                      </div>
+                      {figure}
                     </div>
-                    <Figure project={project} src={block.image} srcDark={block.imageDark} label={block.imageLabel} aspect={block.aspect} device={block.device} />
-                  </div>
+                  ) : (
+                    // A wide screenshot: the step title and its text side by side above it, so the text uses the width.
+                    <div className="grid grid-cols-1 gap-400">
+                      <div className={SPLIT}>
+                        <div>{title}</div>
+                        <p className={cn(PROSE, "text-body text-text-secondary lg:pt-350")}>{block.body}</p>
+                      </div>
+                      {figure}
+                    </div>
+                  )}
                 </li>
               );
             })}
@@ -197,12 +210,11 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
       {/* Solution */}
       <section aria-labelledby="solution-heading" className="pt-800 sm:pt-1200">
         <Container>
-          <div className={PROSE}>
-            <p className={eyebrow}>What shipped</p>
+          <div className={SPLIT}>
             <h2 id="solution-heading" className={h2}>
-              Solution
+              The design
             </h2>
-            <p className="mt-250 text-body-lg text-text-secondary">{project.solution.body}</p>
+            <p className={cn(PROSE, "text-body-lg text-text-secondary")}>{project.solution.body}</p>
           </div>
           {gallery.length > 0 && (
             <ul className={cn("mt-500 grid grid-cols-1 gap-x-300 gap-y-500", portraitGallery ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-2")}>
@@ -234,12 +246,9 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
       {project.prototypeEmbedUrl && (
         <section aria-labelledby="prototype-heading" className="pt-800 sm:pt-1200">
           <Container>
-            <div className={PROSE}>
-              <p className={eyebrow}>Try it</p>
-              <h2 id="prototype-heading" className={h2}>
-                Interactive prototype
-              </h2>
-            </div>
+            <h2 id="prototype-heading" className={h2}>
+              Try the prototype
+            </h2>
             <div className="mt-500">
               <PrototypeEmbed
                 platforms={[
@@ -247,7 +256,7 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                   ...(project.prototypeAndroid ? [{ platform: "android" as const, ...project.prototypeAndroid }] : []),
                 ]}
                 flows={project.prototypeFlows}
-                title={`${project.title} — interactive Figma prototype`}
+                title={`${project.title}: interactive Figma prototype`}
                 tint={project.tint}
               />
             </div>
@@ -257,15 +266,13 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
 
       {/* Outcome */}
       <section aria-labelledby="outcome-heading" className="pt-800 sm:pt-1200">
-        <Container>
-          <div className={PROSE}>
-            <p className={eyebrow}>Result</p>
-            <h2 id="outcome-heading" className={h2}>
-              Outcome &amp; impact
-            </h2>
-            <p className="mt-250 text-body-lg text-text-secondary">{project.outcome.summary}</p>
-          </div>
-          {metrics.length > 0 && (
+        <Container className={SPLIT}>
+          <h2 id="outcome-heading" className={h2}>
+            Result
+          </h2>
+          <div>
+            <p className={cn(PROSE, "text-body-lg text-text-secondary")}>{project.outcome.summary}</p>
+            {metrics.length > 0 && (
             <dl className={cn("mt-400 grid grid-cols-1 gap-200 sm:gap-300", metrics.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
               {metrics.map((m) => (
                 // Label first in the markup (dt before dd); the value is shown first visually.
@@ -275,7 +282,8 @@ export function CaseStudyTemplate({ project, next }: { project: CaseStudy; prev?
                 </div>
               ))}
             </dl>
-          )}
+            )}
+          </div>
         </Container>
       </section>
 

@@ -94,18 +94,22 @@ async function check(browser, baseUrl, { theme, reducedMotion }) {
     await page.waitForTimeout(800);
     const before = await page.evaluate(() => window.scrollY);
 
-    // 2. Click the first card where it is visible: below the sticky header, inside the viewport.
-    const link = page.locator('main a[href^="/case-studies/"]').first();
-    const href = await link.getAttribute("href");
-    const point = await link.evaluate((a, viewportHeight) => {
-      const card = a.closest(".group").getBoundingClientRect();
+    // 2. Click the first card that is visible: below the sticky header, inside the viewport.
+    //    Card heights follow their copy, so which card that is depends on the content.
+    const target = await page.evaluate((viewportHeight) => {
       const headerBottom = document.querySelector("header").getBoundingClientRect().bottom;
-      const top = Math.max(card.top, headerBottom);
-      const bottom = Math.min(card.bottom, viewportHeight);
-      if (bottom - top < 4) return null;
-      return { x: (card.left + card.right) / 2, y: (top + bottom) / 2 };
+      for (const a of document.querySelectorAll('main a[href^="/case-studies/"]')) {
+        const card = a.closest(".group").getBoundingClientRect();
+        const top = Math.max(card.top, headerBottom);
+        const bottom = Math.min(card.bottom, viewportHeight);
+        if (bottom - top >= 4) {
+          return { href: a.getAttribute("href"), x: (card.left + card.right) / 2, y: (top + bottom) / 2 };
+        }
+      }
+      return null;
     }, VIEWPORT.height);
-    if (!point) throw new Error(`first card is not visible at scrollY=${before}`);
+    if (!target) throw new Error(`no card is visible at scrollY=${before}`);
+    const { href, ...point } = target;
 
     await page.mouse.click(point.x, point.y);
     // Client-side navigation fires no "load" event, so wait for the URL to commit.

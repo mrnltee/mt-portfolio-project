@@ -38,28 +38,30 @@ const swirlProto = (nodeId: string) => {
  * LIVE projects — everything exported as `caseStudies` renders on the home grid,
  * the /case-studies filter, and its own /case-studies/[slug] page.
  *
- * COPY RULES (the template constrains length, so respect these):
- * - `summary` renders on a card and as the case-study intro. Keep it under 25 words.
+ * COPY RULES (the owner asked for short case studies, Dec 2026; see .impeccable.md → Copy):
+ * - Short. `summary` under 22 words (it is also the card text). `problem`: two paragraphs of ~40 words.
+ *   `process[].body`, `solution.body` and `outcome.summary`: one paragraph each, ~45 words at most.
+ *   Gallery captions: one short sentence.
+ * - Never "shipped", "launched" or "in production": several studies are concepts, some proposed to a real
+ *   client. Say what was designed, and say plainly when something is a concept.
+ * - Plain first person, facts over adjectives. No em dashes, no "not X, but Y" punchlines, no runs of
+ *   three for rhythm, no one-line aphorisms. Edit by cutting; never add a claim or a number.
  * - `featured: true` puts the project on the home page as a work band (keep it to three);
  *   it then needs `band`, and `band.highlight` may only restate a fact the study itself makes.
  * - `contribution` is first-person "What I did" bullets. Omit it rather than guess.
- * - `problem` is an array — each string is its own paragraph. Aim 3 x ~35 words.
- * - `process[].body`, `solution.body` and `outcome.summary` each render as ONE
- *   paragraph and cannot be broken up. Cap them at ~60 words or the page turns
- *   into a wall. Prefer short sentences; one idea each.
  */
 export const caseStudies: CaseStudy[] = [
   {
     slug: "autosweep-companion-app",
-    title: "Autosweep — Toll App Redesign",
+    title: "Autosweep: Toll App Redesign",
     role: "Product Designer & UX Researcher (independent case study)",
     timeframe: "2026",
     category: "Mobile",
     tools: ["Figma", "Heuristic audit", "Design tokens", "Prototyping"],
     platforms: ["iOS", "Responsive web"],
     summary:
-      "An independent UX audit and redesign of the Autosweep toll app that puts the balance, charges and reloads on the first screen.",
-    coverLabel: "Redesigned Autosweep Home — balance-first vehicle card, sticker status, reload, recent activity",
+      "An independent audit and redesign of the Autosweep toll app that puts the balance, charges and reloads on the first screen.",
+    coverLabel: "Redesigned Autosweep Home: balance-first vehicle card, sticker status, reload, recent activity",
     coverAspect: "portrait",
     cover: `${AUTOSWEEP}/home-light.png`,
     coverDark: `${AUTOSWEEP}/home.png`,
@@ -76,64 +78,63 @@ export const caseStudies: CaseStudy[] = [
       highlight: { label: "Result, measured in the design files", value: "Balance 2 taps → 0 · Reload 7 decisions → 3 · Contrast failures 31+ → 0" },
     },
     contribution: [
-      "Audited all 41 captured screens and wrote up 32 findings, each with severity, evidence and a recommendation.",
-      "Used the app's own Customer Care form as the research: every support reason became a screen to design.",
-      "Designed 29 screens in Light and Dark on a two-mode token collection, with five shared components and a wired prototype.",
-      "Scanned every tappable control for dead ends and built the six screens they pointed to.",
+      "Audited 41 screens and wrote up 32 findings, each with severity, evidence and a recommendation.",
+      "Used the app's Customer Care form as research: each support reason became a screen.",
+      "Designed 29 screens in light and dark on a two-mode token collection, with a wired prototype.",
+      "Checked every tappable control for dead ends and designed the six screens they pointed to.",
     ],
     problem: [
-      "Autosweep is the prepaid RFID toll system for the Skyway, SLEX, STAR, TPLEX and NAIAX tollways, with over a million registered customers. Its companion app is where drivers check balance, reload, and get help when a sticker fails to read or a charge looks wrong.",
-      "Every session starts with one of three questions: do I have enough load, was that charge right, did my money arrive. The app answered none of them on the first screen. The balance was two taps deep, two of four primary tabs did not work, and there was no transaction history at all.",
-      "The money moments were the quietest and the most damaging. A ₱13 convenience fee appeared only at the final summary, and bank passwords were typed into an Autosweep-branded webview with no URL bar. This is an independent case study, not client work; all sample data is invented.",
+      "Autosweep is the prepaid RFID toll system for Skyway, SLEX, STAR, TPLEX and NAIAX, with over a million registered customers. Drivers use its app to check their balance, reload and get help.",
+      "The first screen answered none of the questions drivers open it with: do I have enough load, was that charge right, did my money arrive. The balance was two taps deep and two of four tabs didn't work. This is an independent case study; all sample data is invented.",
     ],
     process: [
       {
-        heading: "Auditing against the app's own support form",
-        body: "I reviewed all 41 captured screens and documented 32 findings with severity, evidence and a recommendation each. The Customer Care form listed the reasons people contact Autosweep: incorrect charging, uncredited load, unreadable sticker, request for statement. That list became the research: every support category that becomes a screen is a call that does not happen.",
-        imageLabel: "The original Home screen — no balance, a placeholder greeting, and a disabled primary tab",
+        heading: "Starting from the support form",
+        body: "I reviewed 41 screens and logged 32 findings. The Customer Care form lists why people contact Autosweep: wrong charges, uncredited load, unreadable stickers, statement requests. I turned each reason into a screen, so a driver can check it without calling.",
+        imageLabel: "The original Home screen: no balance, a placeholder greeting, and a disabled primary tab",
         aspect: "portrait",
         image: `${AUTOSWEEP}/before-home.png`,
       },
       {
-        heading: "Leading with the balance, and its status",
-        body: "Each vehicle card now shows the balance in 38pt numerals, a plain-language status chip, sticker status, and a Reload button inside the card. A low-balance state turns the card amber and offers auto-reload, so the app tells you before the toll plaza does. The last three transactions and any operator announcement sit directly beneath.",
-        imageLabel: "Redesigned Home in its low-balance state — amber banner, status chip, Reload now, auto-reload prompt",
+        heading: "Leading with the balance",
+        body: "Each vehicle card shows the balance in 38pt numerals, a status chip, sticker status and a Reload button. When the balance runs low, the card turns amber and offers auto-reload. The last three transactions sit underneath.",
+        imageLabel: "Redesigned Home in its low-balance state: amber banner, status chip, Reload now, auto-reload prompt",
         aspect: "portrait",
         image: `${AUTOSWEEP}/home-low-balance.png`,
       },
       {
         heading: "Reloading in three decisions, fee first",
-        body: "The original flow asked users to classify their provider, retyped the amount on every method screen, and revealed the fee at the end. The redesign inverts it: amount with presets and a live total, then one grouped provider list showing each fee, then review. Bank sign-in moves to the system browser behind a plain-language interstitial, and an in-app receipt closes the loop.",
-        imageLabel: "Reload step 2 — every provider in one list with its fee, saved card pre-selected",
+        body: "The old flow asked for the amount on every screen and showed the ₱13 fee only at the end. The new one asks for the amount, then lists every provider with its fee, then shows a review. Bank sign-in opens in the system browser.",
+        imageLabel: "Reload step 2: every provider in one list with its fee, saved card pre-selected",
         aspect: "portrait",
         image: `${AUTOSWEEP}/reload-method-light.png`,
         imageDark: `${AUTOSWEEP}/reload-method.png`,
       },
     ],
     solution: {
-      body: "Twenty-nine screens in Light and Dark, built on a two-mode token collection so the themes cannot drift, with five shared components and a wired prototype. A five-tab shell only lists things that work; Activity replaces the six-dropdown statement generator; Traffic and Help are native instead of an embedded website. After the main screens, I scanned every tappable control for dead ends and built the six screens they pointed to, from a notifications inbox to auto-reload settings.",
+      body: "Twenty-nine screens in light and dark on one two-mode token collection, so the themes stay in step. The tab bar lists only things that work. Activity replaces the six-dropdown statement generator, and Traffic and Help are native screens instead of an embedded website.",
       gallery: [
         {
           label: "Activity ledger",
-          caption: "Every toll and reload with its running balance, grouped by day, with a one-tap dispute from the detail view.",
+          caption: "Every toll and reload with a running balance, grouped by day. Disputes start from the detail view.",
           aspect: "portrait",
           image: `${AUTOSWEEP}/activity.png`,
         },
         {
           label: "Native traffic",
-          caption: "Per-tollway status with freshness timestamps and advisories — replacing a webview blocked by a 2018 consent modal.",
+          caption: "Status for each tollway with timestamps, replacing a webview stuck behind a 2018 consent pop-up.",
           aspect: "portrait",
           image: `${AUTOSWEEP}/traffic.png`,
         },
         {
           label: "Help with visible numbers",
-          caption: "Hotlines with hours and a Call button, one account pre-selected, a plain-language concern picker, and ticket tracking after sending.",
+          caption: "Hotlines with hours and a Call button, a plain concern picker, and ticket tracking.",
           aspect: "portrait",
           image: `${AUTOSWEEP}/help.png`,
         },
         {
           label: "Notifications and auto-reload",
-          caption: "Two of the screens the dead-end scan produced: the inbox behind the Home bell, and the settings two other screens were already promising.",
+          caption: "Two screens from the dead-end check: the inbox behind the Home bell, and auto-reload settings.",
           aspect: "portrait",
           image: `${AUTOSWEEP}/notifications.png`,
         },
@@ -141,7 +142,7 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       summary:
-        "Measured from the design files rather than live users: the balance moved from two taps to zero, a reload went from seven screens to three decisions with the fee shown on step one, and the brand green was darkened twelve percent to clear WCAG AA on every button label, link and chip — taking contrast failures from more than thirty to none, verified in both themes. The next step is validating with drivers.",
+        "Measured in the design files, not with drivers. The balance went from two taps to zero and a reload from seven decisions to three. Darkening the brand green 12% took contrast failures from more than 31 to none, in both themes. Next: testing with drivers.",
       metrics: [
         { label: "Taps to see the balance", value: "2 → 0" },
         { label: "Decisions to complete a reload", value: "7 → 3" },
@@ -151,14 +152,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "google-maps-ph-tolls",
-    title: "Google Maps PH — Toll Estimates & RFID Readiness",
+    title: "Google Maps PH: Toll Estimates & RFID Readiness",
     role: "Product Designer (independent concept)",
     timeframe: "May 2025 – Dec 2026",
     category: "Mobile",
     tools: ["Figma", "Desk research", "Design tokens", "State mapping"],
     platforms: ["iOS", "Android"],
     summary:
-      "A concept that adds peso toll estimates to Google Maps in the Philippines, with Easytrip and Autosweep balances checked before you drive.",
+      "A concept that adds peso toll estimates to Google Maps in the Philippines and checks your Easytrip and Autosweep balances before you drive.",
     coverLabel: "Route details with an estimated toll card and a toll readiness block, one card per RFID account",
     coverAspect: "portrait",
     figmaFileUrl: "https://www.figma.com/design/6zJCuPWLImpzy3qkUZxb23/Google-Maps-PH-Tolls-%E2%80%94-Concept-Case-Study?node-id=31-1090",
@@ -168,44 +169,42 @@ export const caseStudies: CaseStudy[] = [
     featured: false,
     tint: "blue",
     contribution: [
-      "Analysed three screenshots of the current Google Maps app, keeping what I observed apart from what I inferred.",
-      "Researched how Philippine tolls are priced and paid: Toll Regulatory Board rate matrices, the Easytrip and Autosweep split, One RFID and reload limits.",
-      "Wrote the calculation rules for totals, per-account shortfalls and reloads, and the cases where a figure must be withheld.",
-      "Designed 31 screens in light and dark across five flows, on shared components and tokens.",
-      "Revisited the concept in December 2026 for One RFID, All Tollways and the 2025–2026 rate changes.",
+      "Studied three screenshots of the current app, keeping what I saw apart from what I assumed.",
+      "Researched how Philippine tolls are priced and paid: TRB rate matrices, Easytrip, Autosweep and One RFID.",
+      "Wrote the rules for totals, shortfalls and reloads per account, and for when to withhold a figure.",
+      "Designed 31 screens in light and dark across five flows, updated in December 2026 for new rates and One RFID.",
     ],
     problem: [
-      "Plan a drive from Gen. Trias to La Union in Google Maps and it tells you the route has tolls. It doesn't say how much, which RFID account pays for which stretch, or whether either account has enough on it.",
-      "Luzon expressways run on two RFID systems: Easytrip on the MPTC roads and Autosweep on the SMC roads. Finding out means leaving Maps for two apps, checking two balances and reloading in a third, often from the car.",
-      "Google Maps has shown toll prices in other countries since 2022. This concept asks what it would take to bring them to the Philippines with both accounts built in. It is independent and unaffiliated; every peso figure and account is sample data.",
+      "Plan a drive from Gen. Trias to La Union and Google Maps says the route has tolls. It doesn't say how much, which RFID account pays for which stretch, or whether either has enough load.",
+      "Luzon expressways run on two systems, Easytrip on MPTC roads and Autosweep on SMC roads, so checking means two apps and two balances. Google Maps has shown toll prices in other countries since 2022. This independent concept brings them here; all figures are sample data.",
     ],
     process: [
       {
         heading: "Starting from the screen Maps already has",
-        body: "I worked from three screenshots of the current app and listed what each one shows. Route results and route details both say \"Tolls\" with no amount. That set the first rule: extend the screen, don't invent a new one. The toll card reuses the information row already in the sheet, and account readiness is a list of cards below it.",
+        body: "Route results and route details already say \"Tolls\", with no amount. So I extended those screens instead of adding new ones: the estimate reuses the existing information row, and account readiness sits below it as a list of cards.",
         imageLabel: "The current Google Maps route details: \"This route has tolls.\" with no amount and no account information",
         aspect: "portrait",
         image: `${GMAPS_TOLLS}/ref-route-details.png`,
       },
       {
-        heading: "Pricing the trip from TRB matrices",
-        body: "Each tolled section is priced from the Toll Regulatory Board's published matrices, for the selected vehicle class and the entry and exit points, and shows the date it was checked. Rates moved several times during this project: SCTEX in September 2025, SLEX and STAR in January 2026, NLEX later that month. So every total says where it came from.",
+        heading: "Pricing each trip from TRB matrices",
+        body: "Each tolled section is priced from the Toll Regulatory Board's published matrix for the vehicle class and the entry and exit points. Rates changed several times during the project, so every total shows the date it was checked.",
         imageLabel: "Toll breakdown with each section, its operator and RFID account, and a subtotal per account",
         aspect: "portrait",
         image: `${GMAPS_TOLLS}/toll-breakdown-light.png`,
         imageDark: `${GMAPS_TOLLS}/toll-breakdown.png`,
       },
       {
-        heading: "Two accounts, never one wallet",
-        body: "Totals, shortfalls and reloads are worked out per RFID account, because an Easytrip balance can't pay an Autosweep gantry. \"Autosweep is short ₱500\" is something you can act on; a combined figure isn't. The 2026 update added One RFID, All Tollways, launched in October 2025, as information only: enrolment is opt-in, and two accounts are still the norm.",
+        heading: "Totals for each account",
+        body: "An Easytrip balance can't pay an Autosweep gantry, so totals, shortfalls and reloads are worked out per account. \"Autosweep is short ₱500\" is something a driver can act on. One RFID, All Tollways (started October 2025) appears as information only, since enrolment is opt-in.",
         imageLabel: "Choosing which account to link, with the roads each provider covers and a note on One RFID",
         aspect: "portrait",
         image: `${GMAPS_TOLLS}/choose-provider-light.png`,
         imageDark: `${GMAPS_TOLLS}/choose-provider.png`,
       },
       {
-        heading: "Unknown is not zero",
-        body: "A balance that fails to load, or is too old to trust, shows as unknown with its age, and Maps doesn't claim you're ready. The same rule covers money in transit. A reload that's paid but not yet credited by the provider is never added to the usable balance, because a gantry only sees what the provider has confirmed.",
+        heading: "Showing unknown balances as unknown",
+        body: "A balance that fails to load or is too old shows as unknown, with its age, and Maps doesn't say you're ready. A reload that's paid but not yet credited isn't counted either, because a gantry only sees what the provider has confirmed.",
         imageLabel: "Toll readiness with one stale balance and one provider not responding, shown as unknown rather than zero",
         aspect: "portrait",
         image: `${GMAPS_TOLLS}/stale-balance-light.png`,
@@ -213,32 +212,32 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     solution: {
-      body: "Thirty-one screens in light and dark across five flows: route planning, account linking, balances and route changes, reload, and navigation. Each state that could mislead has its own screen, from a partial rate to a provider outage, a pending credit or a reroute mid-trip. Driving is never blocked: a shortfall gets a plain warning and a one-tap reload, and Start stays available.",
+      body: "Thirty-one screens in light and dark across five flows: route planning, account linking, balances, reload and navigation. Each state that could mislead has its own screen, such as a partial rate, an outage or a pending credit. A shortfall shows a warning and a reload button, and Start stays available.",
       gallery: [
         {
           label: "Route results",
-          caption: "The bare \"Tolls\" label gains a peso estimate on the route row and on each route callout, so routes compare on cost as well as time.",
+          caption: "Each route shows a peso estimate, so routes compare on cost as well as time.",
           aspect: "portrait",
           image: `${GMAPS_TOLLS}/route-results-light.png`,
           imageDark: `${GMAPS_TOLLS}/route-results.png`,
         },
         {
           label: "Paid, waiting for the provider",
-          caption: "The pending credit sits on its own line and isn't counted as usable until Autosweep confirms it.",
+          caption: "A pending credit sits on its own line and isn't usable until Autosweep confirms it.",
           aspect: "portrait",
           image: `${GMAPS_TOLLS}/reload-pending-light.png`,
           imageDark: `${GMAPS_TOLLS}/reload-pending.png`,
         },
         {
           label: "Partial estimate",
-          caption: "A section with no verified rate is named, and the total becomes \"at least\" a figure rather than a guess.",
+          caption: "A section with no verified rate is named, and the total is shown as a minimum.",
           aspect: "portrait",
           image: `${GMAPS_TOLLS}/data-incomplete-light.png`,
           imageDark: `${GMAPS_TOLLS}/data-incomplete.png`,
         },
         {
           label: "Start anyway",
-          caption: "Starting with a shortfall names the plazas affected and offers a reload, then stays quiet once navigation begins.",
+          caption: "Starting with a shortfall names the affected plazas and offers a reload, then stays quiet.",
           aspect: "portrait",
           image: `${GMAPS_TOLLS}/start-shortfall-light.png`,
           imageDark: `${GMAPS_TOLLS}/start-shortfall.png`,
@@ -247,20 +246,20 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       summary:
-        "This is an untested concept, and the research says so: no interviews or analytics were run. Maps already knows a route has tolls, so the estimate is mainly a data question. Reading balances and reloading inside Maps would need agreements with MPTC and SMC, as no public API was found. Without them, a fallback still works: show the estimate, then hand off to the provider's app.",
+        "An untested concept: no interviews or analytics were run. The estimate is mostly a data question. Reading balances inside Maps would need agreements with MPTC and SMC, since no public API was found. Without them, Maps can still show the estimate and hand off to the provider's app.",
     },
   },
   {
     slug: "coffee-bean-swirl-rewards",
-    title: "The Coffee Bean & Tea Leaf — Swirl Rewards App",
+    title: "The Coffee Bean & Tea Leaf: Swirl Rewards App",
     role: "Product Designer (independent concept)",
     timeframe: "2026",
     category: "Mobile",
     tools: ["Figma", "Benchmarking", "Design tokens", "Material 3"],
     platforms: ["iOS", "Android"],
     summary:
-      "A concept app that moves CBTL Philippines' Swirl Rewards card off a desktop web form and onto the phone: points, pay, order ahead and holiday e-stamps.",
-    coverLabel: "Swirl Rewards Home — points balance with its peso value, quick actions, e-stamp tracker and a floating dock with Pay",
+      "A concept app that moves CBTL Philippines' Swirl Rewards card from a desktop web form to the phone: points, pay, order ahead and e-stamps.",
+    coverLabel: "Swirl Rewards Home: points balance with its peso value, quick actions, e-stamp tracker and a floating dock with Pay",
     coverAspect: "portrait",
     cover: `${SWIRL}/home.png`,
     coverDark: `${SWIRL}/home-dark.png`,
@@ -285,43 +284,42 @@ export const caseStudies: CaseStudy[] = [
     featured: false,
     tint: "violet",
     contribution: [
-      "Turned the published program rules (₱195 card, 5 points per ₱100, 1 point = ₱1, 16 + 4 holiday stamps) into the screens that show each one.",
-      "Benchmarked the Starbucks® PH app and kept its structure, changing only what Swirl's program does differently.",
-      "Designed iOS and Android (Material 3) screens with a floating-dock navigation, then wired them into story prototypes whose totals and balances update live through Figma variables.",
-      "Built the order flow from the real 2026 CBTL menu, with its sizes, milk swaps and add-ons.",
+      "Turned the published program rules (₱195 card, 5 points per ₱100, 1 point = ₱1, 16 + 4 holiday stamps) into screens.",
+      "Benchmarked the Starbucks® PH app and kept its structure where Swirl's program works the same way.",
+      "Designed iOS and Android (Material 3) screens, wired into prototypes whose totals update through Figma variables.",
+      "Built the order flow from the 2026 CBTL menu, with its real sizes, milk swaps and add-ons.",
     ],
     problem: [
-      "A Swirl Rewards Card is a ₱195 plastic card bought at the counter. To earn and track points, members register it on a desktop web portal with the 16-digit card number and a password.",
-      "That leaves points out of sight. Checking a balance means opening a website, sign-up is a 20-field form, and the card can't reload, pay or order. Holiday promos like The Giving Collection, 20 stamps for a tumbler or tote, run on paper beside it.",
-      "Many members also carry the Starbucks® PH app, so the bar is set. This is an independent concept, not client work; balances, cards and stores are sample data.",
+      "A Swirl Rewards Card is a ₱195 plastic card bought at the counter. Members register it on a desktop web portal, and checking points means opening that website. The card can't reload, pay or order, and holiday stamp promos run on paper.",
+      "Many members also use the Starbucks® PH app, so they already expect more. This is an independent concept, not client work; balances, cards and stores are sample data.",
     ],
     process: [
       {
-        heading: "Starting from the web portal",
-        body: "The current experience is a login form and a long registration page. Instead of redesigning the form, the app replaces it: linking a card takes the card number and a PIN, because the member already has an app account. Every program rule then gets one clear home on screen.",
+        heading: "Replacing the web portal",
+        body: "Today's experience is a login form and a 20-field registration page. The app replaces both: linking a card takes the card number and a PIN, because the member already has an app account.",
         imageLabel: "Simplified redraw of the current Swirl Rewards web portal login",
         aspect: "video",
         image: `${SWIRL}/before-web-portal.png`,
       },
       {
-        heading: "Points with a peso value, rewards with progress",
-        body: "Because 1 point equals ₱1, the balance always shows its peso value: 148 pts = ₱148. Rewards follow the Starbucks® card pattern of Details and Use, but a reward you can't afford yet shows how many points are left instead of a dead, greyed-out button.",
-        imageLabel: "Rewards screen — points card and reward cards with Use buttons",
+        heading: "Points with a peso value",
+        body: "Since 1 point equals ₱1, the balance always shows its peso value: 148 pts = ₱148. A reward you can't afford yet shows how many points you still need, instead of a greyed-out button.",
+        imageLabel: "Rewards screen: points card and reward cards with Use buttons",
         aspect: "portrait",
         image: `${SWIRL}/rewards.png`,
         imageDark: `${SWIRL}/rewards-dark.png`,
       },
       {
-        heading: "Holiday stamps, finally visible",
-        body: "The Giving Collection asks for 16 stamps from regular drinks and 4 from Holiday drinks before January 10. The tracker shows both counts, a countdown, and the four rewards with product photos, so members can see which one they're working toward.",
+        heading: "Holiday stamps you can track",
+        body: "The Giving Collection needs 16 regular and 4 holiday stamps before January 10. The tracker shows both counts, a countdown and the four rewards, so members know which one they're working toward.",
         imageLabel: "The Giving Collection e-stamp tracker with progress, stamp grid and countdown",
         aspect: "portrait",
         image: `${SWIRL}/e-stamps.png`,
         imageDark: `${SWIRL}/e-stamps-dark.png`,
       },
       {
-        heading: "Same drink, different ways",
-        body: "Ordering for two is common at a café: one Mocha with oat milk, one with soy. A single quantity stepper can't express that, so every distinct customization gets its own bag line with a short summary, a stepper for identical copies, and Edit. After adding a drink, a prompt offers to customize another.",
+        heading: "One bag line per customization",
+        body: "Ordering for two often means the same drink made two ways, like a Mocha with oat milk and one with soy. Each version gets its own bag line with a summary, a quantity stepper and Edit.",
         imageLabel: "Bag with two Mocha Ice Blended lines, one with oat milk and one with soy, each with Edit and a quantity stepper",
         aspect: "portrait",
         image: `${SWIRL}/bag-multi.png`,
@@ -329,11 +327,11 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     solution: {
-      body: "Fifteen iOS screens and an Android set adapted to Material 3, sharing one plum-and-cream system taken from the CBTL website. Ordering uses the real menu and shows the points and stamps each drink earns before you pay. Navigation is a floating dock with Pay as its own button, one tap from any screen, with the classic tab bar kept as a tested fallback.",
+      body: "Fifteen iOS screens and an Android set in Material 3, sharing one plum-and-cream system taken from the CBTL website. Each drink shows the points and stamps it earns before you pay. Pay has its own button in the floating dock, one tap from any screen.",
       gallery: [
         {
           label: "Order ahead",
-          caption: "The 2026 menu by category, pickup store up top, and a bag that follows you down the list.",
+          caption: "The 2026 menu by category, the pickup store at the top, and a bag that stays in view.",
           aspect: "portrait",
           image: `${SWIRL}/order-menu.png`,
           imageDark: `${SWIRL}/order-menu-dark.png`,
@@ -354,7 +352,7 @@ export const caseStudies: CaseStudy[] = [
         },
         {
           label: "Android",
-          caption: "The same system in Material 3: a tonal floating toolbar and Pay as a docked button.",
+          caption: "The same system in Material 3, with a floating toolbar and a docked Pay button.",
           aspect: "portrait",
           image: `${SWIRL}/android-home.png`,
           imageDark: `${SWIRL}/android-home-dark.png`,
@@ -364,19 +362,19 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       summary:
-        "A concept, not a shipped product, so there are no usage numbers yet. What it shows is that every rule of the program has a place on screen, and that a member can check, pay, order and track stamps without the web portal. Next comes a moderated test with Swirl members, measuring card-linking time and time to barcode at the counter.",
+        "A concept, so there are no usage numbers. It shows that every program rule has a place on screen, and that a member can check points, pay, order and track stamps without the web portal. The next step is a test with members, timing card linking and getting to the barcode.",
     },
   },
   {
     slug: "extractly-document-ai",
-    title: "Extractly — Document AI",
+    title: "Extractly: Document AI",
     role: "Lead Product Designer",
     timeframe: "2025 – 2026",
     category: "AI Products",
     tools: ["Figma", "FigJam", "Dovetail", "Linear"],
     summary:
-      "A document-operations platform that turns high-volume financial paperwork into reviewable, policy-aware work across intake, extraction, exceptions, and posting.",
-    coverLabel: "Extractly operations dashboard — queue health, pipeline status, and work that needs attention",
+      "A platform for teams that process high volumes of financial documents, covering intake, extraction, exceptions and posting.",
+    coverLabel: "Extractly operations dashboard: queue health, pipeline status, and work that needs attention",
     cover: `${EXTRACTLY}/dashboard-light.png`,
     coverDark: `${EXTRACTLY}/dashboard.png`,
     tone: 3,
@@ -384,50 +382,48 @@ export const caseStudies: CaseStudy[] = [
     tint: "violet",
     band: {
       media: "browser",
-      images: [{ src: `${EXTRACTLY}/dashboard-light.png`, srcDark: `${EXTRACTLY}/dashboard.png`, label: "Extractly operations dashboard — queue health, pipeline status, and work that needs attention" }],
-      highlight: { label: "What I designed", value: "The operating queue, the review workspace and shared quality analytics" },
+      images: [{ src: `${EXTRACTLY}/dashboard-light.png`, srcDark: `${EXTRACTLY}/dashboard.png`, label: "Extractly operations dashboard: queue health, pipeline status, and work that needs attention" }],
+      highlight: { label: "What I designed", value: "The work queue, the review screen and shared quality analytics" },
     },
     problem: [
-      "Extractly is a sanitized, NDA-safe reconstruction of a client engagement. Company names, real data, and proprietary flows have been replaced with a fictional stand-in that preserves the design problem and the decisions behind it.",
-      "Back-office teams were processing thousands of financial and tax documents a month almost entirely by hand: reading scanned invoices, receipts, purchase orders, and BIR forms, then re-keying every field into downstream systems. It was slow and hard to audit, and one mistyped TIN or amount could cascade into reconciliation and compliance problems.",
-      "The automation already existed. People just didn't trust it. So the real design problem was legibility and control: show what the model knows, explain why a field needs attention, and make every human decision traceable from intake through posting.",
+      "Extractly is an NDA-safe reconstruction of a client project: names, data and proprietary flows are replaced, and the design problem is real. Back-office teams keyed thousands of invoices, receipts and BIR forms into other systems by hand each month. One mistyped TIN could break reconciliation.",
+      "The automation already existed, but people didn't trust it. The work was to show what the model read, explain why a field needs a check, and record every human decision from intake to posting.",
     ],
     process: [
       {
-        heading: "Designing the operating queue",
-        body: "I mapped the product around the decisions operators make before opening a document: what is waiting, why it stopped, who owns it, and how close it is to breaching an SLA. Saved views, layered filters, bulk actions, confidence signals, and intake states turn the documents table into an operating queue rather than a passive archive.",
+        heading: "Designing the work queue",
+        body: "I organized the product around what operators decide before opening a document: what's waiting, why it stopped, who owns it, and how close it is to its SLA. Saved views, filters, bulk actions and confidence states turn the documents table into a work queue.",
         imageLabel: "Extractly document queue with saved views, layered filters, bulk actions, and confidence states",
         image: `${EXTRACTLY}/documents-light.png`,
         imageDark: `${EXTRACTLY}/documents.png`,
       },
       {
-        heading: "Explaining why review is needed",
-        body: "The review workspace keeps the source, extracted fields, business rules, and audit context in one place. Reviewers can jump directly to fields that require attention, see the model value beside its normalised result, and understand the policy behind a warning before they confirm or correct it. Duplicate handling, reprocessing, comments, and escalation stay inside the same task flow.",
+        heading: "Explaining why a review is needed",
+        body: "The review screen keeps the source, extracted fields, business rules and history together. Reviewers jump to the fields that need attention and see the rule behind each warning before they confirm or correct it. Duplicates, comments and escalation stay on the same screen.",
         imageLabel: "Extractly review workspace with source document, explainable field checks, rules, and activity",
         image: `${EXTRACTLY}/review-light.png`,
         imageDark: `${EXTRACTLY}/review.png`,
       },
       {
-        heading: "Making quality operational",
-        body: "Analytics were expanded from personal performance into a shared quality view. Leads can compare first-pass verification, exception mix, queue age, reviewer throughput, document-type accuracy, and SLA health without exporting the work to a spreadsheet. The same language and status model carry from the dashboard into each drill-down.",
+        heading: "Shared quality analytics",
+        body: "Analytics moved from personal stats to a shared view. Leads compare first-pass verification, exceptions, queue age, reviewer throughput, accuracy by document type and SLA health without exporting to a spreadsheet.",
         imageLabel: "Extractly analytics overview with quality, exception, queue-age, and reviewer signals",
         image: `${EXTRACTLY}/performance-light.png`,
         imageDark: `${EXTRACTLY}/performance.png`,
       },
     ],
     solution: {
-      body: "The result is a connected document-operations workspace. Intake catches failures and duplicates early; the queue routes work by status, confidence, ownership, and SLA; the review workspace pairs evidence with policy; and analytics help leads improve the system instead of merely counting completed documents. Client-facing exception and approval flows extend the same model beyond the internal operations team.",
+      body: "Intake catches failures and duplicates early. The queue routes work by status, confidence, owner and SLA. The review screen puts the evidence next to the rule, and analytics show leads where work slows down. Client approvers get the same model for their exceptions and approvals.",
       gallery: [
         {
           label: "Extractly dashboard",
-          caption:
-            "The operations control room brings urgent work, pipeline health, recent activity, SLA risk, and each reviewer's next action into one scan.",
+          caption: "Urgent work, pipeline health, recent activity, SLA risk and each reviewer's next task on one screen.",
           image: `${EXTRACTLY}/dashboard-light.png`,
           imageDark: `${EXTRACTLY}/dashboard.png`,
         },
         {
           label: "Extractly sign-in",
-          caption: "A restrained, enterprise-ready entry point with password and single sign-on paths for connected organisations.",
+          caption: "Password and single sign-on for connected organizations.",
           image: `${EXTRACTLY}/login-light.png`,
           imageDark: `${EXTRACTLY}/login.png`,
         },
@@ -435,19 +431,19 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       summary:
-        "The redesigned product gives operators a clearer path from intake to resolution. Reviewers can focus on the fields and exceptions that genuinely need judgement, understand the rule behind each warning, and resolve work without switching tools. Leads gain a shared view of queue health, quality, and process friction, while client approvers receive focused decisions instead of internal operational noise. The qualitative result is a system that makes automation easier to trust because its limits, evidence, and handoffs remain visible.",
+        "Reviewers spend their time on the fields that need judgment, see the rule behind each warning, and finish without switching tools. Leads share one view of queue health and quality. The automation is easier to trust because its limits and evidence stay visible.",
     },
   },
   {
     slug: "maybahaba-flood-reports",
-    title: "MayBahaBa — Flood Reports",
+    title: "MayBahaBa: Flood Reports",
     role: "Product Designer (solo project)",
     timeframe: "2026",
     category: "Mobile",
     tools: ["Figma", "Next.js", "Supabase"],
     summary:
-      "A free flood-condition app for Metro Manila motorists, built on one rule: never tell someone a road is clear when nobody actually knows.",
-    coverLabel: "MayBahaBa on a phone — search, the answer card, and the report flow",
+      "A free flood-condition app for Metro Manila motorists with one rule: never say a road is clear when nobody knows.",
+    coverLabel: "MayBahaBa on a phone: search, the answer card, and the report flow",
     cover: `${MAYBAHABA}/cover-light.png`,
     coverDark: `${MAYBAHABA}/cover.png`,
     tone: 1,
@@ -455,51 +451,48 @@ export const caseStudies: CaseStudy[] = [
     tint: "blue",
     band: {
       media: "image",
-      images: [{ src: `${MAYBAHABA}/cover-light.png`, srcDark: `${MAYBAHABA}/cover.png`, label: "MayBahaBa on a phone — search, the answer card, and the report flow" }],
-      highlight: { label: "Design rule", value: "Absence of data is never shown as safety. A report stops counting as current after 3 hours." },
+      images: [{ src: `${MAYBAHABA}/cover-light.png`, srcDark: `${MAYBAHABA}/cover.png`, label: "MayBahaBa on a phone: search, the answer card, and the report flow" }],
+      highlight: { label: "Design rule", value: "Missing data is never shown as safe. A report stops counting as current after 3 hours." },
     },
     problem: [
-      "During heavy rain, picking a route means piecing together Facebook posts, group chats, and radio reports. Scattered, unverifiable, often hours old. The real question is narrower than any of them answer: may baha ba sa dadaanan ko?",
-      "The trap in a crowdsourced map is its emptiest state. With nothing reported, the interface is one careless sentence away from implying the road is clear. That is the difference between a useful tool and one that puts someone in chest-deep water at 2am on Katipunan.",
-      "Two constraints shaped the rest. It had to cost nothing to run, which ruled out paid maps and geocoding. And it had to work without accounts, because a sign-up wall would kill the only data source the app has.",
+      "During heavy rain, drivers piece together Facebook posts, group chats and radio reports to pick a route. The question they need answered is narrower: may baha ba sa dadaanan ko?",
+      "The risk in a crowdsourced map is the empty state: with no reports, it can seem to say the road is clear. The app also had to cost nothing to run and work without accounts, since a sign-up wall would stop people reporting.",
     ],
     process: [
       {
-        heading: "Making one question answerable",
-        body: "The app gets used one-handed, before pulling out of a parking space. So the home screen is a single input with two shortcuts, use my location or drop a pin, and everything past it collapses into one answer card. Depth is named the way people say it out loud: gutter deep, bukong-bukong, tuhod, baywang, hindi madaanan.",
+        heading: "One question, one answer card",
+        body: "People check before pulling out of a parking space, often one-handed. The home screen is one search field with two shortcuts, my location or a pin, and the result is a single card. Depth uses the words people say: gutter deep, bukong-bukong, tuhod, baywang, hindi madaanan.",
         imageLabel: "MayBahaBa search screen and the resulting flood condition card",
         image: `${MAYBAHABA}/search-to-answer-light.png`,
         imageDark: `${MAYBAHABA}/search-to-answer.png`,
       },
       {
-        heading: "Designing the state nobody screenshots",
-        body: "The empty state got more attention than any other screen. It never says a road is passable. It says no one has reported here, then says plainly that this does not mean there is no flood. Reports also age out, stale at three hours and expired at six, so an old sighting stops answering a question about right now.",
-        imageLabel: "The two empty states — no recent report at a point, and across a whole city",
+        heading: "The empty state",
+        body: "The empty state never says a road is passable. It says no one has reported there, and that this doesn't mean there's no flood. Reports go stale after three hours and expire after six, so an old sighting stops answering a question about now.",
+        imageLabel: "The two empty states: no recent report at a point, and across a whole city",
         image: `${MAYBAHABA}/honesty-light.png`,
         imageDark: `${MAYBAHABA}/honesty.png`,
       },
       {
-        heading: "Two questions, not one vote",
-        body: "Validation is split in two, because it answers two things. May baha pa ba? keeps a report current. Tama ba ito? judges whether it was right at all. A report can be accurate and no longer true. Confirmations refresh it, disputes lower confidence and send it to a human queue, and anonymous tapping never clears a warning by itself.",
+        heading: "Two separate checks",
+        body: "\"May baha pa ba?\" keeps a report current. \"Tama ba ito?\" asks whether it was right at all. Confirmations refresh a report, disputes lower its confidence and send it to a person for review, and anonymous taps never clear a warning on their own.",
         imageLabel: "The answer card and a detail of its two validation controls",
         image: `${MAYBAHABA}/validation-light.png`,
         imageDark: `${MAYBAHABA}/validation.png`,
       },
     ],
     solution: {
-      body:
-        "Search a street, barangay, or city, or drop a pin, and the app returns the nearest recent report: depth, how long ago, how much agreement behind it. Then it hands off to Waze, Google Maps, or OpenStreetMap instead of pretending to navigate. Reporting is the same flow in reverse, no account required.",
+      body: "Search a street, barangay or city, or drop a pin, to get the nearest recent report: its depth, its age and how many people agree. Navigation hands off to Waze, Google Maps or OpenStreetMap. Reporting uses the same flow, with no account.",
       gallery: [
         {
           label: "The flood depth selector",
-          caption:
-            "Reporting depth without a ruler: a slider bound to Filipino depth terms, a waterline rising against real vehicles, and the MMDA passability band that follows.",
+          caption: "A slider labeled with Filipino depth terms, a waterline against real vehicles, and the MMDA passability level.",
           image: `${MAYBAHABA}/depth-picker-light.png`,
           imageDark: `${MAYBAHABA}/depth-picker.png`,
         },
         {
           label: "Area summary and the report flow",
-          caption: "A whole city returns a ranked summary instead of a wall of pins, and reporting stays on one screen.",
+          caption: "A city search returns a ranked summary instead of a map full of pins, and reporting fits on one screen.",
           image: `${MAYBAHABA}/area-summary-light.png`,
           imageDark: `${MAYBAHABA}/area-summary.png`,
         },
@@ -507,7 +500,7 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       summary:
-        "MayBahaBa is a working MVP, so the result is the rules it locks in. Absence of data is never shown as safety. Currency and accuracy are judged separately. And every service behind it was picked so the app can keep running for free.",
+        "MayBahaBa is a working MVP. Missing data is never shown as safe, a report's age and accuracy are judged separately, and every service behind it was chosen so the app runs for free.",
       metrics: [
         { label: "Filipino depth levels, gutter deep to hindi madaanan", value: "8" },
         { label: "before a report stops counting as current", value: "3 hrs" },
@@ -524,8 +517,8 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Figma", "Next.js", "Postgres"],
     platforms: ["Web", "Admin on desktop & phone"],
     summary:
-      "The public home and volunteer-run back office of a Filipino furparent non-profit, from a breed-named front door to the event gate.",
-    coverLabel: "House of Retrievers PH hero — \"Good dogs. Good people. Greater Good.\"",
+      "The public website and volunteer-run admin of a Filipino furparent non-profit, from the homepage to event check-in.",
+    coverLabel: "House of Retrievers PH hero: \"Good dogs. Good people. Greater Good.\"",
     websiteUrl: "https://www.houseofretrieversph.org/",
     cover: `${HOR}/hero.jpg`,
     tone: 2,
@@ -533,96 +526,93 @@ export const caseStudies: CaseStudy[] = [
     tint: "blue",
     band: {
       media: "image",
-      images: [{ src: `${HOR}/hero.jpg`, label: "House of Retrievers PH hero — \"Good dogs. Good people. Greater Good.\"" }],
-      highlight: { label: "The ask", value: "Join first: member, volunteer, partner. Money is the quieter second ask." },
+      images: [{ src: `${HOR}/hero.jpg`, label: "House of Retrievers PH hero: \"Good dogs. Good people. Greater Good.\"" }],
+      highlight: { label: "The ask", value: "Join first as a member, volunteer or partner. Donations come second." },
     },
     problem: [
-      "House of Retrievers PH turns a furparent community into service: volunteer outreach, practical care learning, and gatherings whose proceeds go to a named beneficiary. The site is its front door.",
-      "The hardest thing on the page is the name. It says where the pack came from, and dropping it would throw away what made the community cohere. But the door is open well past goldens, and a breed in the wordmark is the fastest way to make a rescue owner feel uninvited.",
-      "The second problem is the ask. Most non-profit sites are built around a donate button. This community's currency is turnout, someone bringing their dog and their Saturday. That is a harder yes than money.",
-      "The third problem sits behind the page. The same few volunteers run every event: sign-ups, payment checks, sponsor letters and the door. The admin has to suit people who do this on a Saturday, not as a job.",
+      "House of Retrievers PH turns a community of dog owners into volunteer outreach, care learning and fundraising gatherings. The name says where the group started, but any dog owner is welcome, and the site has to make that clear.",
+      "Most non-profit sites center on a donate button; this group mostly needs people to show up. Behind the site, the same few volunteers handle sign-ups, payment checks, sponsor letters and the door, usually on a Saturday.",
     ],
     process: [
       {
-        heading: "Letting the headline do the work",
-        body: "Every section headline is a turn: a plain line in black, then the clause that changes it in gold italic. Good dogs. Good people. Greater Good. More than a breed. A way to give back. The pattern is the argument. It walks a visitor from breed to cause four times before the footer.",
-        imageLabel: "Hero — the headline pattern, the shared promise card, and \"Join the pack\"",
+        heading: "Headlines that turn",
+        body: "Each section headline is a plain line in black followed by a clause in gold italic: Good dogs. Good people. Greater Good. The pattern moves a visitor from the breed to the cause four times down the page.",
+        imageLabel: "Hero: the headline pattern, the shared promise card, and \"Join the pack\"",
         image: `${HOR}/hero.jpg`,
       },
       {
         heading: "Answering \"is this for me?\"",
-        body: "\"More than a breed\" sits first after the hero, because that is the question a non-retriever owner is already holding. The three pillars under it, outreach, better care, and gatherings that give back, are none of them breed-gated. The logo helps too: two dogs, one golden, one black.",
+        body: "\"More than a breed\" comes right after the hero, for owners of other dogs. None of the three pillars under it (outreach, better care, and gatherings that give back) is limited to retrievers. The logo shows two dogs, one golden and one black.",
         imageLabel: "\"More than a breed. A way to give back.\" above the first of three purpose pillars",
         image: `${HOR}/purpose-pillars.jpg`,
       },
       {
-        heading: "Keeping a volunteer-run site alive",
-        body: "A small non-profit cannot hand-update a website between engagements, and a stale site reads as a dead one. So the proof of life is the community's own Instagram, embedded and dated. It costs nobody an update, and the homepage is never older than the last thing the pack did.",
-        imageLabel: "\"Life with the retrievers\" — the live Instagram feed with post dates",
+        heading: "A homepage that stays current",
+        body: "Volunteers can't update a website between events, and a stale site looks abandoned. The homepage embeds the group's Instagram with post dates, so it's always as recent as the last post.",
+        imageLabel: "\"Life with the retrievers\": the live Instagram feed with post dates",
         image: `${HOR}/from-the-pack.jpg`,
       },
       {
         heading: "An admin that opens on people",
-        body: "The dashboard answers two questions in order: what needs you today, then what is coming up. Each new member, partner or volunteer opens the record it is about. Events show how full they are. The sidebar collapses to icons with tooltips, and on a phone it becomes a full menu.",
-        imageLabel: "Admin dashboard — \"Needs you\" follow-ups beside upcoming events and capacity",
+        body: "The dashboard shows what needs attention today, then what's coming up. Each new member, partner or volunteer links to their record, and events show how full they are. On a phone, the sidebar becomes a full menu.",
+        imageLabel: "Admin dashboard: \"Needs you\" follow-ups beside upcoming events and capacity",
         image: `${HOR}/admin-dashboard.jpg`,
       },
       {
-        heading: "Brands say yes event by event",
-        body: "Sponsors don't commit to the whole community, so brands live in a directory and are invited per event. The Brand tracker records each reply, the role and what they're giving. Only brands that said Yes appear on the public site. Unsaved edits are outlined in gold until saved.",
-        imageLabel: "Brand tracker — per-event invites, replies and giving, with two unsaved changes",
+        heading: "Sponsors, one event at a time",
+        body: "Sponsors commit per event, so brands sit in a directory and get invited to each event. The brand tracker records each reply and what they're giving. Only brands that said yes appear on the public site.",
+        imageLabel: "Brand tracker: per-event invites, replies and giving, with two unsaved changes",
         image: `${HOR}/admin-brand-tracker.jpg`,
       },
       {
-        heading: "A welcome at the door, not a ticket check",
-        body: "Volunteers scan the QR from each guest's confirmation, type the code, or find them by name. A successful check-in greets the guest by name, for this event, with their furbaby's photo or their initials. A separate display screen shows the same welcome to the arriving crowd.",
-        imageLabel: "Check-in — the welcome card for a guest and their dog after a scan",
+        heading: "Check-in that greets guests by name",
+        body: "Volunteers scan the QR code from a guest's confirmation, type the code, or search by name. Check-in greets the guest by name with their dog's photo, and a display screen shows the same welcome to everyone arriving.",
+        imageLabel: "Check-in: the welcome card for a guest and their dog after a scan",
         image: `${HOR}/admin-checkin-welcome.jpg`,
       },
     ],
     solution: {
-      body:
-        "The asks form a ladder: member, volunteer, partner. Money comes second: \"Support the pack\" funds a community activity and sits below the three ways in. Behind it, one admin carries every yes through: registrations and payment checks, guest and brand replies, a team chat, and a door that greets each guest and their dog by name.",
+      body: "The site asks people to join first, as a member, volunteer or partner. Donations are a smaller second ask. The admin handles everything after someone says yes: registrations, payment checks, guest and brand replies, team chat and check-in.",
       gallery: [
         {
           label: "Three ways in",
-          caption: "Member, volunteer, partner — three sizes of yes, so nobody who wants to help leaves empty-handed. Support the pack sits below, as the smaller ask.",
+          caption: "Member, volunteer or partner, with Support the pack below as the smaller ask.",
           image: `${HOR}/ways-to-join.jpg`,
         },
         {
           label: "The closing invitation",
-          caption: "The last frame, in one line: \"There’s always room for one more pawsome pawmily.\" Not one more retriever.",
+          caption: "The last line on the page: \"There’s always room for one more pawsome pawmily.\"",
           image: `${HOR}/closing-invite.jpg`,
         },
         {
           label: "Registrations",
-          caption: "Every registrant, their furbaby, ticket and payment, with payments waiting on a receipt check flagged at the top.",
+          caption: "Every registrant, their dog, ticket and payment, with receipts waiting for a check at the top.",
           image: `${HOR}/admin-registrations.jpg`,
         },
         {
           label: "Guest tracker",
-          caption: "Invited guests, their reply and whether they show on the event page, with letters sent to several at once.",
+          caption: "Invited guests, their replies and whether they appear on the event page.",
           image: `${HOR}/admin-guest-tracker.jpg`,
         },
         {
           label: "Team chat",
-          caption: "One room for the admin team, open from any page, with emoji presets for quick replies at a busy gate.",
+          caption: "One chat for the admin team, open from any page.",
           image: `${HOR}/admin-team-chat.jpg`,
         },
         {
           label: "Check-in display screen",
-          caption: "The welcome shown on a screen at the venue, with the latest arrivals and the count along the bottom.",
+          caption: "The welcome on a screen at the venue, with recent arrivals and the count.",
           image: `${HOR}/admin-checkin-display.jpg`,
         },
         {
           label: "Admin dashboard on a phone",
-          caption: "The same dashboard, stacked into one column for admins working from a phone.",
+          caption: "The same dashboard in one column, for admins on a phone.",
           aspect: "portrait",
           image: `${HOR}/admin-dashboard-phone.jpg`,
         },
         {
           label: "Check-in welcome on a phone",
-          caption: "The door works from a volunteer's phone: scan, welcome, and \"Ready for the next guest\".",
+          caption: "Check-in works from a volunteer's phone: scan, welcome, next guest.",
           aspect: "portrait",
           image: `${HOR}/admin-checkin-welcome-phone.jpg`,
         },
@@ -630,7 +620,7 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       summary:
-        "The site's job is turning followers into turnout, not simply being found. It asks for time instead of money, names a beneficiary for every gathering, and treats the breed in its name as history, not a rule. The admin gives the volunteers behind that turnout one place to run it, from desk or gate.",
+        "The site asks for time before money, names a beneficiary for every gathering, and treats the breed in its name as history rather than a requirement. The admin gives the volunteers one place to run events, from a desk or at the gate.",
     },
   },
   {
@@ -642,53 +632,51 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Figma", "Product strategy", "Next.js"],
     platforms: ["Web", "iOS & Android", "iPadOS"],
     summary:
-      "A warm, practical community app that helps Filipino furparents show up for their dogs, their pack, and the causes they care about.",
-    coverLabel: "My ComPAWnion app concept — a welcoming House of Retrievers PH community experience",
+      "A community app for House of Retrievers PH members: announcements, events, dog profiles, and where donations go.",
+    coverLabel: "My ComPAWnion app concept: a welcoming House of Retrievers PH community experience",
     coverAspect: "portrait",
     cover: `${HOR_APP}/app-home.png`,
     tone: 2,
     featured: false,
     problem: [
-      "House of Retrievers PH is more than a breed community. It is a group of people who want a better, more generous life with their dogs, and who are willing to turn that care outward through events, learning, and service.",
-      "The old experience made those pieces feel scattered. Announcements, events, dog profiles, beneficiary stories, and transparency updates all mattered, but they did not yet feel like one place a furparent would return to every week.",
-      "The design challenge was to make the app useful on an ordinary Tuesday as well as during a fundraiser: personal enough for a person's dogs, social enough for the pack, and clear enough that every contribution can be understood.",
+      "Members of House of Retrievers PH follow announcements, events, dog profiles, beneficiary stories and transparency updates. Before the app, these lived in different places.",
+      "The app had to be useful in an ordinary week, not only during a fundraiser: personal for a member's dogs, social for the group, and clear about where contributions go.",
     ],
     process: [
       {
-        heading: "Giving the pack a home screen",
-        body: "The home experience starts with what members actually need: announcements, upcoming events, and a gentle path into the community. The tone stays friendly and editorial, while the structure makes it easy to see what is new, what is next, and where a member can help.",
+        heading: "A home screen for members",
+        body: "Home opens on announcements and upcoming events, then shows where a member can help, so it's clear what's new and what's next.",
         imageLabel: "My ComPAWnion home and announcements experience for everyday member updates",
         aspect: "portrait",
         image: `${HOR_APP}/app-home.png`,
       },
       {
-        heading: "Making events feel worth showing up for",
-        body: "Events are treated as the heartbeat of the product, not a calendar dump. A member can understand the invitation, see who it is for, open the details, join the waitlist when space is tight, and come back later to the photos and the story of what the gathering made possible.",
+        heading: "Events, from invitation to photos",
+        body: "A member can read an invitation, see who the event is for, join the waitlist when it's full, and come back afterwards for the photos and what the event raised.",
         imageLabel: "Event listing, event detail, attendance states, and photo album direction",
         aspect: "portrait",
         image: `${HOR_APP}/app-event.png`,
       },
       {
-        heading: "Connecting dogs, people, and trust",
-        body: "Profiles give the community a human shape: a member can introduce themselves, add their dogs, and move between personal context and the shared pack. Beneficiary pages and transparency reports complete the loop, showing where care goes after the event ends.",
+        heading: "Profiles and transparency",
+        body: "Members introduce themselves and add their dogs. Beneficiary pages and transparency reports show where the support goes after each event.",
         imageLabel: "Member and dog profiles alongside beneficiaries and transparency reporting",
         aspect: "video",
         image: `${HOR_APP}/app-profile.png`,
       },
     ],
     solution: {
-      body:
-        "My ComPAWnion brings the pack into one calm, approachable space. Members can keep up with announcements, discover and join events, meet one another through profiles and community rooms, and follow beneficiary and transparency updates without losing the warmth that makes the organisation feel personal. The same design language carries across web, iOS, Android, and iPadOS.",
+      body: "Announcements, events, profiles, community rooms and beneficiary updates in one app, with the same design across web, iOS, Android and iPadOS.",
       gallery: [
         {
           label: "The community loop",
-          caption: "Home, community, events, and profiles work together so the app supports both belonging and action.",
+          caption: "Home, community, events and profiles, each a tap from the others.",
           aspect: "portrait",
           image: `${HOR_APP}/app-community.png`,
         },
         {
           label: "Care you can follow through",
-          caption: "Beneficiary stories and transparency reports keep the relationship between a gathering and its impact visible.",
+          caption: "Beneficiary stories and transparency reports link each gathering to where its support went.",
           aspect: "portrait",
           image: `${HOR_APP}/app-transparency.png`,
         },
@@ -696,69 +684,68 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       summary:
-        "The result is a product that feels less like a noticeboard and more like a place to belong. A furparent can find their next reason to participate, keep their own dogs close, and see the care behind each initiative. The app makes the community easier to join while keeping its purpose — good dogs, good people, greater good — in view.",
+        "Members can find their next event, keep their dogs' profiles, and see what each initiative supports, in one place.",
     },
   },
   {
     slug: "e-portal-employee-portal",
-    title: "E-Portal — Employee Portal",
+    title: "E-Portal: Employee Portal",
     role: "Designer & Developer",
     timeframe: "2022",
     category: "Enterprise SaaS",
     tools: ["Figma", "MongoDB", "Express", "React", "Node.js"],
     platforms: ["Web", "Mobile web"],
     summary:
-      "An in-house employee portal for attendance, leave, claims, reviews and documents, with one request model shared by employees, managers and HR.",
-    coverLabel: "E-Portal home — a ranked \"Needs your attention\" card beside the time clock and profile",
+      "An in-house portal for attendance, leave, claims, reviews and documents, with one request flow for employees, managers and HR.",
+    coverLabel: "E-Portal home: a ranked \"Needs your attention\" card beside the time clock and profile",
     cover: `${EPORTAL}/dashboard.png`,
     tone: 1,
     featured: false,
     tint: "green",
     contribution: [
-      "Scoped the portal with HR around four everyday questions, one each for employees, managers and HR admins.",
-      "Designed the information architecture, the permission matrix and a component library with light and dark modes.",
-      "Designed five end-to-end journeys in Figma: attendance correction, reimbursement, leave, peer review and certificate of employment.",
+      "Scoped the portal with HR around four everyday questions for employees, managers and HR admins.",
+      "Designed the information architecture, the permission matrix and a component library in light and dark.",
+      "Designed five end-to-end journeys in Figma, from attendance correction to certificate of employment.",
       "Built the portal on the MERN stack (MongoDB, Express, React, Node.js).",
     ],
     problem: [
-      "In 2022 Actimai ran its people processes on spreadsheets, chat threads and email. A missed time-out, a leave request or a taxi receipt each took a different path, and nobody could see where a request stood.",
-      "Off-the-shelf suites like Workday and Sprout HR do all of this, but they are built and priced for larger companies. Actimai wanted its own portal, sized to how a Philippine team actually works.",
-      "I designed and built it. This case study shows it as E-Portal for MERN Tech, Inc., my own fictional brand. Every person, record and policy value on screen is an example.",
+      "In 2022 Actimai ran its people processes on spreadsheets, chat and email. A missed time-out, a leave request and a taxi receipt each took a different path, and nobody could see where a request stood.",
+      "Suites like Workday and Sprout HR are built and priced for larger companies, so Actimai wanted its own. I designed and built it. It appears here as E-Portal for MERN Tech, Inc., a fictional brand; every person and record is an example.",
     ],
     process: [
       {
         heading: "Starting from what needs you today",
-        body: "Home ranks work before information. A magenta-bordered card lists what needs you, each item with one action: correct a missing time-out, add a receipt, start a peer review. Balances, requests and the team calendar come after. The time clock stays on the right and shows whether your face was verified.",
+        body: "Home lists what needs you first, each item with one action: fix a missing time-out, add a receipt, start a peer review. Balances, requests and the team calendar come after, with the time clock on the right.",
         imageLabel: "E-Portal employee home with the attention card, time clock and profile summary",
         image: `${EPORTAL}/dashboard.png`,
       },
       {
-        heading: "One request model for everything",
-        body: "Attendance corrections, leave, overtime and claims share one set of statuses: Draft, Submitted, Needs information, Approved, Declined, Withdrawn. Every form keeps the original record, previews the result and names the person it goes to. A missing punch is an Incomplete log, never silently an absence.",
+        heading: "One request model",
+        body: "Corrections, leave, overtime and claims share one set of statuses, from Draft to Withdrawn. Every form keeps the original record, previews the result and names the approver. A missing punch shows as an incomplete log, never as an absence.",
         imageLabel: "Attendance correction drawer showing the original log, the proposed time-out and the approver",
         image: `${EPORTAL}/attendance-correction.png`,
       },
       {
-        heading: "Approvals that show the impact",
-        body: "Approval is a capability HR grants, not a job title, and nobody approves their own request. The inbox shows a different detail panel for each request type. A leave request shows team coverage for each day, so a manager can see who is still available before deciding.",
+        heading: "Approvals with team coverage",
+        body: "Approval is a permission HR grants, and nobody approves their own request. A leave request shows team coverage for each day, so a manager can see who is still available before deciding.",
         imageLabel: "Manager approvals inbox with a leave request and its team coverage grid",
         image: `${EPORTAL}/approvals-leave.png`,
       },
       {
         heading: "Claims that start from the receipt",
-        body: "Employees upload the receipt first. The portal fills in vendor, amount and date, and shows how confident it is in each field. Fields it can't read, like a TIN or invoice number, stay empty and are flagged for review. Approval and payment are separate states, so a claim can't be counted as paid before the money moves.",
+        body: "Employees upload the receipt first, and the portal fills in vendor, amount and date with a confidence level for each. Fields it can't read stay empty and are flagged. Approved and paid are separate states.",
         imageLabel: "Reimbursement review with fields extracted from an uploaded receipt and their confidence",
         image: `${EPORTAL}/reimbursement-review.png`,
       },
       {
-        heading: "Giving HR a control room",
-        body: "The admin console opens on risks rather than settings: documents waiting, uploads to verify, a peer group too small to keep reviews anonymous, a team with no approver. Delegations are visible and time-boxed. Every change is recorded in an audit history.",
+        heading: "An HR console that opens on problems",
+        body: "The HR console starts with what needs fixing: documents waiting, uploads to verify, a peer group too small for anonymous reviews, a team with no approver. Delegations are time-boxed, and every change is logged.",
         imageLabel: "HR admin console with waiting work, privacy and routing gaps, and active delegations",
         image: `${EPORTAL}/hr-console.png`,
       },
     ],
     solution: {
-      body: "E-Portal brings attendance, leave, reimbursements, performance, documents and the company directory into one place. Each role has its own entry point, and every request follows the same model from draft to decision. Employees can see where a request stands, managers can see the effect of a decision, and HR controls who can see and approve each record.",
+      body: "Attendance, leave, reimbursements, reviews, documents and the company directory in one place. Each role has its own starting point, and every request follows the same path from draft to decision.",
       gallery: [
         {
           label: "My requests",
@@ -767,17 +754,17 @@ export const caseStudies: CaseStudy[] = [
         },
         {
           label: "Peer review",
-          caption: "Year-end peer reviews save as drafts. Anonymity is only promised once the group is large enough.",
+          caption: "Peer reviews save as drafts, and anonymity is promised only when the group is large enough.",
           image: `${EPORTAL}/peer-review.png`,
         },
         {
           label: "Org chart",
-          caption: "The directory includes an org chart where large teams collapse. Personnel documents never appear here.",
+          caption: "An org chart where large teams collapse. Personnel documents never appear here.",
           image: `${EPORTAL}/org-chart.png`,
         },
         {
           label: "Mobile time clock",
-          caption: "On a phone, the time clock and the attention list come first, with Time out in the thumb zone.",
+          caption: "On a phone, the time clock and the to-do list come first, with Time out within thumb reach.",
           aspect: "portrait",
           image: `${EPORTAL}/mobile-time-clock.png`,
         },
@@ -791,7 +778,7 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       summary:
-        "E-Portal gave Actimai its own portal instead of a patchwork of spreadsheets and chat threads. Each request has one path and one status, and approvals and audit history are visible. It was also where I learned to design the rules behind the screens: who can see, change or approve each record.",
+        "E-Portal gave Actimai its own portal in place of spreadsheets and chat threads, with one path and one status for each request. It's also where I learned to design the rules behind the screens: who can see, change or approve each record.",
     },
   },
 ];
