@@ -170,17 +170,18 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Working with engineers: the owner's account, as a callout at a comfortable reading width. */}
+      {/* Working with engineers: set as an editorial pull statement, no card. The QA engineer's words carry the
+          weight; the lead-in steps back a shade, and the owner's reflection sits beside it on wide screens. */}
       <Section className={SECTION} aria-labelledby="engineers-heading">
         <h2 id="engineers-heading" className={H2}>
           Working with engineers
         </h2>
-        <div className="mt-400 max-w-measure-wide rounded-card border-l-accent border-action-primary bg-background-surface p-300 shadow-surface sm:p-400">
-          <p className="font-display text-h4 font-semibold text-text-primary">
-            A QA engineer I worked with put it better than I would: I&apos;m reliable to work with because when
-            something blocks on their end, I adjust.
+        <div className="mt-400 grid gap-300 lg:grid-cols-2 lg:gap-x-700">
+          <p className={`font-display text-h3 font-semibold text-text-primary ${PROSE}`}>
+            <span className="text-text-secondary">A QA engineer I worked with put it better than I would:</span>{" "}
+            I&apos;m reliable to work with because when something blocks on their end, I adjust.
           </p>
-          <p className="mt-200 text-body text-text-secondary">
+          <p className={`text-body-lg text-text-secondary lg:self-end ${PROSE}`}>
             That&apos;s most of it. I don&apos;t treat a constraint as a betrayal of the design. Sometimes the
             build comes back close to what I drew rather than identical, and if the behavior is right, close is
             fine. I&apos;ve been the person on the other end of that conversation. It changes what you fight for.
