@@ -207,8 +207,11 @@ route, so never put tests or helpers in it) and `tests/` holds their `node --tes
   Field rules live once in `lib/contact.ts` and run in both places; change limits or wording there. The form only
   renders when `TURNSTILE_SITE_KEY` in `lib/site.ts` is set; empty keeps the page as plain contact cards. The secrets
   `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` live only in the Pages project's settings, never in the repo. Status
-  shows in a plain box with an icon (no tinted or striped edges). Fields: name, email, message (required) and an
-  optional company (in the email's subject and body when given). A successful send keeps the form, cleared, with the
+  shows in a plain box with an icon (no tinted or striped edges). Fields: name, email, message (required), an
+  optional company (in the email's subject and body when given), and a required "What's this about?" dropdown (the
+  shared `Select`). Its options, the email subject each one starts and the hint each shows under Message live in
+  `CONTACT_PURPOSES` in `lib/contact.ts`; the server accepts only those values, and treats a request with no purpose
+  (a page loaded before the field existed) as "Something else". A successful send keeps the form, cleared, with the
   confirmation underneath; a failed send keeps what was typed and offers the email address. A hidden trap field (`botcheck`, not rendered) never blocks a send by itself, because browser
   autofill once filled the old `company` trap and real messages were silently dropped; it only makes a failed Turnstile
   check look like success to the bot. Check the function with `npx tsc -p functions` and `npm test`.

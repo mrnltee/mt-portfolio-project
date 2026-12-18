@@ -4,7 +4,7 @@ import { handleContact } from "../functions/api/contact.ts";
 import { EMAIL } from "../apps/portfolio/lib/site.ts";
 
 const ENV = { RESEND_API_KEY: "re_test", TURNSTILE_SECRET_KEY: "ts_test" };
-const VALID = { name: "Ana", email: "ana@example.com", message: "Hello there", botcheck: "", token: "tok" };
+const VALID = { name: "Ana", email: "ana@example.com", purpose: "other", message: "Hello there", botcheck: "", token: "tok" };
 
 type Call = { url: string; init?: RequestInit };
 
@@ -150,4 +150,37 @@ test("company over 100 characters → 400 with a company field error, no fetch",
   assert.equal(res.status, 400);
   assert.deepEqual((await res.json()).fields, { company: "Keep this under 100 characters." });
   assert.equal(calls.length, 0);
+});
+
+test("purpose picks the subject and adds an About line to both bodies", async () => {
+  for (const [purpose, subject, about] of [
+    ["job", "Job opportunity from Ana (Acme)", "A job opportunity"],
+    ["project", "Project inquiry from Ana (Acme)", "A freelance or commissioned project"],
+    ["other", "Portfolio message from Ana (Acme)", "Something else"],
+  ] as const) {
+    const { fn, calls } = stubFetch();
+    await handleContact(post({ ...VALID, purpose, company: "Acme" }), ENV, fn);
+    const body = JSON.parse(String(resendCall(calls)?.init?.body));
+    assert.equal(body.subject, subject);
+    assert.match(body.text, new RegExp(`^About: ${about}$`, "m"));
+    assert.match(body.html, new RegExp(`<strong>About:</strong> ${about}`));
+  }
+});
+
+test("purpose that isn't one of the options → 400 with a purpose field error, no fetch", async () => {
+  const { fn, calls } = stubFetch();
+  const res = await handleContact(post({ ...VALID, purpose: "spam" }), ENV, fn);
+  assert.equal(res.status, 400);
+  assert.deepEqual((await res.json()).fields, { purpose: "Choose what this is about." });
+  assert.equal(calls.length, 0);
+});
+
+test("no purpose at all (a page loaded before the field existed) → sent as Something else", async () => {
+  const { fn, calls } = stubFetch();
+  const { purpose: _omit, ...withoutPurpose } = VALID;
+  const res = await handleContact(post(withoutPurpose), ENV, fn);
+  assert.equal(res.status, 200);
+  const body = JSON.parse(String(resendCall(calls)?.init?.body));
+  assert.equal(body.subject, "Portfolio message from Ana");
+  assert.match(body.text, /^About: Something else$/m);
 });
