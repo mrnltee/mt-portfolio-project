@@ -94,6 +94,11 @@ export const caseStudies: CaseStudy[] = [
         imageLabel: "The original Home screen: no balance, a placeholder greeting, and a disabled primary tab",
         aspect: "portrait",
         image: `${AUTOSWEEP}/before-home.png`,
+        compareWith: {
+          image: `${AUTOSWEEP}/home-light.png`,
+          imageDark: `${AUTOSWEEP}/home.png`,
+          imageLabel: "Redesigned Home: balance-first vehicle card, sticker status, reload, recent activity",
+        },
       },
       {
         heading: "Leading with the balance",

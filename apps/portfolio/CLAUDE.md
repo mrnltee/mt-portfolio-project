@@ -201,6 +201,12 @@ route, so never put tests or helpers in it) and `tests/` holds their `node --tes
   `DEFAULT_IMAGE_MODE` in `lib/image-mode.tsx`. The enlarged view follows the same choice. The choice is per image and
   isn't saved. Outside a scope (home page, cards), `ThemedImage` still follows the site theme. A `FrameLabel` beside the
   switch truncates with "…" so they never overlap.
+- **Before/after slider** (`components/sections/compare-phone.tsx`): give a portrait process step `compareWith` (the
+  redesigned screen, same size as `image`) and the step shows one phone with a divider to drag: before on the left,
+  after on the right, starting in the middle, with Before/After tags under it. Mouse drag, touch drag or tap (vertical
+  swipes still scroll), and the keyboard (the handle is a `role="slider"`: arrows 5%, Page Up/Down 25%, Home/End).
+  No animation, both alt texts always present. Used on Autosweep step 01. Not on the home page: the whole work band
+  is one link, and a slider inside a link is a second, conflicting control.
 - **Contact form** (`components/sections/contact-form.tsx` on `/contact`): posts JSON to `/api/contact`, the Pages
   Function in `functions/api/contact.ts`, which verifies a Cloudflare Turnstile token,
   then sends the message through Resend to `EMAIL`, from `contact@merneldesign.dev`, with the visitor as reply-to.

@@ -9,6 +9,11 @@ export interface ProcessBlock {
   imageDark?: string;
   /** Phone the screenshot comes from (portrait only); changes the frame's corner radius. Defaults to iOS. */
   device?: "ios" | "android";
+  /**
+   * Portrait only: the redesigned version of `image`, same size. The step then shows one phone with a
+   * divider to drag between them (`image` before on the left, this after on the right) instead of `image` alone.
+   */
+  compareWith?: { image: string; imageDark?: string; imageLabel: string };
 }
 
 export interface GalleryItem {
