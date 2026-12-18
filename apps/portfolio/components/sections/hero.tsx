@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { FrameLabel } from "@/components/ui/frame-label";
 import { BrandMark } from "@/components/sections/brand-mark";
@@ -9,6 +9,28 @@ import { Container } from "@/components/layout/container";
 import { CV_URL } from "@/lib/site";
 
 const card = "relative overflow-hidden rounded-card border border-border-default bg-background-surface";
+
+/**
+ * The hero portrait waves on a loop (an animated GIF, 360px, 8fps). A GIF ignores the reader's motion
+ * setting, so it sits in a <picture> that serves it only to prefers-reduced-motion: no-preference; everyone
+ * else, and any browser without <picture>, gets the still PNG.
+ */
+function AnimatedPortrait() {
+  const common = {
+    alt: "Illustrated portrait of Mernel Tusoy",
+    fill: true,
+    priority: true,
+    sizes: "(max-width: 1024px) 50vw, 216px",
+  };
+  const { props: animated } = getImageProps({ ...common, src: "/mernel-avatar.gif" });
+  const { props: still } = getImageProps({ ...common, src: "/mernel-avatar.png" });
+  return (
+    <picture>
+      <source media="(prefers-reduced-motion: no-preference)" srcSet={animated.srcSet ?? animated.src} />
+      <img {...still} alt={common.alt} className="object-cover object-top" />
+    </picture>
+  );
+}
 
 /**
  * Bento hero: the statement and actions in the large card; a portrait, the owner's local
@@ -42,15 +64,8 @@ export function Hero() {
 
         <div className="grid grid-cols-2 gap-150 sm:gap-250 lg:grid-rows-hero-start">
           <div className={`${card} min-h-panel-sm bg-background-surface-subtle`}>
-            <Image
-              src="/mernel-avatar.png"
-              alt="Illustrated portrait of Mernel Tusoy"
-              fill
-              priority
-              sizes="(max-width: 1024px) 50vw, 216px"
-              className="object-cover object-top"
-            />
-            <FrameLabel className="absolute left-150 top-150">mernel.png</FrameLabel>
+            <AnimatedPortrait />
+            <FrameLabel className="absolute left-150 top-150">mernel.gif</FrameLabel>
           </div>
           <div className={`${card} flex flex-col justify-between gap-200 p-200 sm:p-300`}>
             <div>
