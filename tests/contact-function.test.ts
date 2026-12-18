@@ -1,0 +1,117 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { handleContact } from "../functions/api/contact.ts";
+import { EMAIL } from "../apps/portfolio/lib/site.ts";
+
+const ENV = { RESEND_API_KEY: "re_test", TURNSTILE_SECRET_KEY: "ts_test" };
+const VALID = { name: "Ana", email: "ana@example.com", message: "Hello there", company: "", token: "tok" };
+
+type Call = { url: string; init?: RequestInit };
+
+/** A stand-in for fetch: Turnstile answers `verified`, Resend answers `resendStatus`. */
+function stubFetch({ verified = true, resendStatus = 200 } = {}) {
+  const calls: Call[] = [];
+  const fn = (async (input: string | URL | Request, init?: RequestInit) => {
+    const url = String(input);
+    calls.push({ url, init });
+    if (url === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+      return Response.json({ success: verified });
+    }
+    if (url === "https://api.resend.com/emails") {
+      return new Response(JSON.stringify({ id: "x" }), { status: resendStatus });
+    }
+    throw new Error(`unexpected fetch ${url}`);
+  }) as typeof fetch;
+  return { fn, calls };
+}
+
+function post(body: unknown) {
+  return new Request("https://merneldesign.dev/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+}
+
+const resendCall = (calls: Call[]) => calls.find((c) => c.url === "https://api.resend.com/emails");
+
+test("valid + verified → 200, one Resend call", async () => {
+  const { fn, calls } = stubFetch();
+  const res = await handleContact(post(VALID), ENV, fn);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true });
+  const sends = calls.filter((c) => c.url === "https://api.resend.com/emails");
+  assert.equal(sends.length, 1);
+  const headers = new Headers(sends[0].init?.headers);
+  assert.equal(headers.get("Authorization"), "Bearer re_test");
+  const body = JSON.parse(String(sends[0].init?.body));
+  assert.equal(body.from, "Portfolio contact form <contact@merneldesign.dev>");
+  assert.deepEqual(body.to, [EMAIL]);
+  assert.equal(body.reply_to, "ana@example.com");
+  assert.equal(body.subject, "Portfolio message from Ana");
+});
+
+test("honeypot filled → 200, no fetch calls", async () => {
+  const { fn, calls } = stubFetch();
+  const res = await handleContact(post({ ...VALID, company: "Acme" }), ENV, fn);
+  assert.equal(res.status, 200);
+  assert.equal(calls.length, 0);
+});
+
+test("invalid fields → 400 with fields, no fetch calls", async () => {
+  const { fn, calls } = stubFetch();
+  const res = await handleContact(post({ ...VALID, email: "nope", message: "  " }), ENV, fn);
+  assert.equal(res.status, 400);
+  const json = await res.json();
+  assert.equal(json.error, "invalid");
+  assert.ok(json.fields.email);
+  assert.ok(json.fields.message);
+  assert.equal(calls.length, 0);
+});
+
+test("body that isn't JSON → 400 invalid", async () => {
+  const { fn } = stubFetch();
+  const res = await handleContact(post("not json"), ENV, fn);
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { ok: false, error: "invalid", fields: {} });
+});
+
+test("Turnstile fails or token missing → 403 verification, no Resend call", async () => {
+  for (const [body, verified] of [[VALID, false], [{ ...VALID, token: "" }, true]] as const) {
+    const { fn, calls } = stubFetch({ verified });
+    const res = await handleContact(post(body), ENV, fn);
+    assert.equal(res.status, 403);
+    assert.equal((await res.json()).error, "verification");
+    assert.equal(resendCall(calls), undefined);
+  }
+});
+
+test("missing secrets → 500 config, no fetch calls", async () => {
+  const { fn, calls } = stubFetch();
+  const res = await handleContact(post(VALID), { TURNSTILE_SECRET_KEY: "ts_test" }, fn);
+  assert.equal(res.status, 500);
+  assert.equal((await res.json()).error, "config");
+  assert.equal(calls.length, 0);
+});
+
+test("Resend error → 500 send", async () => {
+  const { fn } = stubFetch({ resendStatus: 500 });
+  const res = await handleContact(post(VALID), ENV, fn);
+  assert.equal(res.status, 500);
+  assert.equal((await res.json()).error, "send");
+});
+
+test("CR/LF in the name never reaches the subject", async () => {
+  const { fn, calls } = stubFetch();
+  await handleContact(post({ ...VALID, name: "Ana\r\nBcc: x" }), ENV, fn);
+  const body = JSON.parse(String(resendCall(calls)?.init?.body));
+  assert.doesNotMatch(body.subject, /[\r\n]/);
+});
+
+test("HTML in the message is escaped in the html body", async () => {
+  const { fn, calls } = stubFetch();
+  await handleContact(post({ ...VALID, message: "<script>alert(1)</script>" }), ENV, fn);
+  const body = JSON.parse(String(resendCall(calls)?.init?.body));
+  assert.match(body.html, /&lt;script&gt;/);
+  assert.doesNotMatch(body.html, /<script>/);
+});
