@@ -5,7 +5,7 @@ Reference for future edits to this project — read this before adding pages or 
 ## Stack
 
 Next.js 16 (App Router, React 19) + TypeScript + Tailwind CSS + Framer Motion. Static export (`out/`), hosted on Cloudflare Pages,
-no backend. This app lives in the **`mt-design-system` monorepo** as `apps/portfolio` and
+no backend apart from one Pages Function (the contact form, see Conventions). This app lives in the **`mt-design-system` monorepo** as `apps/portfolio` and
 consumes the `@mt/tokens` workspace package (`packages/tokens`). Run it with
 `npm run portfolio:dev` from the monorepo root (or `npm run dev` from this folder).
 
@@ -159,7 +159,8 @@ lib/
   utils.ts                  cn() class-merge helper
   projects-data.ts          All case study content — the single place to edit project copy
   content.ts                Copy shared by pages (What I bring, employers, About tools + skills)
-  site.ts                   Site settings: URL, email, CV path, time zone, SITE_ACCENT
+  site.ts                   Site settings: URL, email, CV path, time zone, SITE_ACCENT, BOOKING_URL, TURNSTILE_SITE_KEY
+  contact.ts                Contact form field rules, shared by the form and the Pages Function
   image-mode.tsx            Per-image System/Light/Dark context for case-study screenshots + usePrefersDark()
   use-mounted.ts            useMounted(): false on the server/hydration, true after (theme-dependent UI)
   original-prompt.ts        Verbatim scaffolding prompt shown on /how-this-was-built
@@ -169,6 +170,9 @@ types/
 ```
 
 Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
+
+Outside the app, at the monorepo root: `functions/` holds Cloudflare Pages Functions (every file there becomes a
+route, so never put tests or helpers in it) and `tests/` holds their `node --test` tests (`npm test` from the root).
 
 ## Conventions
 
@@ -197,6 +201,14 @@ Design tokens live **outside** this app, in `packages/tokens` (`@mt/tokens`).
   `DEFAULT_IMAGE_MODE` in `lib/image-mode.tsx`. The enlarged view follows the same choice. The choice is per image and
   isn't saved. Outside a scope (home page, cards), `ThemedImage` still follows the site theme. A `FrameLabel` beside the
   switch truncates with "…" so they never overlap.
+- **Contact form** (`components/sections/contact-form.tsx` on `/contact`): posts JSON to `/api/contact`, the Pages
+  Function in `functions/api/contact.ts`, which checks a hidden honeypot (`company`) and a Cloudflare Turnstile token,
+  then sends the message through Resend to `EMAIL`, from `contact@merneldesign.dev`, with the visitor as reply-to.
+  Field rules live once in `lib/contact.ts` and run in both places; change limits or wording there. The form only
+  renders when `TURNSTILE_SITE_KEY` in `lib/site.ts` is set; empty keeps the page as plain contact cards. The secrets
+  `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` live only in the Pages project's settings, never in the repo. Status
+  shows in a plain box with an icon (no tinted or striped edges); a failed send keeps what was typed and offers the
+  email address. Check the function with `npx tsc -p functions` and `npm test`.
 - **Book a call**: set `BOOKING_URL` in `lib/site.ts` to the Google Calendar booking page link. It adds a
   "Video call" card on Contact and a "Book a call" button in `ContactBand` (two rows of buttons on wide
   screens). Empty hides both. It's a link out to Google's page, not an embed.

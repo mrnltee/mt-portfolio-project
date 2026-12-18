@@ -63,5 +63,8 @@ Cloudflare Pages build settings (project root = the monorepo root):
 Analytics: turn on **Web Analytics** in the Pages project (no code needed). Vercel Analytics
 only loads when the site is built on Vercel.
 
-No environment variables, API routes, or database are required. Because nothing runs on a
+The one exception to "static" is the contact form: Cloudflare Pages picks up `/functions` at the monorepo root
+(next to this build's settings), so `functions/api/contact.ts` serves `/api/contact`. It needs the encrypted
+secrets `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` in the Pages project, and `TURNSTILE_SITE_KEY` set in
+`lib/site.ts`; until then the form is hidden (see `HANDOVER.md`, Recent history). No database is required. Because nothing runs on a
 server, image optimisation is off: resize screenshots before adding them to `public/`.
