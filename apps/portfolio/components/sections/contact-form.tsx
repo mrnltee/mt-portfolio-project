@@ -123,7 +123,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...result.values, company: honeypotRef.current?.value ?? "", token: tokenRef.current }),
+        body: JSON.stringify({ ...result.values, botcheck: honeypotRef.current?.value ?? "", token: tokenRef.current }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Errors };
       if (res.ok && data.ok) {
@@ -175,11 +175,12 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
         )}
       </FormField>
 
-      {/* Only bots fill this in; people never see or reach it. */}
-      <div aria-hidden="true" className="sr-only">
+      {/* A trap for bots that fill every input. Not rendered (`hidden`), and named so browser autofill doesn't
+          recognise it; the server only uses it to fake success for a bot that also fails Turnstile. */}
+      <div hidden>
         <label>
-          Company
-          <input ref={honeypotRef} type="text" name="company" tabIndex={-1} autoComplete="off" defaultValue="" />
+          Leave this empty
+          <input ref={honeypotRef} type="text" name="botcheck" tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
 

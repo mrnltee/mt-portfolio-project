@@ -59,9 +59,6 @@ export async function handleContact(
     return reply(400, { ok: false, error: "invalid", fields: {} });
   }
 
-  // Only bots fill the hidden field: pretend it worked and send nothing.
-  if (typeof raw.company === "string" && raw.company.trim()) return reply(200, { ok: true });
-
   const { values, errors } = validateContact(raw);
   if (Object.keys(errors).length) return reply(400, { ok: false, error: "invalid", fields: errors });
 
@@ -71,7 +68,12 @@ export async function handleContact(
   const verified =
     token !== "" &&
     (await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, request.headers.get("CF-Connecting-IP"), fetchFn));
-  if (!verified) return reply(403, { ok: false, error: "verification" });
+  if (!verified) {
+    // The hidden trap field never blocks on its own (browser autofill can fill it for a real visitor); it only
+    // decides what a failed check gets back: a bot that filled it is told "sent", so it has no reason to retry.
+    const trapped = typeof raw.botcheck === "string" && raw.botcheck.trim() !== "";
+    return trapped ? reply(200, { ok: true }) : reply(403, { ok: false, error: "verification" });
+  }
 
   const name = values.name.replace(/[\r\n]+/g, " ");
   const text = `Name: ${name}\nEmail: ${values.email}\n\n${values.message}`;

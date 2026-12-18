@@ -202,13 +202,15 @@ route, so never put tests or helpers in it) and `tests/` holds their `node --tes
   isn't saved. Outside a scope (home page, cards), `ThemedImage` still follows the site theme. A `FrameLabel` beside the
   switch truncates with "…" so they never overlap.
 - **Contact form** (`components/sections/contact-form.tsx` on `/contact`): posts JSON to `/api/contact`, the Pages
-  Function in `functions/api/contact.ts`, which checks a hidden honeypot (`company`) and a Cloudflare Turnstile token,
+  Function in `functions/api/contact.ts`, which verifies a Cloudflare Turnstile token,
   then sends the message through Resend to `EMAIL`, from `contact@merneldesign.dev`, with the visitor as reply-to.
   Field rules live once in `lib/contact.ts` and run in both places; change limits or wording there. The form only
   renders when `TURNSTILE_SITE_KEY` in `lib/site.ts` is set; empty keeps the page as plain contact cards. The secrets
   `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` live only in the Pages project's settings, never in the repo. Status
   shows in a plain box with an icon (no tinted or striped edges); a failed send keeps what was typed and offers the
-  email address. Check the function with `npx tsc -p functions` and `npm test`.
+  email address. A hidden trap field (`botcheck`, not rendered) never blocks a send by itself, because browser
+  autofill once filled the old `company` trap and real messages were silently dropped; it only makes a failed Turnstile
+  check look like success to the bot. Check the function with `npx tsc -p functions` and `npm test`.
 - **Book a call**: set `BOOKING_URL` in `lib/site.ts` to the Google Calendar booking page link. It adds a
   "Video call" card on Contact and a "Book a call" button in `ContactBand` (two rows of buttons on wide
   screens). Empty hides both. It's a link out to Google's page, not an embed.
