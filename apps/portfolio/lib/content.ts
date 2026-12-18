@@ -7,16 +7,16 @@ export type Principle = { title: string; body: string };
 /** "What I bring" — shown on the home page. */
 export const WHAT_I_BRING: Principle[] = [
   {
-    title: "I hand over decisions, not possibilities.",
-    body: "Design ends at a picture. Engineering ends at behavior. Every question I leave open in a file gets answered anyway, by an engineer, alone, with less context than me. So I try to answer them first: empty states, failure states, what happens at zero rows and at five hundred.",
+    title: "I answer the open questions before handoff.",
+    body: "Every question a design file leaves open gets answered anyway, by an engineer working alone with less context than me. So I answer them first: empty states, failure states, what happens at zero rows and at five hundred.",
   },
   {
-    title: "I've sat in the seat.",
-    body: "Before I designed the document validation workflow on an AI document-processing platform, I did that job. Hours of checking whether a model read a document correctly. I know which part of that day is tedious because I lived the tedious part.",
+    title: "I've done the job I design for.",
+    body: "Before I designed the document validation workflow on an AI document-processing platform, I did that job: hours of checking whether a model read a document correctly. I know which parts of that day are tedious.",
   },
   {
     title: "I design for the stack that exists.",
-    body: "My engineers build in React, so my designs are React-shaped. I'm not limiting myself. A design that fights the framework loses, and then nobody gets the good version.",
+    body: "My engineers build in React, so I design with React's patterns in mind. A design that fights the framework gets cut down in the build, and then nobody gets the good version.",
   },
 ];
 

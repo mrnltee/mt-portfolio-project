@@ -13,7 +13,7 @@ import { CV_URL, EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const DESCRIPTION =
-  "Product designer with ten-plus years across enterprise SaaS, AI document tooling, and cinema booking, designing for the stack engineers actually build in.";
+  "Product designer with 10+ years in enterprise SaaS, AI document tools and cinema booking, working closely with engineers.";
 
 export const metadata: Metadata = {
   title: "About — Mernel Tusoy",
@@ -47,21 +47,21 @@ const SELECTED_WORK: {
     title: "AI document processing",
     meta: "Actimai · 2021 – 2026",
     highlight: "Cron scheduling, rebuilt around a calendar people already understand",
-    body: "Almost five years as the only designer on an enterprise platform spanning three portals: research, information architecture, workflow design, the design system, usability testing, and handoff. One example. The platform needed scheduled document runs, and the logic underneath was cron: engineer-shaped, not human-shaped. I studied how existing scheduling tools handled it, found that Apple Calendar had the clearest mental model, and rebuilt that logic into something an operations user could set up without thinking about cron at all.",
-    caseStudy: { href: "/case-studies/extractly-document-ai", label: "Extractly — Document AI case study" },
+    body: "Almost five years as the only designer on an enterprise platform spanning three portals: research, information architecture, workflow design, the design system, usability testing, and handoff. One example. The platform needed scheduled document runs, and the logic underneath was cron, which only engineers can read. I studied how existing scheduling tools handled it, found that Apple Calendar had the clearest mental model, and rebuilt that logic into something an operations user could set up without thinking about cron at all.",
+    caseStudy: { href: "/case-studies/extractly-document-ai", label: "Extractly: Document AI case study" },
     wide: true,
   },
   {
     title: "IBM",
     meta: "IBM · 2019 – 2021",
     highlight: "~30% less content development time",
-    body: "Learning portals for IBM employees. Dense pedagogical requirements turned into navigable interfaces, built in React, Moodle, and WordPress with WCAG applied in the code. I built custom editor blocks so non-technical staff could update pages without a developer, cutting content development time by roughly 30%.",
+    body: "Learning portals for IBM employees. Dense course requirements turned into pages people could find their way through, built in React, Moodle, and WordPress with WCAG applied in the code. I built custom editor blocks so non-technical staff could update pages without a developer, cutting content development time by roughly 30%.",
   },
   {
     title: "Cinema booking",
     meta: "MobileGroup · 2017",
     highlight: "Three cinema chains, one coherent booking flow",
-    body: "Search, showtimes, seat selection, and payment for SM Cinema, Robinsons Movieworld, and Shang Cineplex. Three chains, three sets of business rules, three seat layouts, one experience that had to stay coherent across all of them.",
+    body: "Search, showtimes, seat selection, and payment for SM Cinema, Robinsons Movieworld, and Shang Cineplex. Each chain had its own business rules and seat layouts, and one booking flow had to work for all of them.",
   },
 ];
 
@@ -195,8 +195,7 @@ export default function AboutPage() {
           Where I&apos;ve worked
         </h2>
         <p className={`mt-150 text-body text-text-secondary ${PROSE}`}>
-          A quick tour of the teams I&apos;ve built things with, from early studios to enterprise, with room at the
-          end for whatever comes next.
+          The teams I&apos;ve built things with, from early studios to enterprise.
         </p>
         <CareerTimeline />
       </Section>
@@ -208,7 +207,7 @@ export default function AboutPage() {
             Tools I use
           </h2>
           <p className={`text-body-sm text-text-secondary ${PROSE}`}>
-            Design, AI, and build tools I use across the product lifecycle.
+            The design, AI and build tools I use.
           </p>
         </div>
         <h3 className="mb-150 mt-400 text-overline uppercase text-text-tertiary">Every day</h3>

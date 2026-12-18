@@ -13,7 +13,7 @@ import type { CaseStudy } from "@/types/project";
 export function WorkBand({ project }: { project: CaseStudy }) {
   const band = project.band;
   if (!band) return null;
-  const short = project.title.split(" —")[0];
+  const short = project.title.split(" —")[0].split(":")[0];
   const label = band.media === "phones" && band.images.length > 1 ? `${short.toLowerCase()} / before → after` : frameName(short, band.images[0].src);
 
   return (

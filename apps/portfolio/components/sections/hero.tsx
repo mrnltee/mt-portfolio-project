@@ -51,8 +51,8 @@ export function Hero() {
             I design complex software that&apos;s easy to use.
           </h1>
           <p className="max-w-measure text-body text-text-secondary sm:text-body-lg">
-            I work on enterprise and SaaS products — the research, the UX, and the design systems behind them. I like getting
-            into the messy details, and I work closely with engineers so the thing we ship matches the thing we designed.
+            I work on enterprise and SaaS products: the research, the UX and the design systems behind them. I work closely
+            with engineers, so what gets built matches what we designed.
           </p>
           <div className="mt-100 flex w-full flex-col gap-150 sm:w-auto sm:flex-row">
             <ButtonLink href="/case-studies">View my work</ButtonLink>

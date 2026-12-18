@@ -22,7 +22,7 @@ export default function Home() {
             <div>
               <p className="mb-150 text-overline uppercase text-text-link">Selected work</p>
               <h2 id="selected-work-heading" className="text-balance font-display text-h2 font-bold text-text-primary">
-                Three projects, from problem to shipped
+                Three projects, from problem to final design
               </h2>
             </div>
             <Link href="/case-studies" className="focus-ring inline-flex shrink-0 items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-50 hover:underline">
