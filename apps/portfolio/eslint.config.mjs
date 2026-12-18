@@ -58,6 +58,22 @@ export default defineConfig([
     rules: {
       "tailwindcss/no-custom-classname": "error",
       "mt/no-raw-arbitrary-value": "error",
+      // Motion timing in JS comes from @mt/tokens/motion too. 0 (off) stays allowed.
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Property[key.name=/^(duration|delay|visualDuration|stiffness|damping|mass|staggerChildren|delayChildren)$/] > Literal[raw=/^(?!0$)[0-9.]+$/]",
+          message: "Hardcoded motion value. Use motion.duration / motion.delay from @mt/tokens/motion (ms, divide by 1000 for Framer Motion).",
+        },
+        {
+          selector: "JSXAttribute[name.name=/^(duration|delayDuration|skipDelayDuration)$/] Literal[raw=/^(?!0$)[0-9.]+$/]",
+          message: "Hardcoded timing. Use motion.dwell / motion.delay from @mt/tokens/motion.",
+        },
+        {
+          selector: "CallExpression[callee.name=/^(setTimeout|setInterval)$/] > Literal.arguments:nth-child(2)[raw=/^(?!0$)[0-9]+$/]",
+          message: "Hardcoded wait. Use motion.dwell / motion.delay from @mt/tokens/motion.",
+        },
+      ],
     },
   },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),

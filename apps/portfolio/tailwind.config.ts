@@ -21,11 +21,12 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   // Tokens only. These keys REPLACE Tailwind's built-in scales, so p-6, w-64, max-w-2xl, text-sm,
-  // rounded-lg, shadow-md, border-2 or bg-black/50 no longer compile; the preset's `extend` adds the
-  // @mt token steps back (p-300, max-w-measure, text-body, rounded-card, border-strong…). What stays
-  // are keywords that are not design values: 0, auto, full, screen, fit/min/max and fractions
-  // (w-1/2), which width/height/inset define on their own. Durations and easing are untouched until
-  // the motion step. A missing value is a token proposal in packages/tokens/src, never a literal here.
+  // rounded-lg, shadow-md, border-2, bg-black/50, duration-200 or delay-500 no longer compile; the
+  // preset's `extend` adds the @mt token steps back (p-300, max-w-measure, text-body, rounded-card,
+  // border-strong, duration-quick, delay-linger…). A bare transition-* class gets the quick duration and
+  // standard easing tokens. What stays are keywords that are not design values: 0, auto, full, screen,
+  // fit/min/max, fractions (w-1/2) and ease-linear. A missing value is a token proposal in
+  // packages/tokens/src, never a literal here.
   theme: {
     // `px` is the default hairline token, so -mb-px / -ml-px overlaps match the border they overlap.
     spacing: ({ theme }) => ({ px: theme("borderWidth.default") }),
@@ -53,6 +54,15 @@ const config: Config = {
       ...Object.fromEntries(Object.entries(theme("spacing") ?? {}).filter(([k]) => /^\d+$/.test(k))),
     }),
     colors: { inherit: "inherit", current: "currentColor", transparent: "transparent" },
+    transitionDuration: { 0: "0s" },
+    transitionDelay: { 0: "0s" },
+    transitionTimingFunction: { linear: "linear" },
+    // Tailwind's keyframes, timed by the loop tokens instead of its own 1s / 2s.
+    animation: {
+      none: "none",
+      spin: "spin var(--mt-motion-loop-spin) linear infinite",
+      pulse: "pulse var(--mt-motion-loop-pulse) var(--mt-motion-easing-standard) infinite",
+    },
     extend: {
       fontFamily,
       // Tailwind's default aria variants omit `invalid`; enable it so

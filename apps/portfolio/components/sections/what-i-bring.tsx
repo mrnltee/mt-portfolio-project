@@ -12,7 +12,7 @@ export function WhatIBring({ headingId = "what-i-bring-heading", eyebrow = true 
       </h2>
       <ol className="mt-400 grid grid-cols-1 gap-300 md:grid-cols-3">
         {WHAT_I_BRING.map((item, i) => (
-          <RevealOnScroll as="li" key={item.title} delay={i * 0.06} className="h-full">
+          <RevealOnScroll as="li" key={item.title} order={i} className="h-full">
             <Card className="h-full">
               <CardBody className="flex h-full flex-col gap-150 p-350">
                 <span aria-hidden="true" className="font-mono text-caption text-text-link">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion as mtMotion } from "@mt/tokens/motion";
 import { Button } from "@/components/ui/button";
 
 export function CopyButton({ text }: { text: string }) {
@@ -14,7 +15,7 @@ export function CopyButton({ text }: { text: string }) {
       }
       await navigator.clipboard.writeText(text);
       setCopyState("copied");
-      setTimeout(() => setCopyState("idle"), 2000);
+      setTimeout(() => setCopyState("idle"), mtMotion.dwell.confirmation);
     } catch {
       setCopyState("error");
     }

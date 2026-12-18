@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
+import { motion as mtMotion } from "@mt/tokens/motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -55,7 +56,7 @@ export function CopyCodeButton({ text, label = "Copy code", className }: { text:
     } catch {
       setState("error");
     }
-    timer.current = setTimeout(() => setState("idle"), 2000);
+    timer.current = setTimeout(() => setState("idle"), mtMotion.dwell.confirmation);
   };
 
   return (

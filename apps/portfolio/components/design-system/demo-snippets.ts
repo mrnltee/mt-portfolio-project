@@ -460,7 +460,7 @@ import { MoreHorizontal } from "lucide-react";
 
 export default function Example() {
   return (
-    <TooltipProvider delayDuration={200}>
+    <TooltipProvider>
       <Tooltip content="More options">
         <IconButton aria-label="More options" variant="secondary">
           <MoreHorizontal className="size-icon-md" />

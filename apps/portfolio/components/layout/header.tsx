@@ -39,7 +39,8 @@ export function Header() {
   const highlightedHref = hoveredHref ?? activeItem?.href;
   const highlightTransition = prefersReducedMotion
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 520, damping: 38, mass: 0.72 };
+    : // Settles in the quick duration with no overshoot (critically damped), as the old hand-tuned spring did.
+      { type: "spring" as const, visualDuration: mtMotion.duration.quick / 1000, bounce: 0 };
 
   // Close the menu when the route changes (adjusting state during render, not in an effect).
   const [menuPath, setMenuPath] = useState(pathname);

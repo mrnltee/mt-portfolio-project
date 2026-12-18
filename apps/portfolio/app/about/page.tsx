@@ -143,7 +143,7 @@ export default function AboutPage() {
         </h2>
         <div className="mt-400 grid grid-cols-1 gap-300 md:grid-cols-2">
           {SELECTED_WORK.map((item, i) => (
-            <RevealOnScroll key={item.title} delay={i * 0.06} className={cn(item.wide && "md:col-span-2")}>
+            <RevealOnScroll key={item.title} order={i} className={cn(item.wide && "md:col-span-2")}>
               <Card className="h-full">
                 <CardBody className={cn("flex h-full flex-col", item.wide && "lg:grid lg:grid-cols-sidebar-wide-start lg:gap-500")}>
                   <div>

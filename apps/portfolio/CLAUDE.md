@@ -108,14 +108,22 @@ use a token class or `--mt-*` CSS variable.
 - **Blur and underline** — `backdrop-blur-chrome` (sticky bars), `-control` (buttons over artwork), `-dialog`;
   `underline-offset-25` / `-50` (space steps, 2/4px). The dialog overlay is `bg-overlay-scrim`.
 - **Tokens only (enforced)** — `tailwind.config.ts` replaces Tailwind's spacing, max-width, font-size, radius,
-  border-width, shadow, colour, blur, ring-width and underline-offset scales; the preset adds the token steps back.
+  border-width, shadow, colour, blur, ring-width, underline-offset, duration, delay, easing and animation scales;
+  the preset adds the token steps back.
   `npm run lint` then fails on any class that doesn't generate (`tailwindcss/no-custom-classname`) and on a bracket
   value holding a raw length, duration or colour (`mt/no-raw-arbitrary-value`, defined in `eslint.config.mjs`).
   A class kept in a plain string constant isn't linted, so prefer writing classes inside `className`/`cn()`.
-  Third-party classes go in the plugin `whitelist` (today only `material-symbols-outlined`). Durations are not
-  locked yet (motion step).
-- **Motion** — `duration-fast` / `-normal` / `-slow` and `ease-standard` / `-emphasized` for CSS;
-  Framer Motion reads raw values from `@mt/tokens/motion` (`motion.duration`, `motion.easing`).
+  Third-party classes go in the plugin `whitelist` (today only `material-symbols-outlined`). In JS, lint also fails on
+  a numeric `duration` / `delay` / spring value, a timing prop (`duration={4000}`, `delayDuration={200}`) or a
+  `setTimeout` wait; `0` (off) is allowed.
+- **Motion** — durations `duration-fast` (75ms) / `-quick` (150) / `-normal` (250) / `-slow` (400); easing
+  `ease-standard` / `-emphasized`; delays `delay-linger` (500, a hint staying after hover), `-tooltip`, `-stagger`,
+  `-debounce`. A bare `transition-*` class gets `quick` + `standard`. `animate-spin` / `animate-pulse` run on
+  `motion.loop`. JS reads raw milliseconds from `@mt/tokens/motion`: `motion.duration`, `motion.delay`,
+  `motion.dwell` (`confirmation` 2s for "Copied", `toast` 4s), `motion.loop`, `motion.easing`; divide by 1000 for
+  Framer Motion. Springs take `visualDuration` from a duration token with `bounce: 0` (the header highlight).
+  `TooltipProvider` defaults to the tooltip delay. The only literal left is the `0.01ms` in the reduced-motion rule
+  in `globals.css`, which keeps `transitionend` events firing.
 
 `/design-system` renders all of the above **live** from `@mt/tokens/metadata`, so it can't drift
 out of sync with the real system.

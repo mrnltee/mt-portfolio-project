@@ -257,7 +257,7 @@ export function ComponentLibrary() {
   const [date, setDate] = useState<Date>();
 
   return (
-    <TooltipProvider delayDuration={200}>
+    <TooltipProvider>
       <div className="space-y-800">
         {/* ---------------- BUTTONS & ACTIONS ---------------- */}
         <Category title="Buttons & actions">

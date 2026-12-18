@@ -22,7 +22,7 @@ export function Hero() {
   const rise = (delay: number) => ({
     initial: false,
     animate: { opacity: 1, y: 0 },
-    transition: { duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : delay, ease: mtMotion.easing.standard },
+    transition: { duration: reduceMotion ? 0 : mtMotion.duration.slow / 1000, delay: reduceMotion ? 0 : delay, ease: mtMotion.easing.standard },
   });
 
   return (

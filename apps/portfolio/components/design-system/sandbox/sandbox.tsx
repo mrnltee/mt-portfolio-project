@@ -5,6 +5,7 @@ import type { ComponentType, ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTheme } from "next-themes";
 import { overlays } from "@mt/tokens";
+import { motion as mtMotion } from "@mt/tokens/motion";
 import { Download, FileCode2, RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -88,7 +89,7 @@ export function Sandbox() {
           if (!cancelled) setFailure({ message: errorText(err), code });
         },
       );
-    }, 250);
+    }, mtMotion.delay.debounce);
     return () => {
       cancelled = true;
       clearTimeout(timer);

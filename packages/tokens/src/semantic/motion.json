@@ -6,11 +6,59 @@
       "fast": {
         "$value": "{duration.fast}"
       },
+      "quick": {
+        "$value": "{duration.quick}",
+        "$description": "Hover and state changes on controls; the default for any transition-* class without a duration."
+      },
       "normal": {
         "$value": "{duration.normal}"
       },
       "slow": {
         "$value": "{duration.slow}"
+      }
+    },
+    "delay": {
+      "$type": "duration",
+      "$description": "Waits before something starts. delay-* in Tailwind, motion.delay in JS.",
+      "linger": {
+        "$value": "{duration.linger}",
+        "$description": "A hover hint stays this long after the pointer leaves, so it doesn't flicker away."
+      },
+      "tooltip": {
+        "$value": "{duration.quick}",
+        "$description": "Hover intent before a tooltip opens."
+      },
+      "stagger": {
+        "$value": "{duration.fast}",
+        "$description": "Step between items revealed in sequence."
+      },
+      "debounce": {
+        "$value": "{duration.normal}",
+        "$description": "Pause in typing before live work runs again, such as the sandbox recompiling."
+      }
+    },
+    "dwell": {
+      "$type": "duration",
+      "$description": "How long a message stays on screen. JS only (motion.dwell).",
+      "confirmation": {
+        "$value": "{duration.hold}",
+        "$description": "A confirmation such as Copied, before it resets."
+      },
+      "toast": {
+        "$value": "{duration.hold-long}",
+        "$description": "A toast, before it dismisses itself."
+      }
+    },
+    "loop": {
+      "$type": "duration",
+      "$description": "One cycle of a repeating animation: animate-spin / animate-pulse.",
+      "spin": {
+        "$value": "{duration.cycle}",
+        "$description": "One turn of the spinner."
+      },
+      "pulse": {
+        "$value": "{duration.hold}",
+        "$description": "One breath of the skeleton placeholder."
       }
     },
     "easing": {

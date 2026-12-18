@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 import type { ReactNode } from "react";
 import * as ToastPrimitive from "@radix-ui/react-toast";
 import { X } from "lucide-react";
+import { motion as mtMotion } from "@mt/tokens/motion";
 import { cn } from "@/lib/utils";
 
 type ToastItem = { id: number; title?: string; description?: string; variant?: "default" | "success" | "error" };
@@ -33,7 +34,7 @@ export function Toaster({ children }: { children: ReactNode }) {
 
   return (
     <ToastContext.Provider value={value}>
-      <ToastPrimitive.Provider swipeDirection="right" duration={4000}>
+      <ToastPrimitive.Provider swipeDirection="right" duration={mtMotion.dwell.toast}>
         {children}
         {toasts.map((t) => (
           <ToastPrimitive.Root
