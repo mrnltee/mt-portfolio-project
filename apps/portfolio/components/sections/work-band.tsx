@@ -17,9 +17,9 @@ export function WorkBand({ project }: { project: CaseStudy }) {
   const label = band.media === "phones" && band.images.length > 1 ? `${short.toLowerCase()} / before → after` : frameName(short, band.images[0].src);
 
   return (
-    <article className="group relative grid overflow-hidden rounded-card border border-border-default bg-background-surface shadow-raised transition-shadow duration-normal hover:border-border-strong hover:shadow-overlay lg:min-h-[30rem] lg:grid-cols-[30rem_minmax(0,1fr)]">
-      <div className="order-2 flex flex-col justify-center gap-4 p-6 sm:p-10 lg:order-1 lg:p-12">
-        <div className="flex flex-wrap gap-2">
+    <article className="group relative grid overflow-hidden rounded-card border border-border-default bg-background-surface shadow-raised transition-shadow duration-normal hover:border-border-strong hover:shadow-overlay lg:min-h-panel-xl lg:grid-cols-media-start">
+      <div className="order-2 flex flex-col justify-center gap-200 p-300 sm:p-500 lg:order-1 lg:p-600">
+        <div className="flex flex-wrap gap-100">
           <Tag variant="accent">{project.category}</Tag>
           <Tag>{project.timeframe}</Tag>
         </div>
@@ -29,33 +29,33 @@ export function WorkBand({ project }: { project: CaseStudy }) {
           </Link>
         </h3>
         <p className="text-body text-text-secondary">{project.summary}</p>
-        <dl className="mt-1 space-y-3 border-t border-border-subtle pt-4">
+        <dl className="mt-50 space-y-150 border-t border-border-subtle pt-200">
           <div>
             <dt className="text-caption text-text-tertiary">My role</dt>
-            <dd className="mt-0.5 text-body-sm text-text-primary">{project.role}</dd>
+            <dd className="mt-25 text-body-sm text-text-primary">{project.role}</dd>
           </div>
           <div>
             <dt className="text-caption text-text-tertiary">{band.highlight.label}</dt>
-            <dd className="mt-0.5 text-body-sm text-text-primary">{band.highlight.value}</dd>
+            <dd className="mt-25 text-body-sm text-text-primary">{band.highlight.value}</dd>
           </div>
         </dl>
-        <span aria-hidden="true" className="mt-1 inline-flex items-center gap-1.5 font-display text-body-sm font-semibold text-text-link group-hover:underline">
+        <span aria-hidden="true" className="mt-50 inline-flex items-center gap-75 font-display text-body-sm font-semibold text-text-link group-hover:underline">
           Read the case study
-          <ArrowRight className="h-icon-sm w-icon-sm transition-transform duration-normal group-hover:translate-x-0.5" />
+          <ArrowRight className="h-icon-sm w-icon-sm transition-transform duration-normal group-hover:translate-x-25" />
         </span>
       </div>
 
-      <MediaPanel tint={project.tint} label={<FrameLabel>{label}</FrameLabel>} className="order-1 min-h-[15rem] gap-4 px-6 pb-8 pt-14 sm:gap-8 lg:order-2 lg:p-10 lg:pt-14">
+      <MediaPanel tint={project.tint} label={<FrameLabel>{label}</FrameLabel>} className="order-1 min-h-panel-md gap-200 px-300 pb-400 pt-700 sm:gap-400 lg:order-2 lg:p-500 lg:pt-700">
         {band.media === "phones" &&
           band.images.map((img, i) => (
-            <figure key={img.src} className="flex flex-col items-center gap-3">
-              <PhoneShot shot={img} className={i === band.images.length - 1 ? "w-28 sm:w-44" : "w-24 sm:w-36"} sizes="180px" />
+            <figure key={img.src} className="flex flex-col items-center gap-150">
+              <PhoneShot shot={img} className={i === band.images.length - 1 ? "w-phone-xs sm:w-phone-lg" : "w-phone-2xs sm:w-phone-sm"} sizes="180px" />
               {img.tag && <Tag>{img.tag}</Tag>}
             </figure>
           ))}
-        {band.media === "browser" && <BrowserShot shot={band.images[0]} className="w-full max-w-xl" />}
+        {band.media === "browser" && <BrowserShot shot={band.images[0]} className="w-full max-w-measure-narrow" />}
         {band.media === "image" && (
-          <BrowserShot shot={band.images[0]} aspect="aspect-[16/9]" className="w-full max-w-xl" />
+          <BrowserShot shot={band.images[0]} aspect="aspect-[16/9]" className="w-full max-w-measure-narrow" />
         )}
       </MediaPanel>
     </article>

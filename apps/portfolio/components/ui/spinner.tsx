@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function Spinner({ className, label = "Loading" }: { className?: string; label?: string }) {
   return (
     <span role="status" aria-live="polite" className="inline-flex">
-      <Loader2 aria-hidden="true" className={cn("h-5 w-5 animate-spin text-action-primary", className)} />
+      <Loader2 aria-hidden="true" className={cn("size-icon-md animate-spin text-action-primary", className)} />
       <span className="sr-only">{label}</span>
     </span>
   );

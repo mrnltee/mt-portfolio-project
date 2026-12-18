@@ -6,20 +6,20 @@ import { sourceHref, UTILS_SOURCE_HREF } from "./downloads";
 export function SourceLinks({ modules, className }: { modules: string[]; className?: string }) {
   if (!modules.length) return null;
   const link =
-    "focus-ring inline-flex items-center gap-1.5 rounded-control border border-border-default bg-background-surface px-2.5 py-1 font-mono text-caption text-text-primary transition-colors duration-fast hover:bg-background-surface-subtle";
+    "focus-ring inline-flex items-center gap-75 rounded-control border border-border-default bg-background-surface px-125 py-50 font-mono text-caption text-text-primary transition-colors duration-fast hover:bg-background-surface-subtle";
   return (
-    <ul aria-label="Download component source" className={cn("flex flex-wrap gap-2", className)}>
+    <ul aria-label="Download component source" className={cn("flex flex-wrap gap-100", className)}>
       {modules.map((m) => (
         <li key={m}>
           <a href={sourceHref(m)} download={`${m}.tsx`} className={link}>
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <Download className="h-175 w-175" aria-hidden="true" />
             {m}.tsx
           </a>
         </li>
       ))}
       <li>
         <a href={UTILS_SOURCE_HREF} download="utils.ts" className={link}>
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+          <Download className="h-175 w-175" aria-hidden="true" />
           utils.ts
         </a>
       </li>

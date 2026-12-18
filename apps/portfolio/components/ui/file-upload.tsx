@@ -43,11 +43,11 @@ export function FileUpload({
           handle(e.dataTransfer.files);
         }}
         className={cn(
-          "focus-ring flex w-full flex-col items-center gap-2 rounded-card border-2 border-dashed px-6 py-8 text-center transition-colors",
+          "focus-ring flex w-full flex-col items-center gap-100 rounded-card border-strong border-dashed px-300 py-400 text-center transition-colors",
           dragging ? "border-action-primary bg-action-accent-subtle" : "border-border-default hover:border-border-strong",
         )}
       >
-        <UploadCloud className="h-6 w-6 text-text-tertiary" />
+        <UploadCloud className="size-icon-lg text-text-tertiary" />
         <span className="text-body-sm text-text-secondary">
           <span className="font-medium text-action-primary">Click to upload</span> or drag and drop
         </span>
@@ -65,7 +65,7 @@ export function FileUpload({
         onChange={(e) => handle(e.target.files)}
       />
       {names.length > 0 && (
-        <ul className="mt-2 text-caption text-text-secondary">
+        <ul className="mt-100 text-caption text-text-secondary">
           {names.map((n) => (
             <li key={n}>{n}</li>
           ))}

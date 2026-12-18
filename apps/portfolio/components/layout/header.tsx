@@ -20,7 +20,7 @@ const NAV_ITEMS = [
 ];
 
 const iconButton =
-  "focus-ring inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-pill border border-border-default bg-background-surface text-text-primary transition-colors duration-normal hover:bg-background-surface-subtle";
+  "focus-ring inline-flex h-500 w-500 shrink-0 items-center justify-center rounded-pill border border-border-default bg-background-surface text-text-primary transition-colors duration-normal hover:bg-background-surface-subtle";
 
 /**
  * Site header. It has its own surface (it is sticky, so without one the name would sit on
@@ -39,7 +39,8 @@ export function Header() {
   const highlightedHref = hoveredHref ?? activeItem?.href;
   const highlightTransition = prefersReducedMotion
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 520, damping: 38, mass: 0.72 };
+    : // Settles in the quick duration with no overshoot (critically damped), as the old hand-tuned spring did.
+      { type: "spring" as const, visualDuration: mtMotion.duration.quick / 1000, bounce: 0 };
 
   // Close the menu when the route changes (adjusting state during render, not in an effect).
   const [menuPath, setMenuPath] = useState(pathname);
@@ -62,8 +63,8 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-background-canvas/90 backdrop-blur-xl">
-      <Container className="flex h-16 items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 border-b border-border-subtle bg-background-canvas/90 backdrop-blur-chrome">
+      <Container className="flex h-800 items-center justify-between gap-150">
         <Link href="/" className="focus-ring shrink-0 rounded-field font-display text-h4 font-bold text-text-primary">
           Mernel Tusoy
         </Link>
@@ -75,7 +76,7 @@ export function Header() {
             const nextTarget = event.relatedTarget;
             if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) setHoveredHref(null);
           }}
-          className="hidden items-center gap-0.5 rounded-pill border border-border-default bg-background-surface p-1 md:flex"
+          className="hidden items-center gap-25 rounded-pill border border-border-default bg-background-surface p-50 md:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isHighlighted = highlightedHref === item.href;
@@ -86,7 +87,7 @@ export function Header() {
                 onMouseEnter={() => setHoveredHref(item.href)}
                 onFocus={() => setHoveredHref(item.href)}
                 className={cn(
-                  "relative isolate whitespace-nowrap rounded-pill px-3.5 py-2 text-label text-text-secondary transition-colors duration-normal motion-reduce:transition-none",
+                  "relative isolate whitespace-nowrap rounded-pill px-175 py-100 text-label text-text-secondary transition-colors duration-normal motion-reduce:transition-none",
                   isHighlighted && "text-action-on-accent-subtle hover:text-action-on-accent-subtle",
                   "aria-[current=page]:text-action-on-accent-subtle",
                 )}
@@ -105,7 +106,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-100">
           <a href={CV_URL} download aria-label="Download CV (PDF)" title="Download CV" className={cn(iconButton, "hidden sm:inline-flex")}>
             <Download className="h-icon-md w-icon-md" aria-hidden="true" />
           </a>
@@ -138,18 +139,18 @@ export function Header() {
             className="overflow-hidden border-t border-border-subtle md:hidden"
           >
             <nav aria-label="Primary (mobile)">
-              <Container className="flex flex-col gap-1 py-4">
+              <Container className="flex flex-col gap-50 py-200">
                 {NAV_ITEMS.map((item) => (
                   <NavLink
                     key={item.href}
                     href={item.href}
-                    className="rounded-pill px-3 py-2.5 text-body text-text-primary aria-[current=page]:bg-action-accent-subtle aria-[current=page]:text-action-on-accent-subtle"
+                    className="rounded-pill px-150 py-125 text-body text-text-primary aria-[current=page]:bg-action-accent-subtle aria-[current=page]:text-action-on-accent-subtle"
                   >
                     {item.label}
                   </NavLink>
                 ))}
-                <div className="mt-2 flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
-                  <a href={CV_URL} download className="focus-ring inline-flex items-center gap-2 rounded-field px-3 py-2 text-body-sm font-medium text-text-primary">
+                <div className="mt-100 flex items-center justify-between gap-150 border-t border-border-subtle pt-200">
+                  <a href={CV_URL} download className="focus-ring inline-flex items-center gap-100 rounded-field px-150 py-100 text-body-sm font-medium text-text-primary">
                     <Download className="h-icon-sm w-icon-sm" aria-hidden="true" />
                     Download CV
                   </a>

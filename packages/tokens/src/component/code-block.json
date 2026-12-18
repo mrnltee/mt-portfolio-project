@@ -1,0 +1,12 @@
+{
+  "$description": "Code block and code panel tokens.",
+  "code-block": {
+    "$type": "dimension",
+    "max-height": {
+      "$value": "{layout.height.code}"
+    },
+    "max-height-tall": {
+      "$value": "{layout.height.code-tall}"
+    }
+  }
+}

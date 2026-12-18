@@ -87,7 +87,7 @@ export function ImagePlaceholder({
           alt={label}
           sizes={sizes}
           priority={priority}
-          className={fit === "contain" ? "object-contain object-center p-4" : "object-cover object-top"}
+          className={fit === "contain" ? "object-contain object-center p-200" : "object-cover object-top"}
         />
       </div>
     );
@@ -98,13 +98,13 @@ export function ImagePlaceholder({
       role="img"
       aria-label={`Placeholder image: ${label}`}
       className={cn(
-        "flex items-center justify-center rounded-card border-2 border-dashed border-border-strong bg-gradient-to-br p-6 text-center",
+        "flex items-center justify-center rounded-card border-strong border-dashed border-border-strong bg-gradient-to-br p-300 text-center",
         ASPECT[aspect],
         TONE[tone],
         className
       )}
     >
-      <div className="flex flex-col items-center gap-2">
+      <div className="flex flex-col items-center gap-100">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-text-tertiary" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2" />
           <circle cx="8.5" cy="8.5" r="1.5" />

@@ -29,9 +29,9 @@ export function PrototypeEmbed({ platforms, flows = [], title, tint }: { platfor
 
   return (
     <figure>
-      <MediaPanel tint={tint} className="flex-col gap-6 rounded-card px-6 py-10 sm:py-14">
+      <MediaPanel tint={tint} className="flex-col gap-300 rounded-card px-300 py-500 sm:py-700">
         {(platforms.length > 1 || flows.length > 1) && (
-          <div className="relative z-10 flex max-w-full flex-wrap items-center justify-center gap-3">
+          <div className="relative z-10 flex max-w-full flex-wrap items-center justify-center gap-150">
             {platforms.length > 1 && (
               <SegmentedControl
                 aria-label="Prototype platform"
@@ -51,7 +51,7 @@ export function PrototypeEmbed({ platforms, flows = [], title, tint }: { platfor
             )}
           </div>
         )}
-        <div className={cn("w-72 sm:w-80", phoneFrame(current.platform))}>
+        <div className={cn("w-prototype sm:w-prototype-wide", phoneFrame(current.platform))}>
         <div className={PHONE_BEZEL}>
           {loaded ? (
             <iframe key={link.embedUrl} src={link.embedUrl} title={`${title} (${LABEL[current.platform]}${flow ? `, ${flow.label}` : ""})`} className={screen} allow="fullscreen" />
@@ -69,10 +69,10 @@ export function PrototypeEmbed({ platforms, flows = [], title, tint }: { platfor
         </div>
         </div>
       </MediaPanel>
-      <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <figcaption className="mt-100 flex flex-wrap items-baseline justify-between gap-x-300 gap-y-50">
         <span className="text-caption text-text-tertiary">Tap the dock, tiles, menu items and back buttons. Loads Figma, which may set cookies.</span>
         {link.url && (
-          <a href={link.url} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-1.5 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-4 hover:underline">
+          <a href={link.url} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-50 hover:underline">
             Open {LABEL[current.platform]} full screen <ArrowUpRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>

@@ -42,20 +42,20 @@ export function FigmaPageZoom({
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-pill border border-border-default bg-background-surface/90 px-2.5 py-1 text-caption text-text-primary shadow-raised backdrop-blur"
+            className="absolute bottom-150 right-150 inline-flex items-center gap-75 rounded-pill border border-border-default bg-background-surface/90 px-125 py-50 text-caption text-text-primary shadow-raised backdrop-blur-control"
           >
-            <Maximize2 className="h-3.5 w-3.5" />
+            <Maximize2 className="h-175 w-175" />
             Open page
           </span>
         </button>
       </DialogTrigger>
       {/* The page scrolls in its own area, so the title row and the close button stay in view. */}
-      <DialogContent className="flex max-w-5xl flex-col overflow-hidden p-0 sm:p-0">
-        <DialogTitle className="shrink-0 border-b border-border-default px-5 py-3.5 pr-14 text-body-sm font-medium text-text-primary">
+      <DialogContent className="flex max-w-container-narrow flex-col overflow-hidden p-0 sm:p-0">
+        <DialogTitle className="shrink-0 border-b border-border-default px-250 py-175 pr-700 text-body-sm font-medium text-text-primary">
           {title}
         </DialogTitle>
         {/* Shown at the page's own width (never upscaled), so the text stays readable; the dialog scrolls. */}
-        <div className="min-h-0 flex-1 overflow-y-auto bg-background-surface-subtle p-4 sm:p-6">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-background-surface-subtle p-200 sm:p-300">
           <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 1024px) 100vw, 1000px" className="mx-auto h-auto w-full" style={{ maxWidth: width }} />
         </div>
       </DialogContent>

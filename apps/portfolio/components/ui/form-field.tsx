@@ -45,13 +45,13 @@ export function FormField({
         )}
       </Label>
       {hint && !error && (
-        <p id={hintId} className="mb-1.5 text-caption text-text-secondary">
+        <p id={hintId} className="mb-75 text-caption text-text-secondary">
           {hint}
         </p>
       )}
       {children({ id, "aria-invalid": error ? true : undefined, "aria-describedby": describedBy })}
       {error && (
-        <p id={errorId} className="mt-1.5 text-caption text-feedback-error">
+        <p id={errorId} className="mt-75 text-caption text-feedback-error">
           {error}
         </p>
       )}

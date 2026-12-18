@@ -33,16 +33,16 @@ export function DatePicker({
         <button
           type="button"
           className={cn(
-            "focus-ring inline-flex h-control-md items-center gap-2 rounded-field border border-border-default bg-background-surface px-3.5 text-body transition-colors hover:border-border-strong",
+            "focus-ring inline-flex h-control-md items-center gap-100 rounded-field border border-border-default bg-background-surface px-175 text-body transition-colors hover:border-border-strong",
             value ? "text-text-primary" : "text-text-tertiary",
             className,
           )}
         >
-          <CalendarDays className="h-4 w-4 text-text-tertiary" />
+          <CalendarDays className="size-icon-sm text-text-tertiary" />
           {value ? value.toLocaleDateString() : placeholder}
         </button>
       </PopoverTrigger>
-      <PopoverContent className="p-3 text-body-sm text-text-primary" style={rdpTheme}>
+      <PopoverContent className="p-150 text-body-sm text-text-primary" style={rdpTheme}>
         <DayPicker
           mode="single"
           selected={value}

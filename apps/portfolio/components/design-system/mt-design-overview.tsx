@@ -126,35 +126,35 @@ const SECTIONS = [
   { id: "mt-figma", label: "Figma library" },
 ];
 
-const sectionClass = "scroll-mt-32 border-t border-border-default py-12 sm:py-16";
+const sectionClass = "scroll-mt-1600 border-t border-border-default py-600 sm:py-800";
 
 export function MtDesignOverview() {
   return (
-    <Container className="py-12 sm:py-16">
-      <div className="grid gap-10 border-b border-border-default pb-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-        <div className="max-w-3xl">
+    <Container className="py-600 sm:py-800">
+      <div className="grid gap-500 border-b border-border-default pb-600 lg:grid-cols-inspector-end lg:items-start">
+        <div className="max-w-measure-wide">
           <p className="text-body-sm font-medium text-action-primary">MT Design · version 0.6.0</p>
-          <h2 className="mt-3 max-w-2xl font-display text-h1 font-bold text-text-primary">
+          <h2 className="mt-150 max-w-measure font-display text-h1 font-bold text-text-primary">
             A parent system for product teams, not a finished product skin.
           </h2>
-          <p className="mt-5 max-w-2xl text-body-lg text-text-secondary">
+          <p className="mt-250 max-w-measure text-body-lg text-text-secondary">
             MT Design is a brand-neutral, inheritable design system for web, desktop, and mobile products. It gives
             each product shared foundations, a tokenised theme model, contribution rules, and a compact set of
             components without erasing product-specific decisions.
           </p>
-          <ButtonLink href={FIGMA_URL} target="_blank" rel="noreferrer" className="mt-7" size="md">
+          <ButtonLink href={FIGMA_URL} target="_blank" rel="noreferrer" className="mt-350" size="md">
             Open MT Design in Figma
-            <ArrowUpRight aria-hidden="true" className="size-4" />
+            <ArrowUpRight aria-hidden="true" className="size-icon-sm" />
           </ButtonLink>
         </div>
 
-        <aside aria-labelledby="mt-facts" className="rounded-card border border-border-default bg-background-surface p-5 shadow-surface">
+        <aside aria-labelledby="mt-facts" className="rounded-card border border-border-default bg-background-surface p-250 shadow-surface">
           <h3 id="mt-facts" className="text-caption font-semibold uppercase tracking-wide text-text-tertiary">
             At a glance
           </h3>
-          <dl className="mt-3 divide-y divide-border-default">
+          <dl className="mt-150 divide-y divide-border-default">
             {FACTS.map((f) => (
-              <div key={f.label} className="flex items-baseline justify-between gap-4 py-2.5">
+              <div key={f.label} className="flex items-baseline justify-between gap-200 py-125">
                 <dt className="text-body-sm text-text-secondary">{f.label}</dt>
                 <dd className="text-right text-body-sm font-medium text-text-primary">{f.value}</dd>
               </div>
@@ -163,74 +163,74 @@ export function MtDesignOverview() {
         </aside>
       </div>
 
-      <nav aria-label="MT Design sections" className="flex flex-wrap gap-2 pt-6">
+      <nav aria-label="MT Design sections" className="flex flex-wrap gap-100 pt-300">
         {SECTIONS.map((sec) => (
           <a
             key={sec.id}
             href={`#${sec.id}`}
-            className="focus-ring rounded-pill border border-border-default bg-background-surface px-3.5 py-1.5 text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:border-border-strong hover:text-text-primary"
+            className="focus-ring rounded-pill border border-border-default bg-background-surface px-175 py-75 text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:border-border-strong hover:text-text-primary"
           >
             {sec.label}
           </a>
         ))}
       </nav>
 
-      <section id="mt-theme-model" aria-labelledby="mt-theme-model-heading" className="scroll-mt-32 py-12 sm:py-16">
-        <div className="max-w-2xl">
+      <section id="mt-theme-model" aria-labelledby="mt-theme-model-heading" className="scroll-mt-1600 py-600 sm:py-800">
+        <div className="max-w-measure">
           <h3 id="mt-theme-model-heading" className="font-display text-h2 font-bold text-text-primary">
             One system, many products
           </h3>
-          <p className="mt-3 text-body text-text-secondary">
+          <p className="mt-150 text-body text-text-secondary">
             The same components, dressed by a different brand, theme or accent. Switch them below: this is live
-            output from <code className="rounded bg-background-surface-subtle px-1.5 py-0.5 text-caption text-text-primary">@mt/tokens</code>,
+            output from <code className="rounded-inline bg-background-surface-subtle px-75 py-25 text-caption text-text-primary">@mt/tokens</code>,
             not a mock-up.
           </p>
         </div>
-        <div className="mt-8">
+        <div className="mt-400">
           <MtThemeExplorer rows={BRAND_ROWS} />
         </div>
       </section>
 
       <section id="mt-pipeline" aria-labelledby="mt-pipeline-heading" className={sectionClass}>
-        <div className="max-w-2xl">
+        <div className="max-w-measure">
           <h3 id="mt-pipeline-heading" className="font-display text-h2 font-bold text-text-primary">
             One source, every target
           </h3>
-          <p className="mt-3 text-body text-text-secondary">
+          <p className="mt-150 text-body text-text-secondary">
             Design values live in one place. Code and Figma are both generated from it, so neither drifts.
           </p>
         </div>
-        <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-400 grid gap-200 md:grid-cols-2 lg:grid-cols-4">
           {PIPELINE.map(({ icon: Icon, title, detail }, i) => (
-            <li key={title} className="relative rounded-card border border-border-default bg-background-surface p-5 shadow-surface">
+            <li key={title} className="relative rounded-card border border-border-default bg-background-surface p-250 shadow-surface">
               <div className="flex items-center justify-between">
-                <span className="grid h-9 w-9 place-items-center rounded-control bg-action-accent-subtle text-action-on-accent-subtle">
-                  <Icon aria-hidden="true" className="h-4 w-4" />
+                <span className="grid h-450 w-450 place-items-center rounded-control bg-action-accent-subtle text-action-on-accent-subtle">
+                  <Icon aria-hidden="true" className="size-icon-sm" />
                 </span>
                 <span className="text-caption text-text-tertiary">{String(i + 1).padStart(2, "0")}</span>
               </div>
-              <h4 className="mt-4 font-display text-h4 font-semibold text-text-primary">{title}</h4>
-              <p className="mt-1.5 text-body-sm text-text-secondary">{detail}</p>
+              <h4 className="mt-200 font-display text-h4 font-semibold text-text-primary">{title}</h4>
+              <p className="mt-75 text-body-sm text-text-secondary">{detail}</p>
               {i < PIPELINE.length - 1 && (
                 <ArrowRight
                   aria-hidden="true"
-                  className="absolute -right-3.5 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 rounded-pill border border-border-default bg-background-canvas p-1.5 text-text-tertiary lg:block"
+                  className="absolute -right-175 top-1/2 z-10 hidden h-350 w-350 -translate-y-1/2 rounded-pill border border-border-default bg-background-canvas p-75 text-text-tertiary lg:block"
                 />
               )}
             </li>
           ))}
         </ol>
-        <div className="mt-4 flex flex-col gap-3 rounded-card border border-border-default bg-background-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="mt-200 flex flex-col gap-150 rounded-card border border-border-default bg-background-surface p-200 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-100">
             <span className="text-body-sm font-medium text-text-primary">Outputs</span>
             {OUTPUTS.map((o) => (
-              <span key={o} className="rounded-pill bg-background-surface-subtle px-2.5 py-1 font-mono text-caption text-text-secondary">
+              <span key={o} className="rounded-pill bg-background-surface-subtle px-125 py-50 font-mono text-caption text-text-secondary">
                 {o}
               </span>
             ))}
           </div>
-          <p className="flex items-start gap-2 text-body-sm text-text-secondary sm:max-w-md">
-            <ShieldCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-feedback-success" />
+          <p className="flex items-start gap-100 text-body-sm text-text-secondary sm:max-w-docs-panel-md">
+            <ShieldCheck aria-hidden="true" className="mt-25 size-icon-sm shrink-0 text-feedback-success" />
             Every build is checked: structure, references, tier rules, theme symmetry, and WCAG AA contrast for all
             36 accent variants.
           </p>
@@ -238,47 +238,47 @@ export function MtDesignOverview() {
       </section>
 
       <section id="mt-coverage" aria-labelledby="mt-design-coverage" className={sectionClass}>
-        <div className="max-w-2xl">
+        <div className="max-w-measure">
           <h3 id="mt-design-coverage" className="font-display text-h2 font-bold text-text-primary">
             What the system covers
           </h3>
-          <p className="mt-3 text-body text-text-secondary">
+          <p className="mt-150 text-body text-text-secondary">
             The Figma library is organised as a working product-design toolkit, from decisions and variables through
             reusable screen structures.
           </p>
         </div>
-        <div className="mt-8 grid gap-px overflow-hidden rounded-card border border-border-default bg-border-default sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-400 grid gap-px overflow-hidden rounded-card border border-border-default bg-border-default sm:grid-cols-2 lg:grid-cols-4">
           {coverage.map(({ icon: Icon, title, detail }) => (
-            <article key={title} className="bg-background-surface p-6">
-              <Icon aria-hidden="true" className="size-5 text-action-primary" strokeWidth={1.75} />
-              <h4 className="mt-5 font-display text-h4 font-semibold text-text-primary">{title}</h4>
-              <p className="mt-2 text-body-sm text-text-secondary">{detail}</p>
+            <article key={title} className="bg-background-surface p-300">
+              <Icon aria-hidden="true" className="size-250 text-action-primary" strokeWidth={1.75} />
+              <h4 className="mt-250 font-display text-h4 font-semibold text-text-primary">{title}</h4>
+              <p className="mt-100 text-body-sm text-text-secondary">{detail}</p>
             </article>
           ))}
         </div>
       </section>
 
       <section id="mt-principles" aria-labelledby="mt-design-principles" className={sectionClass}>
-        <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <div className="grid gap-400 lg:grid-cols-heading-start">
           <div>
             <h3 id="mt-design-principles" className="font-display text-h2 font-bold text-text-primary">
               The decisions behind it
             </h3>
-            <p className="mt-3 text-body text-text-secondary">
+            <p className="mt-150 text-body text-text-secondary">
               Four constraints keep the system useful as it grows.
             </p>
           </div>
-          <ol className="grid gap-6 sm:grid-cols-2">
+          <ol className="grid gap-300 sm:grid-cols-2">
             {[
               ["Calm by default", "Neutral surfaces carry the interface. Colour appears when it communicates action, selection, or feedback."],
               ["Hierarchy through craft", "Weight, spacing, contrast, and alignment establish order before decoration does."],
               ["Every state is designed", "Components are incomplete until hover, focus, disabled, loading, empty, and error states are resolved."],
               ["Dense without becoming cramped", "Compact layouts still preserve touch targets, keyboard access, and readable content."],
             ].map(([title, detail], index) => (
-              <li key={title} className="border-t border-border-strong pt-4">
+              <li key={title} className="border-t border-border-strong pt-200">
                 <span className="text-caption text-text-tertiary">{String(index + 1).padStart(2, "0")}</span>
-                <h4 className="mt-2 font-display text-h4 font-semibold text-text-primary">{title}</h4>
-                <p className="mt-2 text-body-sm text-text-secondary">{detail}</p>
+                <h4 className="mt-100 font-display text-h4 font-semibold text-text-primary">{title}</h4>
+                <p className="mt-100 text-body-sm text-text-secondary">{detail}</p>
               </li>
             ))}
           </ol>
@@ -286,15 +286,15 @@ export function MtDesignOverview() {
       </section>
 
       <section id="mt-figma" aria-labelledby="mt-design-previews" className={sectionClass}>
-        <div className="max-w-2xl">
+        <div className="max-w-measure">
           <h3 id="mt-design-previews" className="font-display text-h2 font-bold text-text-primary">
             Inside the Figma library
           </h3>
-          <p className="mt-3 text-body text-text-secondary">
+          <p className="mt-150 text-body text-text-secondary">
             Selected pages from the current source document. The Figma file remains the editable source of truth.
           </p>
         </div>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-400 grid gap-300 sm:grid-cols-2 lg:grid-cols-3">
           {previews.map((preview) => (
             <li
               key={preview.title}
@@ -310,18 +310,18 @@ export function MtDesignOverview() {
                 title={preview.title}
                 width={preview.width}
                 height={preview.height}
-                className="h-72 border-b border-border-default bg-background-surface-subtle"
+                className="h-docs-figure border-b border-border-default bg-background-surface-subtle"
               />
-              <div className="p-5">
+              <div className="p-250">
                 <h4 className="font-display text-h4 font-semibold text-text-primary">{preview.title}</h4>
-                <p className="mt-2 text-body-sm text-text-secondary">{preview.description}</p>
+                <p className="mt-100 text-body-sm text-text-secondary">{preview.description}</p>
               </div>
             </li>
           ))}
         </ul>
-        <ButtonLink href={FIGMA_URL} target="_blank" rel="noreferrer" variant="secondary" size="sm" className="mt-8">
+        <ButtonLink href={FIGMA_URL} target="_blank" rel="noreferrer" variant="secondary" size="sm" className="mt-400">
           Open the full library in Figma
-          <ArrowUpRight aria-hidden="true" className="size-4" />
+          <ArrowUpRight aria-hidden="true" className="size-icon-sm" />
         </ButtonLink>
       </section>
     </Container>

@@ -59,9 +59,9 @@ export function BrowserShot({ shot, className, zoomable = false, aspect = "aspec
   const body = cn("relative w-full overflow-hidden", aspect);
   return (
     <div className={cn("overflow-hidden rounded-field border border-border-default bg-background-surface shadow-overlay", className)}>
-      <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-border-subtle bg-background-surface-subtle px-3 py-2.5">
+      <div aria-hidden="true" className="flex items-center gap-75 border-b border-border-subtle bg-background-surface-subtle px-150 py-125">
         {[0, 1, 2].map((i) => (
-          <span key={i} className="h-2 w-2 rounded-pill bg-border-strong" />
+          <span key={i} className="h-100 w-100 rounded-pill bg-border-strong" />
         ))}
       </div>
       {zoomable ? (
@@ -81,7 +81,7 @@ export function MediaPanel({ tint = "neutral", label, className, children }: { t
     <div className={cn("relative flex items-center justify-center overflow-hidden", TINT[tint], className)}>
       {/* Inside an ImageModeScope the label leaves room for the theme switch on the right (and truncates). */}
       {label ? (
-        <div className="absolute left-4 top-4 z-10 flex max-w-[calc(100%-2rem)] group-data-[image-mode]/image-mode:max-w-[calc(100%-9.5rem)]">
+        <div className="absolute left-200 top-200 z-10 flex max-w-[calc(100%-theme(spacing.400))] group-data-[image-mode]/image-mode:max-w-[calc(100%-var(--mt-layout-offset-image-mode-toggle))]">
           {label}
         </div>
       ) : null}

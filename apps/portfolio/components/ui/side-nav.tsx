@@ -15,7 +15,7 @@ export interface SideNavItem {
 export function SideNav({ items, className }: { items: SideNavItem[]; className?: string }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Sidebar" className={cn("flex w-56 flex-col gap-1", className)}>
+    <nav aria-label="Sidebar" className={cn("flex w-side-nav flex-col gap-50", className)}>
       {items.map((item) => {
         const active = pathname === item.href;
         return (
@@ -24,13 +24,13 @@ export function SideNav({ items, className }: { items: SideNavItem[]; className?
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "focus-ring flex items-center gap-2.5 rounded-field px-3 py-2 text-body-sm font-medium transition-colors",
+              "focus-ring flex items-center gap-125 rounded-field px-150 py-100 text-body-sm font-medium transition-colors",
               active
                 ? "bg-action-accent-subtle text-action-on-accent-subtle"
                 : "text-text-secondary hover:bg-background-surface-subtle hover:text-text-primary",
             )}
           >
-            {item.icon && <item.icon className="h-4 w-4" />}
+            {item.icon && <item.icon className="size-icon-sm" />}
             {item.label}
           </Link>
         );

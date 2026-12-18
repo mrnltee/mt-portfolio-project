@@ -13,7 +13,7 @@ export const iconButtonVariants = cva(
           "border border-border-default bg-background-surface text-text-primary hover:bg-background-surface-subtle",
         primary: "bg-action-primary text-action-on-primary hover:bg-action-primary-hover",
       },
-      size: { sm: "h-8 w-8", md: "h-10 w-10", lg: "h-11 w-11" },
+      size: { sm: "h-400 w-400", md: "h-500 w-500", lg: "h-touch-target w-touch-target" },
     },
     defaultVariants: { variant: "ghost", size: "md" },
   },

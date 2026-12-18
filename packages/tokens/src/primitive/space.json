@@ -1,5 +1,5 @@
 {
-  "$description": "Spacing primitives — 2px-based ramp (px). Consumed by the brand density scale, not directly by components.",
+  "$description": "Spacing primitives — 2px-based ramp (px). Consumed by the brand density scale, and directly by the portfolio as Tailwind steps (p-300 = 24px) where a layout needs an exact step. 125/175/450/1400 were added in Dec 2026 to cover every step the portfolio used.",
   "space": {
     "0": {
       "$value": {
@@ -31,9 +31,21 @@
         "unit": "px"
       }
     },
+    "125": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
     "150": {
       "$value": {
         "value": 12,
+        "unit": "px"
+      }
+    },
+    "175": {
+      "$value": {
+        "value": 14,
         "unit": "px"
       }
     },
@@ -64,6 +76,12 @@
     "400": {
       "$value": {
         "value": 32,
+        "unit": "px"
+      }
+    },
+    "450": {
+      "$value": {
+        "value": 36,
         "unit": "px"
       }
     },
@@ -100,6 +118,12 @@
     "1200": {
       "$value": {
         "value": 96,
+        "unit": "px"
+      }
+    },
+    "1400": {
+      "$value": {
+        "value": 112,
         "unit": "px"
       }
     },

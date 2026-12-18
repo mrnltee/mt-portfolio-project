@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion as mtMotion } from "@mt/tokens/motion";
 import { Button } from "@/components/ui/button";
 
 export function CopyButton({ text }: { text: string }) {
@@ -14,18 +15,18 @@ export function CopyButton({ text }: { text: string }) {
       }
       await navigator.clipboard.writeText(text);
       setCopyState("copied");
-      setTimeout(() => setCopyState("idle"), 2000);
+      setTimeout(() => setCopyState("idle"), mtMotion.dwell.confirmation);
     } catch {
       setCopyState("error");
     }
   };
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="flex flex-col items-end gap-50">
       <Button type="button" variant="secondary" size="sm" onClick={handleCopy}>
         {copyState === "copied" ? "Copied!" : copyState === "error" ? "Copy unavailable" : "Copy prompt"}
       </Button>
-      <p role="status" aria-live="polite" className="max-w-56 text-right text-caption text-feedback-error">
+      <p role="status" aria-live="polite" className="max-w-docs-status text-right text-caption text-feedback-error">
         {copyState === "error" ? "Clipboard access failed. Select and copy the prompt text manually." : ""}
       </p>
     </div>

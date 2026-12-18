@@ -4,11 +4,11 @@ import { CopyButton } from "./copy-button";
 const HEADER_LINE = /^[A-Z][A-Z /]{2,}$/;
 
 function renderLine(line: string, key: number) {
-  if (line.trim().length === 0) return <span key={key} className="block h-4" aria-hidden="true" />;
+  if (line.trim().length === 0) return <span key={key} className="block h-200" aria-hidden="true" />;
 
   if (HEADER_LINE.test(line.trim())) {
     return (
-      <span key={key} className="mt-3 block whitespace-pre-wrap font-semibold text-action-primary first:mt-0">
+      <span key={key} className="mt-150 block whitespace-pre-wrap font-semibold text-action-primary first:mt-0">
         {line}
       </span>
     );
@@ -21,7 +21,7 @@ function renderLine(line: string, key: number) {
       {parts.map((part, i) => {
         if (part.startsWith("`") && part.endsWith("`")) {
           return (
-            <code key={i} className="rounded bg-background-surface-subtle px-1 py-0.5 text-action-primary">
+            <code key={i} className="rounded-inline bg-background-surface-subtle px-50 py-25 text-action-primary">
               {part.slice(1, -1)}
             </code>
           );
@@ -50,11 +50,11 @@ export function PromptPanel() {
 
   return (
     <div className="overflow-hidden rounded-card border border-border-default bg-background-surface">
-      <div className="flex items-center justify-between border-b border-border-default bg-background-surface-subtle px-4 py-3">
+      <div className="flex items-center justify-between border-b border-border-default bg-background-surface-subtle px-200 py-150">
         <p className="font-mono text-caption text-text-secondary">original-prompt.txt</p>
         <CopyButton text={ORIGINAL_PROMPT} />
       </div>
-      <pre className="max-h-[32rem] overflow-auto p-5 font-mono text-body-sm leading-relaxed">
+      <pre className="max-h-code-block-tall overflow-auto p-250 font-mono text-body-sm leading-relaxed">
         <code className="block">{lines.map((line, i) => renderLine(line, i))}</code>
       </pre>
     </div>

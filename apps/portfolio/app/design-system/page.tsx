@@ -46,53 +46,53 @@ const STATS = [
 
 function PortfolioDesignSystem() {
   return (
-    <Container className="py-12 sm:py-16 lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-12">
+    <Container className="py-600 sm:py-800 lg:grid lg:grid-cols-nav-start lg:gap-600">
         <DesignSystemNav tokens={SEARCH_TOKENS} />
 
-        <div className="min-w-0 space-y-16">
+        <div className="min-w-0 space-y-800">
           <DesignSystemOverview stats={STATS} />
 
-          <section id="colors" aria-labelledby="colors-heading" className="scroll-mt-32 border-t border-border-default pt-16">
+          <section id="colors" aria-labelledby="colors-heading" className="scroll-mt-1600 border-t border-border-default pt-800">
             <h2 id="colors-heading" className="font-display text-h2 font-bold text-text-primary">
               Color
             </h2>
-            <div className="mt-8">
+            <div className="mt-400">
               <ColorSection />
             </div>
           </section>
 
-          <section id="typography" aria-labelledby="typography-heading" className="scroll-mt-32 border-t border-border-default pt-16">
+          <section id="typography" aria-labelledby="typography-heading" className="scroll-mt-1600 border-t border-border-default pt-800">
             <h2 id="typography-heading" className="font-display text-h2 font-bold text-text-primary">
               Typography
             </h2>
-            <div className="mt-8">
+            <div className="mt-400">
               <TypeSection />
             </div>
           </section>
 
-          <section id="spacing" aria-labelledby="spacing-heading" className="scroll-mt-32 border-t border-border-default pt-16">
+          <section id="spacing" aria-labelledby="spacing-heading" className="scroll-mt-1600 border-t border-border-default pt-800">
             <h2 id="spacing-heading" className="font-display text-h2 font-bold text-text-primary">
               Spacing &amp; grid
             </h2>
-            <div className="mt-8">
+            <div className="mt-400">
               <SpacingSection />
             </div>
           </section>
 
-          <section id="components" aria-labelledby="components-heading" className="scroll-mt-32 border-t border-border-default pt-16">
+          <section id="components" aria-labelledby="components-heading" className="scroll-mt-1600 border-t border-border-default pt-800">
             <h2 id="components-heading" className="font-display text-h2 font-bold text-text-primary">
               Components
             </h2>
-            <p className="mt-3 max-w-2xl text-body text-text-secondary">
+            <p className="mt-150 max-w-measure text-body text-text-secondary">
               The component library this site runs on — grouped by category, each built on the same tokens and
               live-rendered from its real source file. Open a component’s Code tab to copy or download its example, or
               edit it live in the{" "}
-              <Link href="/design-system/sandbox" className="focus-ring rounded-control font-medium text-text-link underline underline-offset-2">
+              <Link href="/design-system/sandbox" className="focus-ring rounded-control font-medium text-text-link underline underline-offset-25">
                 sandbox
               </Link>
               .
             </p>
-            <div className="mt-6">
+            <div className="mt-300">
               <ComponentLibrary />
             </div>
           </section>
@@ -104,7 +104,7 @@ function PortfolioDesignSystem() {
 export default function DesignSystemPage() {
   return (
     <>
-      <Section className="border-b border-border-default pb-10 pt-16 sm:pt-20">
+      <Section className="border-b border-border-default pb-500 pt-800 sm:pt-1000">
         <SectionHeading
           as="h1"
           eyebrow="Design systems"

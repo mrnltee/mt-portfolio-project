@@ -75,7 +75,7 @@ apps/portfolio/
   components/ui/       ~45 design-system primitives (Radix + cva)
   components/sections/ page composites (Hero, WorkBand, CaseStudyTemplate, ProjectCard, BrandMark, …)
   components/design-system/  the live /design-system documentation page
-  components/motion/   PageTransition, RevealOnScroll, SmoothScroll
+  components/motion/   PageTransition, SmoothScroll
   lib/                 data + helpers (projects-data, content, site, utils, color, use-mounted)
   types/project.ts     CaseStudy types
   scripts/check-scroll-restore.mjs   Playwright e2e
@@ -95,16 +95,16 @@ code.** These are what a quick review found, from most to least likely to be wor
    The `CaseStudy` type in `types/project.ts` must stay the contract.
 3. **`components/sections/case-study-template.tsx` (~280 lines)** could be broken into smaller
    section components.
-4. **Bracketed one-off sizes** that may deserve tokens or a documented exception:
-   - `backdrop-blur-[2px]` and `bg-black/50` in `components/ui/dialog.tsx`; an overlay token exists
-     (`overlay` group).
-   - `min-w-[720px]` in `components/design-system/color-section.tsx`.
-   - `max-h-[680px]` and `bg-white` in `components/design-system/mt-design-overview.tsx`.
-   - `h-[3px]` and `max-w-[140px]` in `components/sections/brand-story.tsx`.
-   - `w-[300px] sm:w-[320px]` in `components/sections/brand-mark.tsx`.
-5. **Possibly unused components:** `BrandStory`, `CareerTimeline` and `LinkList` are referenced only
-   by their own files or the design-system demo. Check with a full search before you delete any
-   of them.
+4. **Hardcoded values: done and enforced (Dec 2026).** Spacing, sizes, radius, borders, shadow, colour and blur
+   come from `@mt/tokens`; `tailwind.config.ts` replaces Tailwind's own scales and `npm run lint` fails on a class
+   that doesn't generate or on a raw value in brackets (see "Tokens only" in `apps/portfolio/CLAUDE.md`). The dialog
+   overlay now uses `overlay.scrim` (warm sand-900 at 50% in light, black 70% in dark). Motion is tokenised and
+   enforced too (`motion.duration|delay|dwell|loop|easing`).
+5. **No unused components found (checked Dec 2026).** An earlier note listed `BrandStory`, `CareerTimeline` and
+   `LinkList` as possibly unused; all three are in use. `brand-mark.tsx` opens `BrandStoryDialog` (the "Why the box
+   is empty" dialog behind the hero box), the About page renders `CareerTimeline`, and `LinkList` is a
+   design-system primitive shown on /design-system and importable in the sandbox. Search for the file name
+   (`brand-story`), not only the component name, before calling anything unused.
 6. **The CLAUDE.md folder list for `components/ui/`** names about 10 primitives, but there are now
    about 45. Update the doc as part of any refactor.
 7. **Future package `@mt/react`** (noted in the root README): moving `components/ui/` into a

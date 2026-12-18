@@ -12,7 +12,7 @@ export const DEMO_SNIPPETS: Record<string, string> = {
 
 export default function Example() {
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-150">
       <Button variant="primary">Primary</Button>
       <Button variant="secondary">Secondary</Button>
       <Button variant="tertiary">Tertiary</Button>
@@ -31,15 +31,15 @@ import { Bell, Settings, Plus } from "lucide-react";
 export default function Example() {
   // Icon-only buttons need an aria-label.
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-150">
       <IconButton aria-label="Notifications" variant="ghost">
-        <Bell className="h-5 w-5" />
+        <Bell className="size-icon-md" />
       </IconButton>
       <IconButton aria-label="Settings" variant="secondary">
-        <Settings className="h-5 w-5" />
+        <Settings className="size-icon-md" />
       </IconButton>
       <IconButton aria-label="Add" variant="primary">
-        <Plus className="h-5 w-5" />
+        <Plus className="size-icon-md" />
       </IconButton>
     </div>
   );
@@ -92,11 +92,11 @@ export default function Example() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuLabel>Manage</DropdownMenuLabel>
-        <DropdownMenuItem><Pencil className="h-4 w-4" /> Edit</DropdownMenuItem>
-        <DropdownMenuItem><Copy className="h-4 w-4" /> Duplicate</DropdownMenuItem>
+        <DropdownMenuItem><Pencil className="size-icon-sm" /> Edit</DropdownMenuItem>
+        <DropdownMenuItem><Copy className="size-icon-sm" /> Duplicate</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem className="text-feedback-error">
-          <Trash2 className="h-4 w-4" /> Delete
+          <Trash2 className="size-icon-sm" /> Delete
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -110,12 +110,12 @@ export default function Example() {
   // Arrow keys move between buttons (roving focus).
   return (
     <Toolbar aria-label="Formatting">
-      <ToolbarButton aria-label="Bold"><Bold className="h-4 w-4" /></ToolbarButton>
-      <ToolbarButton aria-label="Italic"><Italic className="h-4 w-4" /></ToolbarButton>
-      <ToolbarButton aria-label="Underline"><Underline className="h-4 w-4" /></ToolbarButton>
+      <ToolbarButton aria-label="Bold"><Bold className="size-icon-sm" /></ToolbarButton>
+      <ToolbarButton aria-label="Italic"><Italic className="size-icon-sm" /></ToolbarButton>
+      <ToolbarButton aria-label="Underline"><Underline className="size-icon-sm" /></ToolbarButton>
       <ToolbarSeparator />
-      <ToolbarButton aria-label="Align left"><AlignLeft className="h-4 w-4" /></ToolbarButton>
-      <ToolbarButton aria-label="Align center"><AlignCenter className="h-4 w-4" /></ToolbarButton>
+      <ToolbarButton aria-label="Align left"><AlignLeft className="size-icon-sm" /></ToolbarButton>
+      <ToolbarButton aria-label="Align center"><AlignCenter className="size-icon-sm" /></ToolbarButton>
     </Toolbar>
   );
 }`,
@@ -125,7 +125,7 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-sm gap-4">
+    <div className="grid w-full max-w-docs-panel-sm gap-200">
       <div>
         <Label htmlFor="email">Email</Label>
         <Input id="email" type="email" placeholder="you@example.com" />
@@ -146,7 +146,7 @@ export default function Example() {
   Textarea: `import { Textarea } from "@/components/ui/input";
 
 export default function Example() {
-  return <Textarea aria-label="Message" placeholder="Write a message…" className="w-full max-w-md" />;
+  return <Textarea aria-label="Message" placeholder="Write a message…" className="w-full max-w-docs-panel-md" />;
 }`,
 
   "Form field": `import { FormField } from "@/components/ui/form-field";
@@ -155,7 +155,7 @@ import { Input } from "@/components/ui/input";
 export default function Example() {
   // FormField wires the label, hint and error to the control through render props.
   return (
-    <div className="grid w-full max-w-sm gap-6">
+    <div className="grid w-full max-w-docs-panel-sm gap-300">
       <FormField label="Work email" hint="Used only for role inquiries." required>
         {(props) => <Input placeholder="you@company.com" {...props} />}
       </FormField>
@@ -169,7 +169,7 @@ export default function Example() {
   "Search field": `import { SearchField } from "@/components/ui/search-field";
 
 export default function Example() {
-  return <SearchField aria-label="Search" placeholder="Search…" className="w-64" />;
+  return <SearchField aria-label="Search" placeholder="Search…" className="w-docs-field" />;
 }`,
 
   Select: `import { FormField } from "@/components/ui/form-field";
@@ -177,7 +177,7 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@
 
 export default function Example() {
   return (
-    <FormField label="Design tool" className="w-56">
+    <FormField label="Design tool" className="w-docs-field-narrow">
       {(props) => (
         <Select defaultValue="figma">
           <SelectTrigger {...props}>
@@ -208,7 +208,7 @@ const TOOLS = [
 export default function Example() {
   const [tool, setTool] = useState<string>();
   return (
-    <FormField label="Tool" className="w-64">
+    <FormField label="Tool" className="w-docs-field">
       {(props) => (
         <Combobox {...props} options={TOOLS} value={tool} onValueChange={setTool} placeholder="Select a tool" />
       )}
@@ -222,17 +222,17 @@ import { Switch } from "@/components/ui/switch";
 
 export default function Example() {
   return (
-    <div className="flex flex-wrap items-center gap-8">
-      <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-400">
+      <div className="flex items-center gap-150">
         <Checkbox aria-label="Unchecked" />
         <Checkbox aria-label="Checked" defaultChecked />
         <Checkbox aria-label="Disabled" disabled />
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-150">
         <Radio name="plan" aria-label="Monthly" defaultChecked />
         <Radio name="plan" aria-label="Yearly" />
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-150">
         <Switch aria-label="Off" />
         <Switch aria-label="On" defaultChecked />
       </div>
@@ -243,7 +243,7 @@ export default function Example() {
   Slider: `import { Slider } from "@/components/ui/slider";
 
 export default function Example() {
-  return <Slider aria-label="Volume" defaultValue={[40]} max={100} step={1} className="w-64" />;
+  return <Slider aria-label="Volume" defaultValue={[40]} max={100} step={1} className="w-docs-field" />;
 }`,
 
   "Date picker": `import { useState } from "react";
@@ -258,7 +258,7 @@ export default function Example() {
 
 export default function Example() {
   // Click to browse, or drag and drop files onto it.
-  return <FileUpload multiple className="w-full max-w-md" />;
+  return <FileUpload multiple className="w-full max-w-docs-panel-md" />;
 }`,
 
   /* ---------------- Navigation ---------------- */
@@ -267,7 +267,7 @@ export default function Example() {
 export default function Example() {
   // Sets aria-current="page" and the active colour on the current route.
   return (
-    <nav aria-label="Example" className="flex gap-6">
+    <nav aria-label="Example" className="flex gap-300">
       <NavLink href="/case-studies">Work</NavLink>
       <NavLink href="/about">About</NavLink>
       <NavLink href="/design-system">Design system</NavLink>
@@ -279,7 +279,7 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <Tabs defaultValue="overview" className="w-full max-w-md">
+    <Tabs defaultValue="overview" className="w-full max-w-docs-panel-md">
       <TabsList>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="specs">Specs</TabsTrigger>
@@ -343,7 +343,7 @@ export default function Example() {
 export default function Example() {
   return (
     <LinkList
-      className="w-full max-w-md"
+      className="w-full max-w-docs-panel-md"
       items={[
         { label: "Case studies", href: "/case-studies", description: "Full project write-ups" },
         { label: "Design system", href: "/design-system", description: "Tokens & components" },
@@ -358,7 +358,7 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
+    <div className="flex w-full max-w-docs-panel-lg flex-col gap-150">
       <Alert variant="info" title="Heads up">This is an informational message.</Alert>
       <Alert variant="success" title="Saved">Your changes were saved.</Alert>
       <Alert variant="warning" title="Careful">This action needs review.</Alert>
@@ -372,7 +372,7 @@ import { Button } from "@/components/ui/button";
 
 export default function Example() {
   return (
-    <div className="w-full max-w-xl overflow-hidden rounded-card">
+    <div className="w-full max-w-docs-panel-xl overflow-hidden rounded-card">
       <Banner variant="info" action={<Button size="sm" variant="tertiary">Review</Button>}>
         A new design token release is available.
       </Banner>
@@ -387,7 +387,7 @@ import { useToast } from "@/components/ui/toast";
 export default function Example() {
   const { toast } = useToast();
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap gap-150">
       <Button
         size="sm"
         variant="secondary"
@@ -412,13 +412,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Example() {
   return (
-    <div className="flex flex-wrap items-center gap-10">
-      <Progress value={60} label="Upload progress" className="w-56" />
+    <div className="flex flex-wrap items-center gap-500">
+      <Progress value={60} label="Upload progress" className="w-docs-field-narrow" />
       <Spinner />
-      <div className="flex w-56 flex-col gap-2">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-4/5" />
-        <Skeleton className="h-4 w-2/3" />
+      <div className="flex w-docs-field-narrow flex-col gap-100">
+        <Skeleton className="h-200 w-full" />
+        <Skeleton className="h-200 w-4/5" />
+        <Skeleton className="h-200 w-2/3" />
       </div>
     </div>
   );
@@ -431,8 +431,8 @@ import { Inbox } from "lucide-react";
 export default function Example() {
   return (
     <EmptyState
-      className="w-full max-w-md"
-      icon={<Inbox className="h-6 w-6" />}
+      className="w-full max-w-docs-panel-md"
+      icon={<Inbox className="size-icon-lg" />}
       title="No projects yet"
       description="When you add case studies they'll appear here."
       action={<Button size="sm">Add a project</Button>}
@@ -444,7 +444,7 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-100">
       <Badge>Neutral</Badge>
       <Badge variant="accent">Accent</Badge>
       <Badge variant="success">Success</Badge>
@@ -460,10 +460,10 @@ import { MoreHorizontal } from "lucide-react";
 
 export default function Example() {
   return (
-    <TooltipProvider delayDuration={200}>
+    <TooltipProvider>
       <Tooltip content="More options">
         <IconButton aria-label="More options" variant="secondary">
-          <MoreHorizontal className="h-5 w-5" />
+          <MoreHorizontal className="size-icon-md" />
         </IconButton>
       </Tooltip>
     </TooltipProvider>
@@ -481,12 +481,12 @@ export default function Example() {
       <DialogTrigger asChild>
         <Button variant="secondary" size="sm">Delete item</Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-dialog-md">
         <DialogTitle>Delete this item?</DialogTitle>
-        <DialogDescription className="mt-2">
+        <DialogDescription className="mt-100">
           This can't be undone. The item and everything in it will be permanently removed.
         </DialogDescription>
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-300 flex justify-end gap-150">
           <DialogClose asChild>
             <Button size="sm" variant="secondary">Cancel</Button>
           </DialogClose>
@@ -504,10 +504,10 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <Card className="w-full max-w-xs">
+    <Card className="w-full max-w-docs-panel-xs">
       <CardBody>
         <p className="font-semibold text-text-primary">Card title</p>
-        <p className="mt-1 text-body-sm text-text-secondary">Supporting text sits on the surface colour.</p>
+        <p className="mt-50 text-body-sm text-text-secondary">Supporting text sits on the surface colour.</p>
       </CardBody>
     </Card>
   );
@@ -519,7 +519,7 @@ import { Tag, FilterTag } from "@/components/ui/tag";
 export default function Example() {
   const [active, setActive] = useState(true);
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-150">
       <Tag variant="neutral">Neutral</Tag>
       <Tag variant="accent">Accent</Tag>
       {/* Filter tags toggle a filter on and off. */}
@@ -536,13 +536,13 @@ export default function Example() {
 export default function Example() {
   // Decorative icons are hidden from assistive tech.
   return (
-    <div className="flex items-center gap-4 text-text-primary">
-      <Home className="h-5 w-5" aria-hidden="true" />
-      <Search className="h-5 w-5" aria-hidden="true" />
-      <Settings className="h-5 w-5" aria-hidden="true" />
-      <Bell className="h-5 w-5" aria-hidden="true" />
-      <Heart className="h-5 w-5" aria-hidden="true" />
-      <Star className="h-5 w-5" aria-hidden="true" />
+    <div className="flex items-center gap-200 text-text-primary">
+      <Home className="size-icon-md" aria-hidden="true" />
+      <Search className="size-icon-md" aria-hidden="true" />
+      <Settings className="size-icon-md" aria-hidden="true" />
+      <Bell className="size-icon-md" aria-hidden="true" />
+      <Heart className="size-icon-md" aria-hidden="true" />
+      <Star className="size-icon-md" aria-hidden="true" />
     </div>
   );
 }`,
@@ -551,7 +551,7 @@ export default function Example() {
 
 export default function Example() {
   return (
-    <div className="flex items-center gap-4 text-h3 text-text-primary">
+    <div className="flex items-center gap-200 text-h3 text-text-primary">
       <MaterialIcon name="home" />
       <MaterialIcon name="search" />
       <MaterialIcon name="settings" />

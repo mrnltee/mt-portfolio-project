@@ -20,7 +20,7 @@ export function Progress({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={label}
-      className={cn("h-2 w-full overflow-hidden rounded-pill bg-background-surface-subtle", className)}
+      className={cn("h-100 w-full overflow-hidden rounded-pill bg-background-surface-subtle", className)}
     >
       <div
         className="h-full rounded-pill bg-action-primary transition-[width] duration-normal ease-standard"

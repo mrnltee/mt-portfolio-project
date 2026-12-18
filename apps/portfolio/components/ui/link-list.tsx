@@ -16,13 +16,13 @@ export function LinkList({ items, className }: { items: LinkListItem[]; classNam
         <li key={item.href}>
           <Link
             href={item.href}
-            className="focus-ring flex items-center justify-between gap-3 px-4 py-3 hover:bg-background-surface-subtle"
+            className="focus-ring flex items-center justify-between gap-150 px-200 py-150 hover:bg-background-surface-subtle"
           >
             <span className="min-w-0">
               <span className="block text-body-sm font-medium text-text-primary">{item.label}</span>
               {item.description && <span className="block text-caption text-text-secondary">{item.description}</span>}
             </span>
-            <ChevronRight className="h-4 w-4 shrink-0 text-text-tertiary" />
+            <ChevronRight className="size-icon-sm shrink-0 text-text-tertiary" />
           </Link>
         </li>
       ))}

@@ -63,7 +63,7 @@ body::before {
 .brand-glow {
   filter: drop-shadow(0 0 4px rgb(var(--mt-color-action-primary-rgb) / 0.45))
     drop-shadow(0 0 12px rgb(var(--mt-color-action-primary-rgb) / 0.28));
-  transition: filter 0.35s ease;
+  transition: filter var(--mt-motion-duration-slow) var(--mt-motion-easing-standard);
 }
 .brand-glow:hover,
 .brand-glow:focus-within {

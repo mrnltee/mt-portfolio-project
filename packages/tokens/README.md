@@ -117,6 +117,16 @@ import { tokens } from '@mt/tokens'; // tokens.color.action.primary === 'var(--m
   spacing/radius/shadow/fontSize/fontFamily map to `var(--mt-…)`. Alpha tokens
   (`overlay.scrim`, `shadow.color`, `background.transparent`) map to `var()` directly.
 - **`@mt/tokens`** (default) → typed `tokens` object of CSS-var references (theme/brand-agnostic).
+- **`@mt/tokens/tw-merge`** → `classGroups` for `extendTailwindMerge`: every named (non-numeric) key the preset
+  adds (`text-body`, `border-control`, `max-w-measure`, `grid-cols-media-end`, `w-phone-lg`…), so `cn()` merges
+  them correctly. Generated with the preset; consumers should not keep their own list.
+- **Layout and size utilities** come from `semantic/layout.json` (measure, container, column, row, panel, media)
+  and from component tokens whose name holds a size property: `dialog.max-width` → `max-w-dialog`,
+  `code-block.max-height-tall` → `max-h-code-block-tall`. Columns emit `grid-cols-<name>-start|end`.
+- **Borders:** `shape.border-width.default` is also the preset's `DEFAULT`, so plain `border`, `border-b` and
+  `divide-y` draw the token hairline. tw-merge groups include the per-side widths (`border-l-strong`). There is no accent-bar width: side accent stripes are ruled out (`.impeccable.md` → Avoid).
+- **Units outside DTCG:** a `number` token with `$extensions["org.mt"].cssUnit` (e.g. `ch` for
+  `layout.measure.prose`) emits that unit.
 - **Advanced:** `@mt/tokens/permutations/css/<name>.css` and `/permutations/figma/<name>.json`
   expose the fully-resolved per-permutation files (for static single-brand builds / Figma).
 

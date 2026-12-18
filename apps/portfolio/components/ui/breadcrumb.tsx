@@ -12,14 +12,14 @@ export interface Crumb {
 export function Breadcrumb({ items, className }: { items: Crumb[]; className?: string }) {
   return (
     <nav aria-label="Breadcrumb" className={cn("text-body-sm", className)}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-text-secondary">
+      <ol className="flex flex-wrap items-center gap-75 text-text-secondary">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
             <Fragment key={i}>
               <li>
                 {item.href && !last ? (
-                  <Link href={item.href} className="focus-ring rounded hover:text-text-primary">
+                  <Link href={item.href} className="focus-ring rounded-inline hover:text-text-primary">
                     {item.label}
                   </Link>
                 ) : (
@@ -28,7 +28,7 @@ export function Breadcrumb({ items, className }: { items: Crumb[]; className?: s
                   </span>
                 )}
               </li>
-              {!last && <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-text-tertiary" />}
+              {!last && <ChevronRight aria-hidden="true" className="size-icon-sm shrink-0 text-text-tertiary" />}
             </Fragment>
           );
         })}

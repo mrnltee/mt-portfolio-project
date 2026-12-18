@@ -16,22 +16,22 @@ export const DialogContent = forwardRef<
   ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] data-[state=open]:opacity-100" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-overlay-scrim backdrop-blur-dialog data-[state=open]:opacity-100" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2",
-        "max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-card border border-border-default bg-background-surface p-6 shadow-overlay sm:p-8",
+        "fixed left-1/2 top-1/2 z-50 w-[calc(100vw-theme(spacing.400))] max-w-dialog -translate-x-1/2 -translate-y-1/2",
+        "max-h-[calc(100dvh-theme(spacing.400))] overflow-y-auto rounded-card border border-border-default bg-background-surface p-300 shadow-overlay sm:p-400",
         className,
       )}
       {...props}
     >
       {children}
       <DialogPrimitive.Close
-        className="focus-ring absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-field text-text-tertiary transition-colors hover:bg-background-surface-subtle hover:text-text-primary"
+        className="focus-ring absolute right-200 top-200 grid h-400 w-400 place-items-center rounded-field text-text-tertiary transition-colors hover:bg-background-surface-subtle hover:text-text-primary"
         aria-label="Close"
       >
-        <X className="h-4 w-4" aria-hidden="true" />
+        <X className="size-icon-sm" aria-hidden="true" />
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPrimitive.Portal>

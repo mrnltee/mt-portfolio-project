@@ -1,0 +1,9 @@
+{
+  "$description": "Dropdown menu tokens.",
+  "menu": {
+    "$type": "dimension",
+    "min-width": {
+      "$value": "{layout.width.menu}"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$description": "Side navigation tokens.",
+  "side-nav": {
+    "$type": "dimension",
+    "width": {
+      "$value": "{layout.width.side-nav}"
+    }
+  }
+}

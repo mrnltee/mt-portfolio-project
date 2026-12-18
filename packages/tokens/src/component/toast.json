@@ -1,0 +1,9 @@
+{
+  "$description": "Toast tokens — the stacking area's width.",
+  "toast": {
+    "$type": "dimension",
+    "viewport-width": {
+      "$value": "{layout.width.sm}"
+    }
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "$description": "Semantic layout roles — page structure sizes (text measures, containers, grid columns, panel heights) and media frame sizes. Literal values, recorded at the portfolio's Dec 2026 sizes; rem where the size should scale with the reader's text setting, px where it frames fixed artwork.",
+  "layout": {
+    "$type": "dimension",
+    "measure": {
+      "$description": "Max width of a text column.",
+      "narrow": {
+        "$value": {
+          "value": 36,
+          "unit": "rem"
+        }
+      },
+      "default": {
+        "$value": {
+          "value": 42,
+          "unit": "rem"
+        }
+      },
+      "wide": {
+        "$value": {
+          "value": 48,
+          "unit": "rem"
+        }
+      },
+      "lead": {
+        "$type": "number",
+        "$value": 60,
+        "$description": "Case-study summary under the title. In ch, so it follows the paragraph's own font.",
+        "$extensions": {
+          "org.mt": {
+            "cssUnit": "ch"
+          }
+        }
+      },
+      "prose": {
+        "$type": "number",
+        "$value": 68,
+        "$description": "Case-study body copy. In ch, so it follows the paragraph's own font.",
+        "$extensions": {
+          "org.mt": {
+            "cssUnit": "ch"
+          }
+        }
+      }
+    },
+    "container": {
+      "$description": "Max width of the page content.",
+      "default": {
+        "$value": {
+          "value": 72,
+          "unit": "rem"
+        }
+      },
+      "narrow": {
+        "$value": {
+          "value": 64,
+          "unit": "rem"
+        }
+      },
+      "wide": {
+        "$value": {
+          "value": 96,
+          "unit": "rem"
+        },
+        "$description": "Full-width tools such as the component sandbox."
+      }
+    },
+    "column": {
+      "$description": "Fixed track beside a flexible one in a two-column grid. The preset emits grid-cols-<name>-start (fixed track first) and grid-cols-<name>-end (fixed track last).",
+      "nav": {
+        "$value": {
+          "value": 210,
+          "unit": "px"
+        }
+      },
+      "heading": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      },
+      "sidebar": {
+        "$value": {
+          "value": 16,
+          "unit": "rem"
+        }
+      },
+      "sidebar-wide": {
+        "$value": {
+          "value": 18,
+          "unit": "rem"
+        }
+      },
+      "aside": {
+        "$value": {
+          "value": 22,
+          "unit": "rem"
+        }
+      },
+      "panel": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
+        }
+      },
+      "media": {
+        "$value": {
+          "value": 30,
+          "unit": "rem"
+        }
+      },
+      "inspector": {
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "controls": {
+        "$value": {
+          "value": 17,
+          "unit": "rem"
+        }
+      },
+      "list": {
+        "$value": {
+          "value": 11,
+          "unit": "rem"
+        }
+      }
+    },
+    "row": {
+      "$description": "Fixed first row of a grid; the preset emits grid-rows-<name>-start.",
+      "hero": {
+        "$value": {
+          "value": 17.5,
+          "unit": "rem"
+        }
+      }
+    },
+    "panel": {
+      "$description": "Minimum height of a media or feature panel.",
+      "sm": {
+        "$value": {
+          "value": 12.5,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 15,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 22,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 30,
+          "unit": "rem"
+        }
+      },
+      "2xl": {
+        "$value": {
+          "value": 32,
+          "unit": "rem"
+        }
+      },
+      "3xl": {
+        "$value": {
+          "value": 35,
+          "unit": "rem"
+        }
+      },
+      "4xl": {
+        "$value": {
+          "value": 36,
+          "unit": "rem"
+        }
+      }
+    },
+    "width": {
+      "$description": "Widths that components own (referenced by component tokens).",
+      "menu": {
+        "$value": {
+          "value": 11,
+          "unit": "rem"
+        }
+      },
+      "side-nav": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      },
+      "xs": {
+        "$value": {
+          "value": 20,
+          "unit": "rem"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 32,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 36,
+          "unit": "rem"
+        }
+      },
+      "2xl": {
+        "$value": {
+          "value": 42,
+          "unit": "rem"
+        }
+      },
+      "preview": {
+        "$value": {
+          "value": 36,
+          "unit": "rem"
+        }
+      },
+      "table": {
+        "$value": {
+          "value": 720,
+          "unit": "px"
+        }
+      }
+    },
+    "height": {
+      "$description": "Heights that components own (referenced by component tokens).",
+      "textarea": {
+        "$value": {
+          "value": 8,
+          "unit": "rem"
+        }
+      },
+      "listbox": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      },
+      "code": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
+        }
+      },
+      "code-tall": {
+        "$value": {
+          "value": 32,
+          "unit": "rem"
+        }
+      }
+    },
+    "offset": {
+      "$description": "Space other UI takes up, subtracted in calc(): read as var(--mt-layout-offset-*).",
+      "image-mode-toggle": {
+        "$value": {
+          "value": 9.5,
+          "unit": "rem"
+        },
+        "$description": "Room for the image-mode switch on a project image, so the caption stops short of it."
+      },
+      "sandbox-chrome": {
+        "$value": {
+          "value": 15,
+          "unit": "rem"
+        },
+        "$description": "Header, nav and padding above the sandbox panes, so the panes fill the rest of the viewport."
+      }
+    }
+  },
+  "media": {
+    "$type": "dimension",
+    "$description": "Sizes of framed artwork: phone screenshots, the brand mark, prototype embeds, employer logos.",
+    "phone": {
+      "2xs": {
+        "$value": {
+          "value": 6,
+          "unit": "rem"
+        }
+      },
+      "xs": {
+        "$value": {
+          "value": 7,
+          "unit": "rem"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 9,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 11,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 12,
+          "unit": "rem"
+        }
+      },
+      "2xl": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      }
+    },
+    "brand-mark": {
+      "default": {
+        "$value": {
+          "value": 300,
+          "unit": "px"
+        }
+      },
+      "wide": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      },
+      "compact": {
+        "$value": {
+          "value": 9,
+          "unit": "rem"
+        }
+      },
+      "compact-wide": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      }
+    },
+    "prototype": {
+      "default": {
+        "$value": {
+          "value": 18,
+          "unit": "rem"
+        }
+      },
+      "wide": {
+        "$value": {
+          "value": 20,
+          "unit": "rem"
+        }
+      }
+    },
+    "logo": {
+      "max-width": {
+        "$value": {
+          "value": 7.5,
+          "unit": "rem"
+        }
+      },
+      "max-width-wide": {
+        "$value": {
+          "value": 9,
+          "unit": "rem"
+        }
+      },
+      "max-height": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      }
+    },
+    "letter-cube": {
+      "max-width": {
+        "$value": {
+          "value": 140,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "docs": {
+    "$type": "dimension",
+    "$description": "Sizes for the portfolio's documentation pages (/design-system, the sandbox, how-this-was-built): demo frames, preview stages and tool panels. The key names the utility: docs.<role>.<property>[-<qualifier>] → <utility>-docs-<role>[-<qualifier>], e.g. docs.panel.max-width-md → max-w-docs-panel-md.",
+    "field": {
+      "width": {
+        "$value": {
+          "value": 16,
+          "unit": "rem"
+        }
+      },
+      "width-narrow": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      }
+    },
+    "panel": {
+      "max-width-xs": {
+        "$value": {
+          "value": 20,
+          "unit": "rem"
+        }
+      },
+      "max-width-sm": {
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        }
+      },
+      "max-width-md": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
+        }
+      },
+      "max-width-lg": {
+        "$value": {
+          "value": 32,
+          "unit": "rem"
+        }
+      },
+      "max-width-xl": {
+        "$value": {
+          "value": 36,
+          "unit": "rem"
+        }
+      }
+    },
+    "select": {
+      "width-sm": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      },
+      "width-md": {
+        "$value": {
+          "value": 12,
+          "unit": "rem"
+        }
+      }
+    },
+    "thumb": {
+      "max-width-sm": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      },
+      "max-width-md": {
+        "$value": {
+          "value": 12,
+          "unit": "rem"
+        }
+      }
+    },
+    "stage": {
+      "min-height": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      },
+      "min-height-tall": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      }
+    },
+    "figure": {
+      "height": {
+        "$value": {
+          "value": 18,
+          "unit": "rem"
+        }
+      }
+    },
+    "viewport": {
+      "max-width-phone": {
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        }
+      },
+      "max-width-tablet": {
+        "$value": {
+          "value": 48,
+          "unit": "rem"
+        }
+      }
+    },
+    "editor": {
+      "height": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
+        }
+      }
+    },
+    "error": {
+      "max-width": {
+        "$value": {
+          "value": 32,
+          "unit": "rem"
+        }
+      },
+      "max-height": {
+        "$value": {
+          "value": 10,
+          "unit": "rem"
+        }
+      }
+    },
+    "status": {
+      "max-width": {
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      }
+    },
+    "command-list": {
+      "max-height": {
+        "$value": {
+          "value": 28,
+          "unit": "rem"
+        }
+      }
+    }
+  }
+}

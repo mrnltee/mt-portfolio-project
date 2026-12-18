@@ -176,7 +176,14 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
   };
   const setDeep = (o: Json, keys: string[], val: any) => { let n = o; keys.forEach((k, i) => (i === keys.length - 1 ? (n[k] = val) : (n = n[k] = n[k] ?? {}))); };
   const colors: Json = {}, spacing: Json = {}, borderRadius: Json = {}, boxShadow: Json = {}, fontFamily: Json = {}, fontSize: Json = {}, sizing: Json = {};
-  const transitionDuration: Json = {}, transitionTimingFunction: Json = {};
+  const transitionDuration: Json = {}, transitionTimingFunction: Json = {}, transitionDelay: Json = {};
+  const maxWidth: Json = {}, maxHeight: Json = {}, minWidth: Json = {}, panelHeight: Json = {}, mediaWidth: Json = {};
+  const gridTemplateColumns: Json = {}, gridTemplateRows: Json = {}, borderWidth: Json = {}, backdropBlur: Json = {};
+  const componentSize: Record<string, Json> = { maxWidth, maxHeight, minWidth, width: {}, minHeight: {}, height: {}, backdropBlur };
+  const COMPONENT_FILES = new Set((await fg('component/*.json', { cwd: SRC })).map((f) => path.basename(f, '.json')));
+  const COMPONENT_SIZE_PROP: Record<string, string> = { 'max-width': 'maxWidth', 'min-width': 'minWidth', width: 'width', 'max-height': 'maxHeight', 'min-height': 'minHeight', height: 'height', 'backdrop-blur': 'backdropBlur' };
+  // A plain `height` (input.height, select.height) is a control size, already exposed as h-control-*.
+  const COMPONENT_SIZE_RE = /^(?:(.+?)-)??(max-width|min-width|max-height|min-height|backdrop-blur|width|height)(?:-(.+))?$/;
   for (const pathStr of paths) {
     const p = pathStr.split('.');
     const n = varName(p);
@@ -187,16 +194,88 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
     else if (p[0] === 'elevation') boxShadow[p[1]] = `var(${n})`;
     else if (p[0] === 'brand' && p[1] === 'font' && p[2] === 'family') fontFamily[p[3]] = [`var(${n})`];
     else if (p[0] === 'size' && (p[1] === 'control' || p[1] === 'icon')) sizing[`${p[1]}-${p[2]}`] = `var(${n})`;
-    else if (p[0] === 'motion' && p[1] === 'duration') transitionDuration[p[2]] = `var(${n})`;
-    else if (p[0] === 'motion' && p[1] === 'easing') transitionTimingFunction[p[2]] = `var(${n})`;
+    else if (p[0] === 'size' && (p[1] === 'touch-target' || p[1] === 'rule')) sizing[p[1]] = `var(${n})`;
+    // Layout roles → max-w-measure(-narrow|-wide), max-w-container(-narrow), grid-cols-<col>-start|-end,
+    // grid-rows-<row>-start, min-h-panel-<step>.
+    else if (p[0] === 'layout' && (p[1] === 'measure' || p[1] === 'container')) maxWidth[p[2] === 'default' ? p[1] : `${p[1]}-${p[2]}`] = `var(${n})`;
+    else if (p[0] === 'layout' && p[1] === 'column') {
+      gridTemplateColumns[`${p[2]}-start`] = `var(${n}) minmax(0, 1fr)`;
+      gridTemplateColumns[`${p[2]}-end`] = `minmax(0, 1fr) var(${n})`;
+    }
+    else if (p[0] === 'layout' && p[1] === 'row') gridTemplateRows[`${p[2]}-start`] = `var(${n}) 1fr`;
+    else if (p[0] === 'layout' && p[1] === 'panel') panelHeight[`panel-${p[2]}`] = `var(${n})`;
+    else if (p[0] === 'layout' && p[1] === 'width' && (p[2] === 'preview' || p[2] === 'table')) minWidth[p[2]] = `var(${n})`;
+    // Media frames → w-phone-<step>, w-brand-mark(-wide), w-prototype(-wide), max-w-logo(-wide), max-h-logo.
+    // media.<name>.max-width(-<q>) / max-height(-<q>) → max-w-<name>(-<q>) / max-h-<name>(-<q>), e.g. max-w-logo-wide.
+    else if (p[0] === 'media' && /^max-(width|height)/.test(p[2])) {
+      const q = p[2].replace(/^max-(width|height)-?/, '');
+      (p[2].startsWith('max-width') ? maxWidth : maxHeight)[q ? `${p[1]}-${q}` : p[1]] = `var(${n})`;
+    }
+    else if (p[0] === 'media') mediaWidth[p[2] === 'default' ? p[1] : `${p[1]}-${p[2]}`] = `var(${n})`;
+    else if (p[0] === 'shape' && p[1] === 'border-width') {
+      borderWidth[p[2]] = `var(${n})`;
+      // `border`, `border-b`, `divide-y`… (no suffix) use the default hairline token, not Tailwind's 1px.
+      if (p[2] === 'default') borderWidth.DEFAULT = `var(${n})`;
+    }
+    else if (p[0] === 'effect' && p[1] === 'blur') backdropBlur[p[2]] = `var(${n})`;
+    // Docs sizes → <utility>-docs-<role>[-<qualifier>]: docs.panel.max-width-md → max-w-docs-panel-md.
+    else if (p[0] === 'docs' && p.length === 3) {
+      const m = p[2].match(COMPONENT_SIZE_RE);
+      if (m) componentSize[COMPONENT_SIZE_PROP[m[2]]][['docs', p[1], m[1], m[3]].filter(Boolean).join('-')] = `var(${n})`;
+    }
+    // Component-owned sizes → <utility>-<component>[-<qualifier>]: dialog.max-width → max-w-dialog,
+    // code-block.max-height-tall → max-h-code-block-tall, toast.viewport-width → w-toast-viewport.
+    else if (COMPONENT_FILES.has(p[0]) && p.length === 2) {
+      const m = p[1].match(COMPONENT_SIZE_RE);
+      if (m && p[1] !== 'height') componentSize[COMPONENT_SIZE_PROP[m[2]]][[p[0], m[1], m[3]].filter(Boolean).join('-')] = `var(${n})`;
+    }
+    else if (p[0] === 'motion' && p[1] === 'duration') {
+      transitionDuration[p[2]] = `var(${n})`;
+      // A bare transition-* class (no duration-*) uses the quick token, not Tailwind's own 150ms.
+      if (p[2] === 'quick') transitionDuration.DEFAULT = `var(${n})`;
+    }
+    else if (p[0] === 'motion' && p[1] === 'easing') {
+      transitionTimingFunction[p[2]] = `var(${n})`;
+      if (p[2] === 'standard') transitionTimingFunction.DEFAULT = `var(${n})`;
+    }
+    else if (p[0] === 'motion' && p[1] === 'delay') transitionDelay[p[2]] = `var(${n})`;
     else if (p[0] === 'text' && p[2] === 'font-size') {
       const role = p[1];
       fontSize[role] = [`var(--mt-text-${role}-font-size)`, { lineHeight: `var(--mt-text-${role}-line-height)`, letterSpacing: `var(--mt-text-${role}-letter-spacing)` }];
     }
   }
-  // Control/icon sizes → height/width/size utilities; motion → duration-*/ease-* utilities.
-  const preset = { theme: { extend: { colors, spacing, borderRadius, boxShadow, fontFamily, fontSize, height: sizing, width: sizing, minHeight: sizing, size: sizing, transitionDuration, transitionTimingFunction } } };
+  // Control/icon/touch-target sizes → height/width/size utilities; layout, media and component sizes as above;
+  // motion → duration-*/ease-* utilities.
+  const preset = { theme: { extend: {
+    colors, spacing, borderRadius, boxShadow, fontFamily, fontSize,
+    height: { ...sizing, ...componentSize.height },
+    width: { ...sizing, ...mediaWidth, ...componentSize.width },
+    minHeight: { ...sizing, ...panelHeight, ...componentSize.minHeight },
+    size: sizing, maxWidth, maxHeight, minWidth, gridTemplateColumns, gridTemplateRows, borderWidth, backdropBlur,
+    transitionDuration, transitionTimingFunction, transitionDelay,
+  } } };
   await writeFile(path.join(OUT, 'tailwind-preset.cjs'), `/** Generated by @mt/tokens. Var-based Tailwind preset. Do not edit. */\nmodule.exports = ${JSON.stringify(preset, null, 2)};\n`, 'utf8');
+
+  /* ---------------- tailwind-merge class groups ----------------
+   * The preset adds non-numeric keys (text-body, border-control, max-w-measure, w-side-nav…). tailwind-merge
+   * can't tell what group those belong to: it reads border-control as a border COLOUR and drops it next to
+   * border-border-strong, and it can't resolve w-side-nav against a later w-full. Export the groups from the
+   * same keys so the app's cn() stays in step with the preset. Numeric keys (spacing) are already understood. */
+  const TW_GROUP: [string, string, Json][] = [
+    ['font-size', 'text', fontSize], ['w', 'w', preset.theme.extend.width], ['h', 'h', preset.theme.extend.height],
+    ['size', 'size', sizing], ['min-w', 'min-w', minWidth], ['max-w', 'max-w', maxWidth], ['min-h', 'min-h', preset.theme.extend.minHeight],
+    ['max-h', 'max-h', maxHeight], ['border-w', 'border', borderWidth], ['backdrop-blur', 'backdrop-blur', backdropBlur],
+    // Per-side widths too: unregistered, border-l-strong reads as a side COLOUR and a later border-<colour> drops it.
+    ...(['x', 'y', 's', 'e', 't', 'r', 'b', 'l'] as const).map((d): [string, string, Json] => [`border-w-${d}`, `border-${d}`, borderWidth]),
+    ['grid-cols', 'grid-cols', gridTemplateColumns], ['grid-rows', 'grid-rows', gridTemplateRows],
+  ];
+  const twGroups: Json = {};
+  for (const [group, prefix, scale] of TW_GROUP) {
+    const keys = Object.keys(scale).filter((k) => !/^\d+$/.test(k) && k !== 'DEFAULT');
+    if (keys.length) twGroups[group] = [{ [prefix]: keys }];
+  }
+  await writeFile(path.join(OUT, 'tw-merge.js'), `// Generated by @mt/tokens. tailwind-merge classGroups for the preset's named keys. Do not edit.\nexport const classGroups = ${JSON.stringify(twGroups, null, 2)};\n`, 'utf8');
+  await writeFile(path.join(OUT, 'tw-merge.d.ts'), `// Generated by @mt/tokens. Do not edit.\nexport declare const classGroups: Record<string, Array<Record<string, string[]>>>;\n`, 'utf8');
 
   /* ---------------- TS var-reference map (semantic + component only) ---------------- */
   const files = await fg(['semantic/**/*.json', 'component/**/*.json'], { cwd: SRC });
@@ -260,21 +339,23 @@ export async function buildConsumer(): Promise<{ vars: number; permWarnings: str
    * Motion is brand- and theme-invariant, so one flat object of raw numbers/arrays — NOT CSS
    * var references (Framer needs actual values). Duration is milliseconds; easing is a
    * cubic-bezier control-point array. Derived from the semantic motion tokens.               */
-  const motionDur: Record<string, number> = {};
+  // duration / delay / dwell / loop → ms numbers; easing → cubic-bezier arrays.
+  const motionMs: Record<string, Record<string, number>> = { duration: {}, delay: {}, dwell: {}, loop: {} };
   const motionEase: Record<string, number[]> = {};
   for (const t of metaTokens) {
     if (t.path[0] !== 'motion') continue;
     const key = t.path[2];
     const v = t.values[permNames[0]];
-    if (t.path[1] === 'duration') motionDur[key] = parseFloat(v); // "250ms" → 250
+    if (t.path[1] in motionMs) motionMs[t.path[1]][key] = parseFloat(v); // "250ms" → 250
     else if (t.path[1] === 'easing') motionEase[key] = (v.match(/-?\d*\.?\d+/g) || []).map(Number); // "cubic-bezier(a,b,c,d)" → [a,b,c,d]
   }
-  const motionObj = { duration: motionDur, easing: motionEase };
+  const motionObj = { ...motionMs, easing: motionEase };
   const motionBody = JSON.stringify(motionObj, null, 2);
   await writeFile(path.join(OUT, 'motion.js'), `// Generated by @mt/tokens. Raw motion values (ms + cubic-bezier arrays) for JS/Framer. Do not edit.\nexport const motion = ${motionBody};\n`, 'utf8');
+  const msType = (o: Record<string, number>) => `{ ${Object.keys(o).map((k) => `${JSON.stringify(k)}: number`).join('; ')} }`;
   await writeFile(
     path.join(OUT, 'motion.d.ts'),
-    `// Generated by @mt/tokens. Do not edit.\nexport declare const motion: {\n  duration: { ${Object.keys(motionDur).map((k) => `${k}: number`).join('; ')} };\n  easing: { ${Object.keys(motionEase).map((k) => `${k}: [number, number, number, number]`).join('; ')} };\n};\n`,
+    `// Generated by @mt/tokens. Do not edit.\nexport declare const motion: {\n  duration: ${msType(motionMs.duration)};\n  delay: ${msType(motionMs.delay)};\n  dwell: ${msType(motionMs.dwell)};\n  loop: ${msType(motionMs.loop)};\n  easing: { ${Object.keys(motionEase).map((k) => `${k}: [number, number, number, number]`).join('; ')} };\n};\n`,
     'utf8',
   );
 

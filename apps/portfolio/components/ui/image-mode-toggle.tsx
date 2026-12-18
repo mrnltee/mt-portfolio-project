@@ -26,7 +26,7 @@ export function ImageModeToggle({
       role="group"
       aria-label="Screenshot theme"
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-pill border border-border-default bg-background-surface p-0.5 shadow-raised",
+        "inline-flex items-center gap-25 rounded-pill border border-border-default bg-background-surface p-25 shadow-raised",
         className,
       )}
     >
@@ -41,7 +41,7 @@ export function ImageModeToggle({
             title={label}
             onClick={() => onValueChange(v)}
             className={cn(
-              "focus-ring inline-flex h-8 w-8 items-center justify-center rounded-pill transition-colors duration-fast ease-standard",
+              "focus-ring inline-flex h-400 w-400 items-center justify-center rounded-pill transition-colors duration-fast ease-standard",
               selected
                 ? "bg-action-accent-subtle text-action-on-accent-subtle"
                 : "text-text-secondary hover:bg-background-surface-subtle hover:text-text-primary",
@@ -77,7 +77,7 @@ export function ImageModeScope({
     <ImageModeProvider mode={mode}>
       <div data-image-mode={mode} className={cn("group/image-mode relative", className)}>
         {children}
-        <ImageModeToggle value={mode} onValueChange={setMode} className={cn("absolute right-4 top-4 z-10", toggleClassName)} />
+        <ImageModeToggle value={mode} onValueChange={setMode} className={cn("absolute right-200 top-200 z-10", toggleClassName)} />
       </div>
     </ImageModeProvider>
   );

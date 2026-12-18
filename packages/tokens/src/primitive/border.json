@@ -25,6 +25,12 @@
         "unit": "px"
       }
     },
+    "350": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
     "400": {
       "$value": {
         "value": 4,

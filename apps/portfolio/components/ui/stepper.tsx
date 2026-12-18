@@ -14,22 +14,22 @@ export function Stepper({ steps, current, className }: { steps: Step[]; current:
         const state = i < current ? "complete" : i === current ? "current" : "upcoming";
         return (
           <Fragment key={i}>
-            <li className="flex items-center gap-2">
+            <li className="flex items-center gap-100">
               <span
                 aria-current={state === "current" ? "step" : undefined}
                 className={cn(
-                  "grid h-7 w-7 shrink-0 place-items-center rounded-pill text-caption font-semibold",
+                  "grid h-350 w-350 shrink-0 place-items-center rounded-pill text-caption font-semibold",
                   state === "complete" && "bg-action-primary text-action-on-primary",
-                  state === "current" && "border-2 border-action-primary text-action-primary",
+                  state === "current" && "border-strong border-action-primary text-action-primary",
                   state === "upcoming" && "border border-border-strong text-text-tertiary",
                 )}
               >
-                {state === "complete" ? <Check className="h-4 w-4" /> : i + 1}
+                {state === "complete" ? <Check className="size-icon-sm" /> : i + 1}
               </span>
               <span className={cn("text-body-sm", state === "upcoming" ? "text-text-tertiary" : "text-text-primary")}>{step.label}</span>
             </li>
             {i < steps.length - 1 && (
-              <span className={cn("mx-3 h-px w-8 shrink-0", i < current ? "bg-action-primary" : "bg-border-default")} aria-hidden="true" />
+              <span className={cn("mx-150 h-px w-400 shrink-0", i < current ? "bg-action-primary" : "bg-border-default")} aria-hidden="true" />
             )}
           </Fragment>
         );

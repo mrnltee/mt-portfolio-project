@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const bannerVariants = cva("flex flex-wrap items-center gap-3 px-4 py-3 text-body-sm", {
+const bannerVariants = cva("flex flex-wrap items-center gap-150 px-200 py-150 text-body-sm", {
   variants: {
     variant: {
       neutral: "bg-background-surface-subtle text-text-primary",

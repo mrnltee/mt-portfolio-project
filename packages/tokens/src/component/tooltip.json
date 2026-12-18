@@ -18,6 +18,10 @@
     },
     "font-size": {
       "$value": "{text.caption.font-size}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{layout.width.xs}"
     }
   }
 }

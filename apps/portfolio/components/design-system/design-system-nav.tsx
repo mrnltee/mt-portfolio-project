@@ -98,9 +98,9 @@ function matchWords(value: string, search: string, keywords?: string[]) {
 }
 
 const groupHeading =
-  "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-text-tertiary";
+  "[&_[cmdk-group-heading]]:px-150 [&_[cmdk-group-heading]]:pb-75 [&_[cmdk-group-heading]]:pt-150 [&_[cmdk-group-heading]]:text-caption [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-text-tertiary";
 const itemClass =
-  "flex min-h-11 cursor-pointer items-center gap-3 rounded-field px-3 py-2 text-body-sm text-text-primary data-[selected=true]:bg-background-surface-subtle";
+  "flex min-h-touch-target cursor-pointer items-center gap-150 rounded-field px-150 py-100 text-body-sm text-text-primary data-[selected=true]:bg-background-surface-subtle";
 
 function CommandPalette({
   open,
@@ -153,7 +153,7 @@ function CommandPalette({
       }}
     >
       <DialogContent
-        className="top-[12vh] max-w-xl translate-y-0 overflow-hidden p-0 sm:p-0"
+        className="top-[12vh] max-w-dialog-xl translate-y-0 overflow-hidden p-0 sm:p-0"
         onCloseAutoFocus={(event) => {
           // Jump after the dialog has closed and unlocked scrolling; keep focus on the target, not the trigger.
           if (!pending.current) return;
@@ -167,24 +167,24 @@ function CommandPalette({
           Jump to a foundation or component, or copy a design token. Use the arrow keys to move and Enter to select.
         </DialogDescription>
         <Command label="Search the design system" loop value={selected} onValueChange={setSelected} filter={matchWords}>
-          <div className="flex items-center gap-3 border-b border-border-default pl-4 pr-14">
-            <Search className="h-5 w-5 shrink-0 text-text-tertiary" aria-hidden="true" />
+          <div className="flex items-center gap-150 border-b border-border-default pl-200 pr-700">
+            <Search className="size-icon-md shrink-0 text-text-tertiary" aria-hidden="true" />
             <Command.Input
               value={query}
               onValueChange={setQuery}
               placeholder="Search components and tokens…"
-              className="h-14 w-full bg-transparent text-body text-text-primary outline-none placeholder:text-text-tertiary"
+              className="h-700 w-full bg-transparent text-body text-text-primary outline-none placeholder:text-text-tertiary"
             />
           </div>
-          <Command.List className={cn("max-h-[min(60vh,28rem)] overflow-y-auto p-2", groupHeading)}>
-            <Command.Empty className="px-3 py-10 text-center text-body-sm text-text-secondary">
+          <Command.List className={cn("max-h-[min(60vh,theme(maxHeight.docs-command-list))] overflow-y-auto p-100", groupHeading)}>
+            <Command.Empty className="px-150 py-500 text-center text-body-sm text-text-secondary">
               Nothing matches “{query}”.
             </Command.Empty>
 
             <Command.Group heading="Foundations">
               {FOUNDATIONS.map((f) => (
                 <Command.Item key={f.id} value={itemValue(f.id)} onSelect={() => go(f.id)} className={itemClass}>
-                  <Hash className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+                  <Hash className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
                   {f.label}
                   {current(f.id)}
                 </Command.Item>
@@ -201,7 +201,7 @@ function CommandPalette({
                     onSelect={() => go(slugify(item))}
                     className={itemClass}
                   >
-                    <Hash className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+                    <Hash className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
                     {item}
                     {current(slugify(item))}
                   </Command.Item>
@@ -221,12 +221,12 @@ function CommandPalette({
                   >
                     {t.type === "color" ? (
                       <span
-                        className="h-4 w-4 shrink-0 rounded-control border border-border-default"
+                        className="h-200 w-200 shrink-0 rounded-control border border-border-default"
                         style={{ backgroundColor: `var(${t.cssVar})` }}
                         aria-hidden="true"
                       />
                     ) : (
-                      <Copy className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+                      <Copy className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
                     )}
                     <span className="min-w-0 truncate font-mono text-caption">{t.cssVar}</span>
                     <span className="ml-auto shrink-0 text-caption text-text-tertiary">{t.type}</span>
@@ -235,10 +235,10 @@ function CommandPalette({
               </Command.Group>
             )}
           </Command.List>
-          <div className="hidden items-center gap-4 border-t border-border-default px-4 py-2.5 text-caption text-text-tertiary sm:flex">
+          <div className="hidden items-center gap-200 border-t border-border-default px-200 py-125 text-caption text-text-tertiary sm:flex">
             <span>↑ ↓ to move</span>
-            <span className="inline-flex items-center gap-1">
-              <CornerDownLeft className="h-3.5 w-3.5" aria-hidden="true" /> to select
+            <span className="inline-flex items-center gap-50">
+              <CornerDownLeft className="h-175 w-175" aria-hidden="true" /> to select
             </span>
             <span>Esc to close</span>
           </div>
@@ -257,11 +257,11 @@ function SearchTrigger({ onOpen }: { onOpen: () => void }) {
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
-      className="focus-ring flex h-control-md w-full items-center gap-2 rounded-field border border-border-default bg-background-surface px-3 text-body-sm text-text-tertiary transition-colors duration-fast hover:border-border-strong hover:text-text-secondary"
+      className="focus-ring flex h-control-md w-full items-center gap-100 rounded-field border border-border-default bg-background-surface px-150 text-body-sm text-text-tertiary transition-colors duration-fast hover:border-border-strong hover:text-text-secondary"
     >
-      <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <Search className="size-icon-sm shrink-0" aria-hidden="true" />
       <span className="flex-1 text-left">Search</span>
-      <kbd className="rounded-control border border-border-default bg-background-surface-subtle px-1.5 font-sans text-caption text-text-secondary">
+      <kbd className="rounded-control border border-border-default bg-background-surface-subtle px-75 font-sans text-caption text-text-secondary">
         {shortcut}
       </kbd>
     </button>
@@ -294,7 +294,7 @@ function Sidebar({ active, onOpenSearch }: { active: string; onOpenSearch: () =>
         data-section={id}
         aria-current={isActive ? "location" : undefined}
         className={cn(
-          "focus-ring -ml-px block border-l-2 py-1 pl-3 text-body-sm transition-colors duration-fast",
+          "focus-ring -ml-px block border-l-strong py-50 pl-150 text-body-sm transition-colors duration-fast",
           isActive
             ? "border-action-primary font-medium text-text-primary"
             : "border-transparent text-text-secondary hover:border-border-strong hover:text-text-primary",
@@ -309,27 +309,27 @@ function Sidebar({ active, onOpenSearch }: { active: string; onOpenSearch: () =>
     <nav
       ref={navRef}
       aria-label="On this page"
-      className="hidden lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-auto lg:pb-10 lg:pr-2"
+      className="hidden lg:sticky lg:top-1000 lg:block lg:max-h-[calc(100vh-theme(spacing.1200))] lg:self-start lg:overflow-auto lg:pb-500 lg:pr-100"
     >
-      <div className="sticky top-0 z-10 bg-background-canvas pb-5">
+      <div className="sticky top-0 z-10 bg-background-canvas pb-250">
         <SearchTrigger onOpen={onOpenSearch} />
         <Link
           href="/design-system/sandbox"
-          className="focus-ring mt-2 flex h-control-md items-center gap-2 rounded-field px-3 text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:bg-background-surface-subtle hover:text-action-primary"
+          className="focus-ring mt-100 flex h-control-md items-center gap-100 rounded-field px-150 text-body-sm font-medium text-text-secondary transition-colors duration-fast hover:bg-background-surface-subtle hover:text-action-primary"
         >
-          <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" /> Open the sandbox
+          <FlaskConical className="size-icon-sm shrink-0" aria-hidden="true" /> Open the sandbox
         </Link>
       </div>
 
       <p className={headClass}>Foundations</p>
-      <ul className="mt-2 border-l border-border-default">
+      <ul className="mt-100 border-l border-border-default">
         {FOUNDATIONS.map((f) => (
           <li key={f.id}>{childLink(f.id, f.label)}</li>
         ))}
       </ul>
 
-      <p className={cn("mt-6", headClass)}>Components</p>
-      <ul className="mt-2 space-y-4">
+      <p className={cn("mt-300", headClass)}>Components</p>
+      <ul className="mt-100 space-y-200">
         {COMPONENT_TOC.map((cat) => {
           const id = slugify(cat.title);
           const inCategory = activeCategory === cat.title;
@@ -346,7 +346,7 @@ function Sidebar({ active, onOpenSearch }: { active: string; onOpenSearch: () =>
               >
                 {cat.title}
               </a>
-              <ul className="mt-1.5 border-l border-border-default">
+              <ul className="mt-75 border-l border-border-default">
                 {cat.items.map((item) => (
                   <li key={item}>{childLink(slugify(item), item)}</li>
                 ))}
@@ -364,19 +364,19 @@ function MobileBar({ active, onOpen }: { active: string; onOpen: () => void }) {
   const section = SECTIONS.find((s) => s.id === active);
   const where = section?.category && section.category !== section.label ? `${section.category} · ${section.label}` : section?.label;
   return (
-    <div className="sticky top-16 z-30 -mx-5 mb-8 border-b border-border-default bg-background-canvas/90 px-5 py-2 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:hidden">
+    <div className="sticky top-800 z-30 -mx-250 mb-400 border-b border-border-default bg-background-canvas/90 px-250 py-100 backdrop-blur-chrome sm:-mx-400 sm:px-400 lg:hidden">
       <button
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
-        className="focus-ring flex min-h-11 w-full items-center gap-3 rounded-field border border-border-default bg-background-surface px-3 text-left"
+        className="focus-ring flex min-h-touch-target w-full items-center gap-150 rounded-field border border-border-default bg-background-surface px-150 text-left"
       >
-        <Search className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+        <Search className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
         <span className="min-w-0 flex-1">
           <span className="block text-caption text-text-tertiary">On this page</span>
           <span className="block truncate text-body-sm font-medium text-text-primary">{where}</span>
         </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+        <ChevronDown className="size-icon-sm shrink-0 text-text-tertiary" aria-hidden="true" />
       </button>
     </div>
   );

@@ -18,6 +18,30 @@
     },
     "scrim": {
       "$value": "{color.overlay.scrim}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{layout.width.lg}"
+    },
+    "backdrop-blur": {
+      "$type": "dimension",
+      "$value": "{effect.blur.overlay}"
+    },
+    "max-width-sm": {
+      "$type": "dimension",
+      "$value": "{layout.width.sm}"
+    },
+    "max-width-md": {
+      "$type": "dimension",
+      "$value": "{layout.width.md}"
+    },
+    "max-width-xl": {
+      "$type": "dimension",
+      "$value": "{layout.width.xl}"
+    },
+    "max-width-2xl": {
+      "$type": "dimension",
+      "$value": "{layout.width.2xl}"
     }
   }
 }
