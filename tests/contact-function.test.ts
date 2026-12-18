@@ -4,7 +4,7 @@ import { handleContact } from "../functions/api/contact.ts";
 import { EMAIL } from "../apps/portfolio/lib/site.ts";
 
 const ENV = { RESEND_API_KEY: "re_test", TURNSTILE_SECRET_KEY: "ts_test" };
-const VALID = { name: "Ana", email: "ana@example.com", message: "Hello there", company: "", token: "tok" };
+const VALID = { name: "Ana", email: "ana@example.com", message: "Hello there", botcheck: "", token: "tok" };
 
 type Call = { url: string; init?: RequestInit };
 
@@ -51,11 +51,20 @@ test("valid + verified → 200, one Resend call", async () => {
   assert.equal(body.subject, "Portfolio message from Ana");
 });
 
-test("honeypot filled → 200, no fetch calls", async () => {
+test("trap field filled (e.g. by autofill) but Turnstile passes → the message is still sent", async () => {
   const { fn, calls } = stubFetch();
-  const res = await handleContact(post({ ...VALID, company: "Acme" }), ENV, fn);
+  const res = await handleContact(post({ ...VALID, botcheck: "Acme" }), ENV, fn);
   assert.equal(res.status, 200);
-  assert.equal(calls.length, 0);
+  assert.deepEqual(await res.json(), { ok: true });
+  assert.equal(calls.filter((c) => c.url === "https://api.resend.com/emails").length, 1);
+});
+
+test("trap field filled and Turnstile fails → fake 200 for the bot, no Resend call", async () => {
+  const { fn, calls } = stubFetch({ verified: false });
+  const res = await handleContact(post({ ...VALID, botcheck: "Acme" }), ENV, fn);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true });
+  assert.equal(resendCall(calls), undefined);
 });
 
 test("invalid fields → 400 with fields, no fetch calls", async () => {
