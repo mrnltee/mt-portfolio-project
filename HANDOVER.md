@@ -129,8 +129,8 @@ code.** These are what a quick review found, from most to least likely to be wor
 ## 7. Recent history (newest first)
 
 - **Contact form** on `/contact` that emails the owner through Resend, guarded by Cloudflare Turnstile and a honeypot.
-  Files: `components/sections/contact-form.tsx`, `lib/contact.ts`, `functions/api/contact.ts`, `tests/`. It stays
-  hidden until the owner finishes this one-time setup:
+  Files: `components/sections/contact-form.tsx`, `lib/contact.ts`, `functions/api/contact.ts`, `tests/`. Setup was done
+  in Dec 2026 (domain verified, sending-only key, Turnstile widget, site key set). To redo it on a new account:
   1. Verify `merneldesign.dev` in Resend (added to the owner's account Dec 2026; approve the Cloudflare DNS link Resend
      gives, then wait for "Verified").
   2. In Resend, create an API key with **sending access** to `merneldesign.dev` only.

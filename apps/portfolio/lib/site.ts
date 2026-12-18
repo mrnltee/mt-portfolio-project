@@ -24,7 +24,7 @@ export const BOOKING_URL: string = "";
  * secrets set in the Pages project's settings, never here: TURNSTILE_SECRET_KEY and RESEND_API_KEY
  * (see HANDOVER.md). Leave it empty to hide the form.
  */
-export const TURNSTILE_SITE_KEY: string = "";
+export const TURNSTILE_SITE_KEY: string = "0x4AAAAAAG1lAkM2QAVTS2IV";
 
 /** IANA zone for the "local time" card. */
 export const TIME_ZONE = "Asia/Manila";
