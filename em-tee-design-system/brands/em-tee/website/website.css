@@ -1,0 +1,7 @@
+/* Only em-tee: the logo as a project picture, and the illustration panel */
+.site-logo svg { height: 20px; }
+.brand-cover { background: var(--color-hero); color: var(--color-on-hero); }
+.brand-cover svg { width: min(56%, 560px); }
+.about-art { background: var(--il-bg); }
+.about-art svg { width: 100%; max-width: 480px; }
+.contact-links { display: grid; gap: var(--space-12); justify-items: start; }

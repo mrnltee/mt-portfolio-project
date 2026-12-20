@@ -1,0 +1,130 @@
+/* em-tee brand: colors, fonts and the parts only em-tee has. */
+:root {
+  --font-heading: "Familjen Grotesk", "Hanken Grotesk", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tracking-display: -0.02em;
+
+  /* Only em-tee: logo and illustration timing */
+  --dur-logo: 2000ms;
+  --dur-story: 1600ms;
+}
+
+:root, [data-theme=light] {
+  color-scheme: light;
+  --color-backdrop: rgba(28,18,24,.5);
+  --color-canvas: #FBF9FA;
+  --color-surface: #FFFFFF;
+  --color-raised: #FFFFFF;
+  --color-text: #1C1218;
+  --color-label: #3D3239;
+  --color-text-2: #6E606A;
+  --color-placeholder: #766A72;
+  --color-divider: #EBE4E8;
+  --color-control-border: #8F818A;
+  --color-button-border: #D3C6CD;
+  --color-action: #5E1A4A;
+  --color-on-action: #FFFFFF;
+  --color-action-hover: #4F153E;
+  --color-action-pressed: #3B1030;
+  --color-link: #A8205F;
+  --color-hover: #F5F1F3;
+  --color-pressed: #EBE4E8;
+  --color-error: #B23A0E;
+  --color-error-tint: #FDEDE6;
+  --color-on-error: #FFFFFF;
+  --color-error-hover: #9C320C;
+  --color-error-pressed: #832A0A;
+  --color-disabled: #F5F1F3;
+  --color-on-disabled: #766A72;
+  --color-locked: #F5F1F3;
+  --color-on-locked: #3D3239;
+  --color-skeleton: #EBE4E8;
+  --color-success: #1F7A33;
+  --color-warning: #8A5A00;
+  /* The arrow in select fields: the same color as --color-text-2 */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E606A' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --color-heading: #3B1030;
+  --color-link-visited: #6B4A7A;
+  --color-hero: #3B1030;
+  --color-on-hero: #FFFFFF;
+  --color-hero-action: #C9D86A;
+  --color-on-hero-action: #3B1030;
+  --color-hero-action-hover: #D6E285;
+  --color-hero-action-pressed: #B4C254;
+  --color-logo: #3B1030;
+  --chart-1: #B0306E;
+  --chart-2: #C98412;
+  --chart-3: #3F63C9;
+  --chart-4: #7C9420;
+  --chart-5: #8A5BC4;
+
+  /* Only em-tee: illustrations */
+  --il-bar: #3B1030;
+  --il-two: #B79AAD;
+  --il-sheet: #FFFFFF;
+  --il-line: #D3C6CD;
+  --il-focus: #C9D86A;
+  --il-ink: #3B1030;
+  --il-shade: #96A646;
+  --il-bg: #EBE4E8;
+}
+
+[data-theme=dark] {
+  color-scheme: dark;
+  --color-backdrop: rgba(0,0,0,.6);
+  --color-canvas: #150C12;
+  --color-surface: #1F141B;
+  --color-raised: #2B1D26;
+  --color-text: #F6F0F3;
+  --color-label: #F6F0F3;
+  --color-text-2: #BFB0B9;
+  --color-placeholder: #A8989F;
+  --color-divider: rgba(255,255,255,.1);
+  --color-control-border: #8A7983;
+  --color-button-border: #55444E;
+  --color-action: #CFA0E8;
+  --color-on-action: #150C12;
+  --color-action-hover: #DDB8F1;
+  --color-action-pressed: #B184CC;
+  --color-link: #CFA0E8;
+  --color-hover: #2B1D26;
+  --color-pressed: #392833;
+  --color-error: #FF8F6B;
+  --color-error-tint: #4A2012;
+  --color-on-error: #150C12;
+  --color-error-hover: #FFA88B;
+  --color-error-pressed: #E57752;
+  --color-disabled: #2B1D26;
+  --color-on-disabled: #A8989F;
+  --color-locked: #150C12;
+  --color-on-locked: #BFB0B9;
+  --color-skeleton: #392833;
+  --color-success: #7FD98C;
+  --color-warning: #FFCD57;
+  /* The arrow in select fields: the same color as --color-text-2 */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFB0B9' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --color-heading: #F6F0F3;
+  --color-link-visited: #CFA0E8;
+  --color-hero: #3B1030;
+  --color-on-hero: #FFFFFF;
+  --color-hero-action: #C9D86A;
+  --color-on-hero-action: #3B1030;
+  --color-hero-action-hover: #D6E285;
+  --color-hero-action-pressed: #B4C254;
+  --color-logo: #FFFFFF;
+  --chart-1: #D9578F;
+  --chart-2: #C4821E;
+  --chart-3: #6384E0;
+  --chart-4: #8A9C30;
+  --chart-5: #A67FDB;
+
+  /* Only em-tee: illustrations */
+  --il-bar: #CFA0E8;
+  --il-two: #7A5A70;
+  --il-sheet: #F6F0F3;
+  --il-line: #BFB0B9;
+  --il-focus: #C9D86A;
+  --il-ink: #3B1030;
+  --il-shade: #96A646;
+  --il-bg: #1F141B;
+}

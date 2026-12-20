@@ -1,0 +1,108 @@
+/* Starter brand. Copy the _starter folder, rename it, then replace every value.
+   Plain greys and system fonts on purpose, so an unfinished brand is easy to spot.
+   Build it to check that nothing is missing and the contrast is high enough. */
+:root {
+  --font-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tracking-display: -0.02em;
+}
+
+:root, [data-theme=light] {
+  color-scheme: light;
+  --color-backdrop: rgba(0,0,0,.5);
+  --color-canvas: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-raised: #FFFFFF;
+  --color-text: #181818;
+  --color-label: #333333;
+  --color-text-2: #666666;
+  --color-placeholder: #707070;
+  --color-divider: #E6E6E6;
+  --color-control-border: #858585;
+  --color-button-border: #CFCFCF;
+  --color-action: #262626;
+  --color-on-action: #FFFFFF;
+  --color-action-hover: #3D3D3D;
+  --color-action-pressed: #181818;
+  --color-link: #1F5FBF;
+  --color-hover: #F2F2F2;
+  --color-pressed: #E6E6E6;
+  --color-error: #B3261E;
+  --color-error-tint: #FCECEA;
+  --color-on-error: #FFFFFF;
+  --color-error-hover: #9A1F18;
+  --color-error-pressed: #801912;
+  --color-disabled: #F2F2F2;
+  --color-on-disabled: #707070;
+  --color-locked: #F2F2F2;
+  --color-on-locked: #333333;
+  --color-skeleton: #E6E6E6;
+  --color-success: #1F7A33;
+  --color-warning: #8A5A00;
+  /* The arrow in select fields: the same color as --color-text-2 */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --color-heading: #181818;
+  --color-link-visited: #6B4A7A;
+  --color-hero: #262626;
+  --color-on-hero: #FFFFFF;
+  --color-hero-action: #FFFFFF;
+  --color-on-hero-action: #181818;
+  --color-hero-action-hover: #E6E6E6;
+  --color-hero-action-pressed: #CFCFCF;
+  --color-logo: #181818;
+  --chart-1: #00806B;
+  --chart-2: #7A5AC8;
+  --chart-3: #C2560C;
+  --chart-4: #2A78D6;
+  --chart-5: #B5387F;
+}
+
+[data-theme=dark] {
+  color-scheme: dark;
+  --color-backdrop: rgba(0,0,0,.6);
+  --color-canvas: #121212;
+  --color-surface: #1C1C1C;
+  --color-raised: #272727;
+  --color-text: #F2F2F2;
+  --color-label: #F2F2F2;
+  --color-text-2: #B8B8B8;
+  --color-placeholder: #A0A0A0;
+  --color-divider: rgba(255,255,255,.1);
+  --color-control-border: #808080;
+  --color-button-border: #4D4D4D;
+  --color-action: #E6E6E6;
+  --color-on-action: #121212;
+  --color-action-hover: #FFFFFF;
+  --color-action-pressed: #CFCFCF;
+  --color-link: #8DB8F5;
+  --color-hover: #272727;
+  --color-pressed: #363636;
+  --color-error: #FF8F7A;
+  --color-error-tint: #4A1C16;
+  --color-on-error: #121212;
+  --color-error-hover: #FFA796;
+  --color-error-pressed: #E57664;
+  --color-disabled: #272727;
+  --color-on-disabled: #A0A0A0;
+  --color-locked: #121212;
+  --color-on-locked: #B8B8B8;
+  --color-skeleton: #363636;
+  --color-success: #7FD98C;
+  --color-warning: #FFCD57;
+  /* The arrow in select fields: the same color as --color-text-2 */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8B8B8' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --color-heading: #F2F2F2;
+  --color-link-visited: #C3A6DB;
+  --color-hero: #262626;
+  --color-on-hero: #FFFFFF;
+  --color-hero-action: #FFFFFF;
+  --color-on-hero-action: #181818;
+  --color-hero-action-hover: #E6E6E6;
+  --color-hero-action-pressed: #CFCFCF;
+  --color-logo: #FFFFFF;
+  --chart-1: #0FA08A;
+  --chart-2: #9A7FE6;
+  --chart-3: #DB6B24;
+  --chart-4: #4A94E8;
+  --chart-5: #DB5C9E;
+}

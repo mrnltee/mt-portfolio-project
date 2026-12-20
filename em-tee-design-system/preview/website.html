@@ -1,0 +1,55 @@
+<a class=skip href="#main">Skip to content</a>
+<header class=site-header><div class=inner>
+<a class=site-logo href="#top" aria-label="{{name}}, home"><!--part logo-header-->{{name}}<!--/part--></a>
+<nav class=site-nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a class=button href="#contact">Start a project</a></nav>
+<button class="icon-button menu-button" aria-label="Open menu" aria-haspopup=dialog>{{icon:menu}}</button>
+</div></header>
+<dialog class=menu-drawer aria-label="Menu"><button class=icon-button aria-label="Close menu">{{icon:close}}</button><nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a></nav><a class="button large" href="#contact">Start a project</a></dialog>
+
+<main class=page id=main>
+<section class=hero id=top aria-label="Introduction"><div class=inner><div>
+<!--part site-hero--><h1>[What you do, in one short line]</h1><p>[Who it is for and what they end up with, in one sentence.]</p><!--/part-->
+<a class="button large on-hero" href="#contact">Start a project</a></div><!--part site-hero-art--><!--/part--></div></section>
+
+<section class=inner id=work aria-labelledby=work-h><div class=section-head><h2 id=work-h>Selected work</h2></div>
+<ul class=work>
+<!--part site-work--><li><a href="{{case}}"><div class="picture placeholder">[Project picture, 1200 by 560]</div><h3>[Project name]</h3><p class="muted small">[What you made]</p></a></li>
+<li><div class="picture placeholder">[Project picture, 700 by 400]</div><h3>[Project name]</h3><p class="muted small">[What you made]</p></li>
+<li><div class="picture placeholder">[Project picture, 500 by 400]</div><h3>[Project name]</h3><p class="muted small">[What you made]</p></li><!--/part-->
+</ul></section>
+
+<section class=inner id=services aria-labelledby=services-h><div class=section-head><h2 id=services-h>Services</h2></div>
+<ul class=services>
+<!--part site-services--><li><h3>[Service]</h3><div><p>[What it does for the client.]</p><p class=gets>You get: [the things you hand over].</p></div></li>
+<li><h3>[Service]</h3><div><p>[What it does for the client.]</p><p class=gets>You get: [the things you hand over].</p></div></li>
+<li><h3>[Service]</h3><div><p>[What it does for the client.]</p><p class=gets>You get: [the things you hand over].</p></div></li><!--/part-->
+</ul></section>
+
+<section class=inner id=process aria-labelledby=process-h><div class=section-head><h2 id=process-h>How a project runs</h2></div>
+<ol class=steps>
+<!--part site-process--><li><h3>[Step]</h3><p>[What happens, and what the client does.]</p></li><li><h3>[Step]</h3><p>[What happens, and what the client does.]</p></li><li><h3>[Step]</h3><p>[What happens, and what the client does.]</p></li><li><h3>[Step]</h3><p>[What happens, and what the client does.]</p></li><!--/part-->
+</ol></section>
+
+<!--part site-quote-section--><section class=inner aria-label="Client quote"><figure class=quote><blockquote>[A client’s own words, with their permission. Leave this section out until you have one.]</blockquote><figcaption>[Name, role, company]</figcaption></figure></section><!--/part-->
+
+<section class=inner id=about aria-labelledby=about-h><div class=about><!--part site-about-picture--><div class="picture placeholder">[Photo of the person or team, 500 by 440]</div><!--/part--><div class=prose>
+<!--part site-about--><h2 id=about-h>About [name]</h2><p>[Who does the work, and how they like to work.]</p><!--/part-->
+</div></div></section>
+
+<section class="inner two-column" aria-labelledby=questions-h><div class=section-head><h2 id=questions-h>Questions</h2></div><div class=questions>
+<!--part site-questions--><details><summary>[A question clients ask]</summary><p>[A short, direct answer.]</p></details><details><summary>[A question clients ask]</summary><p>[A short, direct answer.]</p></details><!--/part-->
+</div></section>
+
+<section class="inner two-column" id=contact aria-labelledby=contact-h><div class=section-head><h2 id=contact-h>Start a project</h2><p class=muted><!--part site-contact-->[What happens after someone sends this.]<!--/part--></p></div>
+<!--part site-form--><form class=enquiry novalidate>
+<div class=field><label for=c-name>Your name</label><input id=c-name name=name autocomplete=name required aria-describedby=c-name-e data-error="Enter your name."><p class=error id=c-name-e></p></div>
+<div class=field><label for=c-email>Email</label><input id=c-email name=email type=email autocomplete=email spellcheck=false required aria-describedby=c-email-e data-error="Enter a full email address, such as sam@example.com."><p class=error id=c-email-e></p></div>
+<div class=field><label for=c-service>What do you need?</label><select id=c-service name=service><option>[Service]<option>[Service]<option>Not sure yet</select></div>
+<div class=field><label for=c-about>About the project</label><textarea id=c-about name=about required aria-describedby="c-about-h c-about-e" data-error="Write a sentence or two about the project."></textarea><p class=help id=c-about-h>What it is for, and when you need it.</p><p class=error id=c-about-e></p></div>
+<button class="button large">Send enquiry</button><p class="sent small" role=status tabindex=-1></p>
+</form><!--/part--></section>
+</main>
+<footer class=site-footer><div class=inner>
+<div><span class=site-logo><!--part logo-header-->{{name}}<!--/part--></span><p><!--part site-footer-text-->[One line: what you do]<!--/part--></p></div>
+<nav aria-label="Footer"><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><!--part footer-links--><!--/part--></ul></nav>
+</div></footer>
