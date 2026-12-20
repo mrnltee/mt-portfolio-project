@@ -251,7 +251,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     solution: {
-      body: "Thirty-two screens per platform in iOS HIG and Android Material 3, light and dark, across seven wired flows: route planning, account linking, account settings, balances, reload, edge states and navigation. Each state that could mislead has its own screen, and Start stays available.",
+      body: "Thirty-two screens per platform in iOS HIG and Android Material 3, light and dark, across seven wired flows: route and breakdown, shortfall and reload, connecting RFID, managing accounts, reload recovery, edge states and offline fallback. Each state that could mislead has its own screen, and Start stays available.",
       gallery: [
         {
           label: "Route results",
@@ -482,7 +482,7 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Claude Code", "HTML & CSS", "Design tokens"],
     platforms: ["Web"],
     summary:
-      "The brand for my design practice, and a design system in two layers: a base I can reuse for any client, with em-tee's look on top.",
+      "The brand for my design practice, and a two-layer design system: a base for any client, with em-tee's look on top.",
     coverLabel: "em-tee home page: \"Digital design, from the first idea to the working site.\"",
     websiteUrl: EM_TEE_LIVE ? EM_TEE_URL : undefined,
     cover: `${EM_TEE}/home.png`,
@@ -502,7 +502,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "An animation where the letters stay solid",
-        body: "The animation shows how the mark is made: the hyphen joins the t, the letters close up, and the e's step back. One version faded part of the m and the change was harder to follow, so I went back. The rule now is that the m, the hyphen and the t never fade.",
+        body: "The animation shows how the mark is made: the hyphen joins the t, the letters close up, and the e's step back. One version faded part of the m, which made the change harder to follow. Now the m, the hyphen and the t never fade.",
         imageLabel: "Four moments of the logo animation, from \"em-tee\" with a hyphen to the joined mark between faded e's",
         image: `${EM_TEE}/logo-motion.png`,
       },
@@ -522,9 +522,9 @@ export const caseStudies: CaseStudy[] = [
     solution: {
       body: "One small script joins the base and a brand into written rules, a live component page and website pages. If a color is missing, or text would be too faint to read, it stops and names the color.",
       gallery: [
-        { label: "Cards and lists", caption: "Cards are for objects and tasks. Everything else sits in the open.", image: `${EM_TEE}/cards-light.png`, imageDark: `${EM_TEE}/cards-dark.png` },
+        { label: "Cards and lists", caption: "Cards are for objects and tasks, and everything else sits in the open.", image: `${EM_TEE}/cards-light.png`, imageDark: `${EM_TEE}/cards-dark.png` },
         { label: "Icons", caption: "35 icons, each drawn in combined, outline and solid styles.", image: `${EM_TEE}/icons.png` },
-        { label: "Illustration", caption: "The bar from the logo runs through each picture. Green marks what it is about.", image: `${EM_TEE}/illustration.png` },
+        { label: "Illustration", caption: "The bar from the logo runs through each picture, and green marks what it is about.", image: `${EM_TEE}/illustration.png` },
         { label: "Website sections", caption: "Services as rows: what each one does, and what the client gets.", image: `${EM_TEE}/services.png` },
       ],
     },
