@@ -34,6 +34,16 @@ const swirlProto = (nodeId: string) => {
   };
 };
 
+/** Full-screen and embed links that open the Google Maps PH Tolls Figma prototype on a given start screen. */
+const gmapsTollsProto = (nodeId: string) => {
+  const base = "6zJCuPWLImpzy3qkUZxb23/Google-Maps-PH-Tolls-%E2%80%94-Concept-Case-Study";
+  const node = `node-id=${nodeId.replace(":", "-")}&starting-point-node-id=${encodeURIComponent(nodeId)}&content-scaling=fixed`;
+  return {
+    url: `https://www.figma.com/proto/${base}?${node}&scaling=scale-down`,
+    embedUrl: `https://embed.figma.com/proto/${base}?${node}&scaling=scale-down-width&hide-ui=1&embed-host=share`,
+  };
+};
+
 /**
  * LIVE projects — everything exported as `caseStudies` renders on the home grid,
  * the /case-studies filter, and its own /case-studies/[slug] page.
@@ -161,12 +171,29 @@ export const caseStudies: CaseStudy[] = [
     role: "Product Designer (independent concept)",
     timeframe: "May 2025 – Dec 2026",
     category: "Mobile",
-    tools: ["Figma", "Desk research", "Design tokens", "State mapping"],
+    tools: ["Figma", "Desk research", "Design tokens", "React"],
     platforms: ["iOS", "Android"],
     summary:
       "A concept that adds peso toll estimates to Google Maps in the Philippines and checks your Easytrip and Autosweep balances before you drive.",
     coverLabel: "Route details with an estimated toll card and a toll readiness block, one card per RFID account",
     coverAspect: "portrait",
+    websiteUrl: "https://google-ph-tolls-case-study.merneldesign.dev",
+    prototypeUrl: gmapsTollsProto("7:4").url,
+    prototypeEmbedUrl: gmapsTollsProto("7:4").embedUrl,
+    prototypeAndroid: {
+      ...gmapsTollsProto("40:47"),
+      poster: `${GMAPS_TOLLS}/android-route-details.png`,
+      posterDark: `${GMAPS_TOLLS}/android-route-details-dark.png`,
+    },
+    prototypeFlows: [
+      { label: "Route & breakdown", links: { ios: gmapsTollsProto("7:4"), android: gmapsTollsProto("40:47") } },
+      { label: "Shortfall & reload", links: { ios: gmapsTollsProto("7:102"), android: gmapsTollsProto("40:88") } },
+      { label: "Connect RFID", links: { ios: gmapsTollsProto("10:141"), android: gmapsTollsProto("40:223") } },
+      { label: "Manage accounts", links: { ios: gmapsTollsProto("10:430"), android: gmapsTollsProto("40:366") } },
+      { label: "Reload recovery", links: { ios: gmapsTollsProto("12:562"), android: gmapsTollsProto("40:655") } },
+      { label: "Edge states", links: { ios: gmapsTollsProto("11:371"), android: gmapsTollsProto("40:429") } },
+      { label: "Offline fallback", links: { ios: gmapsTollsProto("13:756"), android: gmapsTollsProto("40:872") } },
+    ],
     figmaFileUrl: "https://www.figma.com/design/6zJCuPWLImpzy3qkUZxb23/Google-Maps-PH-Tolls-%E2%80%94-Concept-Case-Study?node-id=31-1090",
     cover: `${GMAPS_TOLLS}/route-details-light.png`,
     coverDark: `${GMAPS_TOLLS}/route-details.png`,
@@ -175,9 +202,9 @@ export const caseStudies: CaseStudy[] = [
     tint: "blue",
     contribution: [
       "Studied three screenshots of the current app, keeping what I saw apart from what I assumed.",
-      "Researched how Philippine tolls are priced and paid: TRB rate matrices, Easytrip, Autosweep and One RFID.",
-      "Wrote the rules for totals, shortfalls and reloads per account, and for when to withhold a figure.",
-      "Designed 31 screens in light and dark across five flows, updated in December 2026 for new rates and One RFID.",
+      "Researched Philippine toll pricing and payment rules: TRB Class 1 to 3 matrices, Easytrip, Autosweep and One RFID.",
+      "Wrote the rules for per-account totals, shortfalls and reloads, and for withholding stale or unconfirmed balances.",
+      "Designed 32 screens per platform for iOS HIG and Android Material 3 in light and dark across seven wired flows, plus a live interactive web prototype.",
     ],
     problem: [
       "Plan a drive from Gen. Trias to La Union and Google Maps says the route has tolls. It doesn't say how much, which RFID account pays for which stretch, or whether either has enough load.",
@@ -190,10 +217,15 @@ export const caseStudies: CaseStudy[] = [
         imageLabel: "The current Google Maps route details: \"This route has tolls.\" with no amount and no account information",
         aspect: "portrait",
         image: `${GMAPS_TOLLS}/ref-route-details.png`,
+        compareWith: {
+          image: `${GMAPS_TOLLS}/route-details-light.png`,
+          imageDark: `${GMAPS_TOLLS}/route-details.png`,
+          imageLabel: "Proposed route details with estimated tolls (₱1,432) and separate Easytrip and Autosweep readiness cards",
+        },
       },
       {
         heading: "Pricing each trip from TRB matrices",
-        body: "Each tolled section is priced from the Toll Regulatory Board's published matrix for the vehicle class and the entry and exit points. Rates changed several times during the project, so every total shows the date it was checked.",
+        body: "Each tolled section is priced from the Toll Regulatory Board's published three-class matrix (Class 1 to 3 by axle count and 7.5 ft height clearance) for the entry and exit plazas. Every total shows the date rates were checked.",
         imageLabel: "Toll breakdown with each section, its operator and RFID account, and a subtotal per account",
         aspect: "portrait",
         image: `${GMAPS_TOLLS}/toll-breakdown-light.png`,
@@ -217,7 +249,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     solution: {
-      body: "Thirty-one screens in light and dark across five flows: route planning, account linking, balances, reload and navigation. Each state that could mislead has its own screen, such as a partial rate, an outage or a pending credit. A shortfall shows a warning and a reload button, and Start stays available.",
+      body: "Thirty-two screens per platform in iOS HIG and Android Material 3, light and dark, across seven wired flows: route planning, account linking, account settings, balances, reload, edge states and navigation. Each state that could mislead has its own screen, and Start stays available.",
       gallery: [
         {
           label: "Route results",
@@ -235,7 +267,7 @@ export const caseStudies: CaseStudy[] = [
         },
         {
           label: "Partial estimate",
-          caption: "A section with no verified rate is named, and the total is shown as a minimum.",
+          caption: "An unverified section (TPLEX Extension) is named, and the total is shown as a minimum.",
           aspect: "portrait",
           image: `${GMAPS_TOLLS}/data-incomplete-light.png`,
           imageDark: `${GMAPS_TOLLS}/data-incomplete.png`,
@@ -251,7 +283,7 @@ export const caseStudies: CaseStudy[] = [
     },
     outcome: {
       summary:
-        "An untested concept: no interviews or analytics were run. The estimate is mostly a data question. Reading balances inside Maps would need agreements with MPTC and SMC, since no public API was found. Without them, Maps can still show the estimate and hand off to the provider's app.",
+        "An untested concept with a six-task driver test plan ready to run. The estimate is mostly a data question. Reading balances inside Maps would need agreements with MPTC and SMC; without them, Maps can still show the estimate and hand off to the provider's app.",
     },
   },
   {
