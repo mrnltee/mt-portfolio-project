@@ -5,7 +5,7 @@ Two layers. The **base** is shared by every project. A **brand** sits on top of 
 | Folder | What is in it |
 |--------|---------------|
 | `base` | `BASE.md` (the rules), `tokens.css` (spacing, corners, timing, shadows), `website.css` (website sections), icons |
-| `brands/em-tee` | `BRAND.md`, `brand.css`, logo, illustrations, and `website` with the words and pictures of its site |
+| `brands/em-tee` | `BRAND.md`, `brand.css`, logo, illustrations, `website` with the words and pictures of its site, and `applications` with the brand mockups |
 | `brands/_starter` | A plain grey brand to copy for a client |
 | `built` | For each brand: the rules, a component preview, a website home page and a case study |
 | `preview` | The pages the brands share |
@@ -22,9 +22,13 @@ Claude can do all five steps. Ask for "a new brand on my base" and give it the c
 
 ## Make a website
 
-`built/<brand>-website.html` and `built/<brand>-case-study.html` show every website section. Square brackets mark what to fill in. To replace a part for one brand, add a file with that part's name to `brands/<brand>/website`, for example `site-hero.html`. An empty file removes the part.
+`built/<brand>-website.html` and `built/<brand>-case-study.html` show every website section. Square brackets mark what to fill in. To replace a part for one brand, add a file with that part's name to `brands/<brand>/website`, for example `site-hero.html`. An empty file removes the part. A brand's `header.js`, in `preview` or `website`, runs on every page; em-tee's plays its logo once per visit.
 
 Add `site.json` (address, title, description, and a description of the system) there too, and the build also makes `built/<brand>-site`: a folder ready to put online. The design system is its first page, the website is at `/services` and the case study at `/case-study`. em-tee's own site is made this way.
+
+## Brand mockups
+
+`brands/em-tee/applications/mockups.js` draws em-tee on banners, signs, stationery, clothing and devices, from the real logo files and colors. Build em-tee first (the tablet shows the live site), then run `node em-tee-design-system/brands/em-tee/applications/mockups.js` from the repo root. It saves the pictures for the portfolio's em-tee tab and writes `built/em-tee-mockups.html` to see them all on one page.
 
 ## Change something
 

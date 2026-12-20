@@ -234,7 +234,7 @@ Interface motion follows the base. The logo and illustrations move like the bar 
 
 | Part | Motion |
 |------|--------|
-| **Logo** | The hyphen hooks the t and pulls it into the m, which locks into the mark. `--dur-logo`, `2000ms`, see Logo Animation. Once, on a splash screen or in a video; never in the site header |
+| **Logo** | The hyphen hooks the t and pulls it into the m, which locks into the mark. `--dur-logo`, `2000ms`, see Logo Animation. Once, on a splash screen or in a video. The site header plays only Rise and Hook |
 | **Illustration** | Pages run along the bar, drop into place and stop. `120ms` between pages, played once. `--dur-story`, at most `1600ms` in all |
 
 ### Logo Animation
@@ -257,3 +257,4 @@ It starts as "em-tee" with a normal hyphen and ends as e + mark + ee. Every move
 - To replay, fade out in `150ms`, fade the first frame in over `250ms`, then play. Never jump back
 - Play once and hold the last frame. The e's are the only part that changes tone: same color at `50%`, never a second color. No bounce or glow
 - Use the file `logo/logo-animation.html`; do not rebuild the shapes by hand
+- **In the site header:** only Rise and Hook (`60–860ms`, same curve), so it ends on the wordmark. Once per visit, and not at all when the reader asks for less motion. `preview/header.js` does this on every page of the site

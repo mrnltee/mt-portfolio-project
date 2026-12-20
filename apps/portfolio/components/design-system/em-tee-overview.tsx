@@ -33,6 +33,22 @@ const PREVIEWS = [
   { src: "illustration", title: "Illustration", detail: "The bar from the logo carries the work through each picture.", alt: "Four em-tee illustrations built from bars, pages and people" },
 ];
 
+const MOCKUPS = [
+  { src: "banner", title: "Roll-up banners", detail: "A plum and a white version, each with the logo at the top.", alt: "Two roll-up banners, one plum and one white, each with the em-tee wordmark at the top and an illustration below" },
+  { src: "signage", title: "Shop front", detail: "The wordmark on a plum fascia, an illustration on the window.", alt: "A shop front with the white em-tee wordmark on a plum fascia above two windows and a door" },
+  { src: "letterhead", title: "Letterhead and envelope", detail: "The wordmark top left, the web address in the footer.", alt: "A letterhead and an envelope, each with the plum em-tee wordmark in the top left corner" },
+  { src: "business-cards", title: "Business cards", detail: "The wordmark alone on the front, the details on the back.", alt: "Two business cards: a plum front with the white wordmark, and a white back with a name and web address" },
+  { src: "mugs", title: "Mugs", detail: "The plum wordmark on white, the white mark on plum.", alt: "A white mug with the plum em-tee wordmark beside a plum mug with the white em-tee mark" },
+  { src: "van", title: "Van", detail: "A large wordmark on the side, the web address on a plum band.", alt: "A white van with a large plum em-tee wordmark on its side and the web address on a plum band" },
+  { src: "polo", title: "Polo shirt", detail: "The small mark on the chest, with white tipping on the collar and sleeves.", alt: "A plum polo shirt with the white em-tee mark on the chest and white stripes on the collar and sleeves" },
+  { src: "caps", title: "Caps", detail: "The wordmark on plum, the mark on off-white.", alt: "A plum cap with the white em-tee wordmark beside an off-white cap with the plum mark" },
+  { src: "jacket", title: "Jacket", detail: "The wordmark in white across the back.", alt: "The back of a dark jacket with the white em-tee wordmark across the shoulders" },
+  { src: "phone-cases", title: "Phone cases", detail: "The mark large on plum, the wordmark small on off-white.", alt: "Two phone cases: plum with a large white em-tee mark, and off-white with a small plum wordmark" },
+  { src: "luggage", title: "Luggage tag", detail: "The wordmark on the tag, the case left plain.", alt: "A plum suitcase with a white luggage tag that carries the em-tee wordmark" },
+  { src: "laptop", title: "Laptop stickers", detail: "The app icon, the wordmark and two illustrations, spaced apart.", alt: "A laptop lid with four em-tee stickers: the app icon, two illustrations and the wordmark" },
+  { src: "tablet", title: "Tablet", detail: "The em-tee services page on a tablet.", alt: "A tablet showing the em-tee services page with its plum hero and pear button" },
+];
+
 const sectionClass = "border-t border-border-default py-600 sm:py-800";
 const h3 = "font-display text-h2 font-bold text-text-primary";
 
@@ -117,6 +133,29 @@ export function EmTeeOverview() {
               />
               <h4 className="mt-150 font-display text-h4 font-semibold text-text-primary">{p.title}</h4>
               <p className="mt-50 text-body-sm text-text-secondary">{p.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="em-tee-in-use" className={sectionClass}>
+        <h3 id="em-tee-in-use" className={h3}>
+          The brand in use
+        </h3>
+        <p className="mt-150 max-w-measure text-body text-text-secondary">
+          Mockups of em-tee on print, signs, clothing and devices, drawn to the logo rules in the brand file.
+        </p>
+        <ul className="mt-400 grid gap-x-300 gap-y-500 sm:grid-cols-2 lg:grid-cols-3">
+          {MOCKUPS.map((m) => (
+            <li key={m.src}>
+              <ImagePlaceholder
+                label={m.alt}
+                src={`${IMG}/brand/${m.src}.png`}
+                zoomable
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 368px"
+              />
+              <h4 className="mt-150 font-display text-h4 font-semibold text-text-primary">{m.title}</h4>
+              <p className="mt-50 text-body-sm text-text-secondary">{m.detail}</p>
             </li>
           ))}
         </ul>
