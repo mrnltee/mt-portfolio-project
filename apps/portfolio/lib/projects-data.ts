@@ -176,7 +176,7 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Figma", "Desk research", "Design tokens", "React"],
     platforms: ["iOS", "Android"],
     summary:
-      "A concept that adds peso toll estimates to Google Maps in the Philippines and checks your Easytrip and Autosweep balances before you drive.",
+      "A concept for Google Maps in the Philippines: peso toll estimates, plus Easytrip and Autosweep balance checks before you drive.",
     coverLabel: "Route details with an estimated toll card and a toll readiness block, one card per RFID account",
     coverAspect: "portrait",
     websiteUrl: "https://google-ph-tolls-case-study.merneldesign.dev",
