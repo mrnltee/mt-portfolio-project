@@ -16,7 +16,7 @@ export const CATEGORIES: Category[] = [
  */
 const img = (slug: string) => `/images/case-studies/${slug}`;
 
-const EXTRACTLY = img("extractly-document-ai");
+const EXTRACTIFY = img("extractify-document-ai");
 const MAYBAHABA = img("maybahaba-flood-reports");
 const HOR = img("house-of-retrievers-ph");
 const HOR_APP = img("house-of-retrievers-ph-app");
@@ -405,66 +405,68 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: "extractly-document-ai",
-    title: "Extractly: Document AI",
+    slug: "extractify-document-ai",
+    title: "Extractify: Document AI",
     role: "Lead Product Designer",
     timeframe: "2025 – 2026",
     category: "AI Products",
-    tools: ["Figma", "FigJam", "Dovetail", "Linear"],
+    tools: ["Figma", "FigJam", "Dovetail", "Linear", "React"],
     summary:
       "A platform for teams that process high volumes of financial documents, covering intake, extraction, exceptions and posting.",
-    coverLabel: "Extractly operations dashboard: queue health, pipeline status, and work that needs attention",
-    cover: `${EXTRACTLY}/dashboard-light.png`,
-    coverDark: `${EXTRACTLY}/dashboard.png`,
+    coverLabel: "Extractify operations dashboard: queue health, pipeline status, and work that needs attention",
+    websiteUrl: "https://extractify-case-study.merneldesign.dev",
+    figmaFileUrl: "https://www.figma.com/design/SobYu7NSNFoKXgdj1DXPQN/MT-DocThread",
+    cover: `${EXTRACTIFY}/dashboard-light.png`,
+    coverDark: `${EXTRACTIFY}/dashboard.png`,
     tone: 3,
     featured: true,
-    tint: "violet",
+    tint: "blue",
     band: {
       media: "browser",
-      images: [{ src: `${EXTRACTLY}/dashboard-light.png`, srcDark: `${EXTRACTLY}/dashboard.png`, label: "Extractly operations dashboard: queue health, pipeline status, and work that needs attention" }],
+      images: [{ src: `${EXTRACTIFY}/dashboard-light.png`, srcDark: `${EXTRACTIFY}/dashboard.png`, label: "Extractify operations dashboard: queue health, pipeline status, and work that needs attention" }],
       highlight: { label: "What I designed", value: "The work queue, the review screen and shared quality analytics" },
     },
     problem: [
-      "Extractly is an NDA-safe reconstruction of a client project: names, data and proprietary flows are replaced, and the design problem is real. Back-office teams keyed thousands of invoices, receipts and BIR forms into other systems by hand each month. One mistyped TIN could break reconciliation.",
+      "Extractify is an NDA-safe reconstruction of a client project: names, data and proprietary flows are replaced, and the design problem is real. Back-office teams keyed thousands of invoices, receipts and BIR forms into other systems by hand each month. One mistyped TIN could break reconciliation.",
       "The automation already existed, but people didn't trust it. The work was to show what the model read, explain why a field needs a check, and record every human decision from intake to posting.",
     ],
     process: [
       {
         heading: "Designing the work queue",
         body: "I organized the product around what operators decide before opening a document: what's waiting, why it stopped, who owns it, and how close it is to its SLA. Saved views, filters, bulk actions and confidence states turn the documents table into a work queue.",
-        imageLabel: "Extractly document queue with saved views, layered filters, bulk actions, and confidence states",
-        image: `${EXTRACTLY}/documents-light.png`,
-        imageDark: `${EXTRACTLY}/documents.png`,
+        imageLabel: "Extractify document queue with saved views, layered filters, bulk actions, and confidence states",
+        image: `${EXTRACTIFY}/documents-light.png`,
+        imageDark: `${EXTRACTIFY}/documents.png`,
       },
       {
         heading: "Explaining why a review is needed",
         body: "The review screen keeps the source, extracted fields, business rules and history together. Reviewers jump to the fields that need attention and see the rule behind each warning before they confirm or correct it. Duplicates, comments and escalation stay on the same screen.",
-        imageLabel: "Extractly review workspace with source document, explainable field checks, rules, and activity",
-        image: `${EXTRACTLY}/review-light.png`,
-        imageDark: `${EXTRACTLY}/review.png`,
+        imageLabel: "Extractify review workspace with source document, explainable field checks, rules, and activity",
+        image: `${EXTRACTIFY}/review-light.png`,
+        imageDark: `${EXTRACTIFY}/review.png`,
       },
       {
         heading: "Shared quality analytics",
         body: "Analytics moved from personal stats to a shared view. Leads compare first-pass verification, exceptions, queue age, reviewer throughput, accuracy by document type and SLA health without exporting to a spreadsheet.",
-        imageLabel: "Extractly analytics overview with quality, exception, queue-age, and reviewer signals",
-        image: `${EXTRACTLY}/performance-light.png`,
-        imageDark: `${EXTRACTLY}/performance.png`,
+        imageLabel: "Extractify analytics overview with quality, exception, queue-age, and reviewer signals",
+        image: `${EXTRACTIFY}/performance-light.png`,
+        imageDark: `${EXTRACTIFY}/performance.png`,
       },
     ],
     solution: {
       body: "Intake catches failures and duplicates early. The queue routes work by status, confidence, owner and SLA. The review screen puts the evidence next to the rule, and analytics show leads where work slows down. Client approvers get the same model for their exceptions and approvals.",
       gallery: [
         {
-          label: "Extractly dashboard",
+          label: "Extractify dashboard",
           caption: "Urgent work, pipeline health, recent activity, SLA risk and each reviewer's next task on one screen.",
-          image: `${EXTRACTLY}/dashboard-light.png`,
-          imageDark: `${EXTRACTLY}/dashboard.png`,
+          image: `${EXTRACTIFY}/dashboard-light.png`,
+          imageDark: `${EXTRACTIFY}/dashboard.png`,
         },
         {
-          label: "Extractly sign-in",
+          label: "Extractify sign-in",
           caption: "Password and single sign-on for connected organizations.",
-          image: `${EXTRACTLY}/login-light.png`,
-          imageDark: `${EXTRACTLY}/login.png`,
+          image: `${EXTRACTIFY}/login-light.png`,
+          imageDark: `${EXTRACTIFY}/login.png`,
         },
       ],
     },

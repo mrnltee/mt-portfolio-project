@@ -479,7 +479,7 @@ export function ComponentLibrary() {
           </Demo>
 
           <Demo title="Breadcrumb" note="Shows where a page sits, with links back up.">
-            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies" }, { label: "Extractly — Document AI" }]} />
+            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies" }, { label: "Extractify — Document AI" }]} />
           </Demo>
 
           <Demo title="Pagination" note="Move through a long list one page at a time.">
