@@ -24,7 +24,7 @@ Claude can do all five steps. Ask for "a new brand on my base" and give it the c
 
 `built/<brand>-website.html` and `built/<brand>-case-study.html` show every website section. Square brackets mark what to fill in. To replace a part for one brand, add a file with that part's name to `brands/<brand>/website`, for example `site-hero.html`. An empty file removes the part.
 
-Add `site.json` (address, title, description) there too, and the build also makes `built/<brand>-site`: a folder ready to put online. em-tee's own site is made this way.
+Add `site.json` (address, title, description, and a description of the system) there too, and the build also makes `built/<brand>-site`: a folder ready to put online. The design system is its first page, the website is at `/services` and the case study at `/case-study`. em-tee's own site is made this way.
 
 ## Change something
 

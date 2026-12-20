@@ -101,7 +101,7 @@ def main(brand):
     def preview(title, extra=""):
         page = read("preview/page.html")
         themed = re.search(r"<!--themes-->(.*?)<!--/themes-->", page, re.S)
-        body = fill(page[:themed.start()]) + fill(themed[1]) + fill(themed[1], "dark") + page[themed.end():]
+        body = fill(page[:themed.start()]) + fill(themed[1]) + fill(themed[1], "dark") + fill(page[themed.end():].replace("@@", re.search(r"<!--part system-links-->.*?<!--/part-->", page, re.S)[0]))
         styles = [read("base/tokens.css"), css, read("preview/page.css"), part("preview.css") or ""]
         return document(title, styles, body, (part("preview.js") or "") + "\n" + read("preview/page.js"), extra)
 
@@ -126,7 +126,7 @@ def main(brand):
     config = folder / "website" / "site.json"
     if config.exists():
         about = json.loads(config.read_text(encoding="utf-8"))
-        links.update(website="/", case="/case-study", system="/design-system", images="/images")
+        links.update(website="/services", case="/case-study", system="/", images="/images")
         folder_out = out / f"{brand}-site"
         shutil.rmtree(folder_out, ignore_errors=True)
         shutil.copytree(folder / "website" / "images", folder_out / "images")
@@ -134,18 +134,18 @@ def main(brand):
             shutil.copytree(folder / "website" / "fonts", folder_out / "fonts")
         shutil.copy(folder / "logo" / "favicon.svg", folder_out / "favicon.svg")
 
-        def head(path, title):
+        def head(path, title, about=about):
             return (f'<meta name=description content="{about["description"]}"><link rel=canonical href="{about["url"]}{path}">'
                     f'<link rel=icon href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content="{title}">'
                     f'<meta property="og:description" content="{about["description"]}"><meta property="og:image" content="{about["url"]}/images/share.png">'
                     f"<style>{part('fonts.css') or ''}</style>")
-        case, system = f"Design system case study | {name}", f"Design system | {name}"
-        pages = {"index": website("website", about["title"], head("/", about["title"]), bar=False),
+        case, system = f"Design system case study | {name}", f"{name} design system"
+        pages = {"index": preview(system, head("/", system, {**about, "description": about["system"]})),
                  "case-study": website("case-study", case, head("/case-study", case), bar=False),
-                 "design-system": preview(system, head("/design-system", system))}
+                 "services": website("website", about["title"], head("/services", about["title"]), bar=False)}
         for page, text in pages.items():
             (folder_out / f"{page}.html").write_text(text, encoding="utf-8")
-        paths = "".join(f"<url><loc>{about['url']}{p}</loc></url>" for p in ("/", "/case-study", "/design-system"))
+        paths = "".join(f"<url><loc>{about['url']}{p}</loc></url>" for p in ("/", "/case-study", "/services"))
         (folder_out / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{paths}</urlset>\n')
         (folder_out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {about['url']}/sitemap.xml\n")
     print(f"Built {brand}: every color is there and every contrast check passed.")

@@ -1,0 +1,440 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>em-tee | Digital design services</title><meta name=description content="em-tee designs and builds websites, brands and app concepts. The design practice of Mernel Tusoy."><link rel=canonical href="https://em-tee-solutions.merneldesign.dev/services"><link rel=icon href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content="em-tee | Digital design services"><meta property="og:description" content="em-tee designs and builds websites, brands and app concepts. The design practice of Mernel Tusoy."><meta property="og:image" content="https://em-tee-solutions.merneldesign.dev/images/share.png"><style>@font-face { font-family: "Familjen Grotesk"; font-weight: 600; font-display: swap; src: url(/fonts/familjen-grotesk-600.woff2) format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 700; font-display: swap; src: url(/fonts/familjen-grotesk-700.woff2) format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400; font-display: swap; src: url(/fonts/hanken-grotesk-400.woff2) format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 600; font-display: swap; src: url(/fonts/hanken-grotesk-600.woff2) format("woff2"); }</style>
+<style>
+/* Base tokens: the same in every project. Colors and fonts come from the brand. */
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-40: 40px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* A brand may change these three. Keep small < control < card. */
+  --radius-small: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+
+  --dur-press: 120ms;
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-run: cubic-bezier(0.6, 0, 0.1, 1);
+  --shift: 8px;
+}
+
+:root, [data-theme=light] {
+  --shadow-field: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-menu: 0 8px 16px rgba(0,0,0,.15);
+  --shadow-modal: 0 0 36px rgba(0,0,0,.1);
+}
+
+[data-theme=dark] {
+  --shadow-field: none;
+  --shadow-menu: none;
+  --shadow-modal: none;
+}
+
+/* em-tee brand: colors, fonts and the parts only em-tee has. */
+:root {
+  --font-heading: "Familjen Grotesk", "Hanken Grotesk", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tracking-display: -0.02em;
+
+  /* Only em-tee: logo and illustration timing */
+  --dur-logo: 2000ms;
+  --dur-story: 1600ms;
+}
+
+:root, [data-theme=light] {
+  color-scheme: light;
+  --color-backdrop: rgba(28,18,24,.5);
+  --color-canvas: #FBF9FA;
+  --color-surface: #FFFFFF;
+  --color-raised: #FFFFFF;
+  --color-text: #1C1218;
+  --color-label: #3D3239;
+  --color-text-2: #6E606A;
+  --color-placeholder: #766A72;
+  --color-divider: #EBE4E8;
+  --color-control-border: #8F818A;
+  --color-button-border: #D3C6CD;
+  --color-action: #5E1A4A;
+  --color-on-action: #FFFFFF;
+  --color-action-hover: #4F153E;
+  --color-action-pressed: #3B1030;
+  --color-link: #A8205F;
+  --color-hover: #F5F1F3;
+  --color-pressed: #EBE4E8;
+  --color-error: #B23A0E;
+  --color-error-tint: #FDEDE6;
+  --color-on-error: #FFFFFF;
+  --color-error-hover: #9C320C;
+  --color-error-pressed: #832A0A;
+  --color-disabled: #F5F1F3;
+  --color-on-disabled: #766A72;
+  --color-locked: #F5F1F3;
+  --color-on-locked: #3D3239;
+  --color-skeleton: #EBE4E8;
+  --color-success: #1F7A33;
+  --color-warning: #8A5A00;
+  /* The arrow in select fields: the same color as --color-text-2 */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E606A' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --color-heading: #3B1030;
+  --color-link-visited: #6B4A7A;
+  --color-hero: #3B1030;
+  --color-on-hero: #FFFFFF;
+  --color-hero-action: #C9D86A;
+  --color-on-hero-action: #3B1030;
+  --color-hero-action-hover: #D6E285;
+  --color-hero-action-pressed: #B4C254;
+  --color-logo: #3B1030;
+  --chart-1: #B0306E;
+  --chart-2: #C98412;
+  --chart-3: #3F63C9;
+  --chart-4: #7C9420;
+  --chart-5: #8A5BC4;
+
+  /* Only em-tee: illustrations */
+  --il-bar: #3B1030;
+  --il-two: #B79AAD;
+  --il-sheet: #FFFFFF;
+  --il-line: #D3C6CD;
+  --il-focus: #C9D86A;
+  --il-ink: #3B1030;
+  --il-shade: #96A646;
+  --il-bg: #EBE4E8;
+}
+
+[data-theme=dark] {
+  color-scheme: dark;
+  --color-backdrop: rgba(0,0,0,.6);
+  --color-canvas: #150C12;
+  --color-surface: #1F141B;
+  --color-raised: #2B1D26;
+  --color-text: #F6F0F3;
+  --color-label: #F6F0F3;
+  --color-text-2: #BFB0B9;
+  --color-placeholder: #A8989F;
+  --color-divider: rgba(255,255,255,.1);
+  --color-control-border: #8A7983;
+  --color-button-border: #55444E;
+  --color-action: #CFA0E8;
+  --color-on-action: #150C12;
+  --color-action-hover: #DDB8F1;
+  --color-action-pressed: #B184CC;
+  --color-link: #CFA0E8;
+  --color-hover: #2B1D26;
+  --color-pressed: #392833;
+  --color-error: #FF8F6B;
+  --color-error-tint: #4A2012;
+  --color-on-error: #150C12;
+  --color-error-hover: #FFA88B;
+  --color-error-pressed: #E57752;
+  --color-disabled: #2B1D26;
+  --color-on-disabled: #A8989F;
+  --color-locked: #150C12;
+  --color-on-locked: #BFB0B9;
+  --color-skeleton: #392833;
+  --color-success: #7FD98C;
+  --color-warning: #FFCD57;
+  /* The arrow in select fields: the same color as --color-text-2 */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFB0B9' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --color-heading: #F6F0F3;
+  --color-link-visited: #CFA0E8;
+  --color-hero: #3B1030;
+  --color-on-hero: #FFFFFF;
+  --color-hero-action: #C9D86A;
+  --color-on-hero-action: #3B1030;
+  --color-hero-action-hover: #D6E285;
+  --color-hero-action-pressed: #B4C254;
+  --color-logo: #FFFFFF;
+  --chart-1: #D9578F;
+  --chart-2: #C4821E;
+  --chart-3: #6384E0;
+  --chart-4: #8A9C30;
+  --chart-5: #A67FDB;
+
+  /* Only em-tee: illustrations */
+  --il-bar: #CFA0E8;
+  --il-two: #7A5A70;
+  --il-sheet: #F6F0F3;
+  --il-line: #BFB0B9;
+  --il-focus: #C9D86A;
+  --il-ink: #3B1030;
+  --il-shade: #96A646;
+  --il-bg: #1F141B;
+}
+
+/* Website sections. Needs tokens.css and a brand.css loaded first.
+   Order on the page is up to the project; the space between sections is not. */
+*, ::before, ::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-24); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-canvas); color: var(--color-text); font: 400 18px/28px var(--font-body); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-heading); text-wrap: balance; }
+h1 { font-size: 64px; line-height: 68px; font-weight: 700; letter-spacing: var(--tracking-display); }
+h2 { font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.015em; color: var(--color-heading); }
+h3 { font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+a { color: var(--color-link); text-underline-offset: 4px; }
+a:hover { color: var(--color-action); }
+:is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
+.muted { color: var(--color-text-2); }
+.small { font-size: 16px; line-height: 24px; }
+.caption { font-size: 14px; line-height: 20px; }
+
+/* Page frame */
+.inner { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--space-40); }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-96); padding-bottom: var(--space-96); }
+.section-head { display: grid; gap: var(--space-12); max-width: 640px; margin-bottom: var(--space-40); }
+.skip { position: absolute; left: var(--space-16); top: -80px; z-index: 9; padding: var(--space-8) var(--space-16); background: var(--color-surface); }
+.skip:focus { top: var(--space-16); }
+
+/* Buttons */
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 4px 16px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--color-action); color: var(--color-on-action); font: 600 14px/20px var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast); }
+.button:hover { background: var(--color-action-hover); color: var(--color-on-action); }
+.button:active { background: var(--color-action-pressed); }
+.button.large { min-height: 48px; padding: 4px 20px; font-size: 16px; line-height: 24px; }
+.button.on-hero { background: var(--color-hero-action); color: var(--color-on-hero-action); }
+.button.on-hero:hover { background: var(--color-hero-action-hover); }
+.button.on-hero:active { background: var(--color-hero-action-pressed); }
+.button.on-hero:focus-visible { outline-color: var(--color-on-hero); }
+.icon-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-control); background: none; color: var(--color-text); cursor: pointer; }
+.icon-button:hover { background: var(--color-hover); }
+
+/* Header */
+.site-header .inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-24); min-height: 80px; }
+.site-logo { display: block; color: var(--color-logo); text-decoration: none; font: 700 20px/24px var(--font-heading); }
+.site-logo:hover { color: var(--color-logo); }
+.site-logo svg { height: 24px; width: auto; }
+.site-nav { display: flex; align-items: center; gap: var(--space-8); }
+.site-nav a:not(.button) { padding: 12px; color: var(--color-text-2); font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none; }
+.site-nav a:not(.button):hover { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-link); text-decoration-thickness: 2px; }
+.site-nav a[aria-current] { color: var(--color-link); }
+.site-nav .button { margin-left: var(--space-8); }
+.menu-button { display: none; }
+.menu-drawer { inset: 0 0 0 auto; width: 400px; max-width: calc(100% - 40px); height: 100%; max-height: none; margin: 0; padding: var(--space-16); border: 0; border-left: 1px solid var(--color-divider); background: var(--color-raised); color: var(--color-text); transform: translateX(100%); transition: transform var(--dur-base) var(--ease-out), display var(--dur-base) allow-discrete, overlay var(--dur-base) allow-discrete; }
+.menu-drawer[open] { transform: none; transition-duration: var(--dur-slow); }
+@starting-style { .menu-drawer[open] { transform: translateX(100%); } }
+.menu-drawer::backdrop { background: var(--color-backdrop); }
+.menu-drawer .icon-button { margin-left: auto; }
+.menu-drawer nav { display: grid; margin: var(--space-16) 0 var(--space-24); }
+.menu-drawer nav a { padding: 12px 8px; color: var(--color-text); font: 600 20px/26px var(--font-heading); text-decoration: none; }
+.menu-drawer nav a + a { border-top: 1px solid var(--color-divider); }
+.menu-drawer .button { width: 100%; }
+
+/* Hero */
+.hero { background: var(--color-hero); color: var(--color-on-hero); }
+.hero .inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-64); align-items: center; padding-top: var(--space-96); padding-bottom: var(--space-96); }
+.hero .inner > :only-child { grid-column: 1 / -1; max-width: 800px; }
+.hero p { max-width: 34em; margin: var(--space-24) 0 var(--space-40); font-size: 20px; line-height: 30px; }
+
+/* Selected work */
+.work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-64) var(--space-24); }
+.work > li:nth-child(3n + 1) { grid-column: 1 / -1; }
+.work > li:nth-child(3n + 2) { grid-column: span 7; }
+.work > li:nth-child(3n) { grid-column: span 5; }
+.work > li:nth-child(3n + 1) .picture { height: 560px; }
+.work .picture { height: 400px; }
+.work h3 { margin-top: var(--space-16); }
+.work h3 + p { margin-top: var(--space-4); }
+.work a { color: inherit; text-decoration: none; }
+.work a:hover h3 { text-decoration: underline; text-decoration-color: var(--color-link); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.picture { display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-card); background: var(--color-pressed); }
+.picture img { width: 100%; height: 100%; object-fit: cover; }
+.placeholder { align-content: center; padding: var(--space-24); color: var(--color-label); font-size: 14px; line-height: 20px; text-align: center; }
+
+/* Services: rows, not cards */
+.services > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8) var(--space-24); padding: var(--space-24) 0; border-top: 1px solid var(--color-divider); }
+.services > li:last-child { border-bottom: 1px solid var(--color-divider); }
+.services .gets { margin-top: var(--space-8); color: var(--color-text-2); font-size: 16px; line-height: 24px; }
+
+/* Process: numbered, because the order matters */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-40) var(--space-24); counter-reset: step; }
+.steps > li { counter-increment: step; padding-top: var(--space-16); border-top: 2px solid var(--color-heading); }
+.steps h3 { font-size: 20px; line-height: 26px; letter-spacing: 0; }
+.steps h3::before { content: counter(step) ". "; }
+.steps p { margin-top: var(--space-8); font-size: 16px; line-height: 24px; color: var(--color-text-2); }
+
+/* Quote */
+.quote { max-width: 800px; }
+.quote blockquote { font: 600 26px/36px var(--font-heading); letter-spacing: -0.01em; text-wrap: pretty; }
+.quote figcaption { margin-top: var(--space-24); font-size: 16px; line-height: 24px; color: var(--color-text-2); }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-64); align-items: center; }
+.about .picture { height: 440px; }
+.prose { display: grid; gap: var(--space-16); max-width: 600px; }
+
+/* Questions */
+.two-column { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-40) var(--space-64); align-items: start; }
+.two-column .section-head { margin-bottom: 0; }
+.questions details { border-top: 1px solid var(--color-divider); }
+.questions details:last-child { border-bottom: 1px solid var(--color-divider); }
+.questions summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); min-height: 64px; padding: var(--space-16) 0; font-weight: 600; cursor: pointer; list-style: none; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border: solid var(--color-text-2); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+.questions details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+.questions details p { max-width: 560px; padding-bottom: var(--space-24); color: var(--color-text-2); }
+
+/* Project enquiry */
+.enquiry { display: grid; gap: var(--space-24); max-width: 560px; }
+.field { display: grid; gap: var(--space-8); }
+.field label { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-label); }
+.field :is(input, select, textarea) { width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid var(--color-control-border); border-radius: var(--radius-control); background-color: var(--color-surface); color: var(--color-text); font: 400 16px/24px var(--font-body); }
+.field textarea { min-height: 144px; resize: vertical; }
+.field select { appearance: none; padding-right: 40px; background-image: var(--select-arrow); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; }
+.field ::placeholder { color: var(--color-placeholder); opacity: 1; }
+.field [aria-invalid=true] { border-color: var(--color-error); }
+.field .help { font-size: 14px; line-height: 20px; color: var(--color-text-2); }
+.field .error { font-size: 14px; line-height: 20px; color: var(--color-error); }
+:is(.error, .sent):empty { display: none; }
+.enquiry .button { justify-self: start; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--color-divider); font-size: 16px; line-height: 24px; }
+.site-footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-40); padding-top: var(--space-40); padding-bottom: var(--space-64); }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-24); }
+.site-footer li a { display: inline-block; padding: 10px 0; color: var(--color-text); text-decoration: none; }
+.site-footer li a:hover { color: var(--color-link); text-decoration: underline; }
+.site-footer .site-logo + p { margin-top: var(--space-12); max-width: 320px; color: var(--color-text-2); }
+
+/* Case study */
+.case-head { display: grid; gap: var(--space-40); padding-top: var(--space-64); }
+.case-head h1 { max-width: 900px; color: var(--color-heading); }
+.case-head .lead { max-width: 640px; font-size: 20px; line-height: 30px; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-24) var(--space-64); }
+.facts dt { font-size: 14px; line-height: 20px; color: var(--color-text-2); }
+.facts dd { font-weight: 600; }
+.case-cover { height: 560px; }
+.case-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-16) var(--space-64); }
+.pictures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24); }
+.pictures .wide { grid-column: 1 / -1; }
+.pictures .picture { height: 400px; }
+.pictures .picture:has(img) { height: auto; }
+.pictures figcaption { margin-top: var(--space-12); font-size: 14px; line-height: 20px; color: var(--color-text-2); }
+.next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-24); padding-top: var(--space-40); border-top: 1px solid var(--color-divider); }
+
+@media (max-width: 1023px) {
+  h1 { font-size: 48px; line-height: 52px; }
+  .inner { padding: 0 var(--space-24); }
+  .page { gap: var(--space-64); padding-bottom: var(--space-64); }
+  .site-nav { display: none; }
+  .menu-button { display: grid; margin-right: -12px; }
+  .site-header .inner { min-height: 64px; }
+  .hero .inner { gap: var(--space-40); padding-top: var(--space-64); padding-bottom: var(--space-64); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-column, .case-text { grid-template-columns: minmax(0, 1fr); }
+  .about { gap: var(--space-40); }
+  .work > li:nth-child(3n + 1) .picture, .case-cover { height: 440px; }
+  .work .picture, .pictures .picture { height: 320px; }
+}
+@media (max-width: 599px) {
+  h1 { font-size: 36px; line-height: 40px; }
+  h2 { font-size: 26px; line-height: 32px; }
+  h3 { font-size: 20px; line-height: 26px; }
+  .inner { padding: 0 var(--space-16); }
+  .section-head { margin-bottom: var(--space-24); }
+  .hero .inner { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-40); padding-bottom: var(--space-40); }
+  .hero-art { display: none; }
+  .hero p, .case-head .lead { font-size: 18px; line-height: 28px; }
+  .hero p { margin: var(--space-16) 0 var(--space-24); }
+  .work { grid-template-columns: minmax(0, 1fr); gap: var(--space-40); }
+  .work > li:nth-child(n) { grid-column: auto; }
+  .work > li:nth-child(n) .picture, .pictures .picture, .case-cover, .about .picture { height: 240px; }
+  .services > li, .about, .pictures { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }
+  .quote blockquote { font-size: 20px; line-height: 30px; }
+  .case-head { gap: var(--space-24); padding-top: var(--space-40); }
+}
+@media (pointer: coarse) { .button { min-height: 44px; } .button.large { min-height: 48px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after, ::backdrop { transition: none !important; animation: none !important; }
+}
+
+/* Only em-tee: the logo as a project picture, and the illustration panel */
+.site-logo svg { height: 20px; }
+.brand-cover { background: var(--color-hero); color: var(--color-on-hero); }
+.brand-cover svg { width: min(56%, 560px); }
+.about-art { background: var(--il-bg); }
+.about-art svg { width: 100%; max-width: 480px; }
+.contact-links { display: grid; gap: var(--space-12); justify-items: start; }</style><a class=skip href="#main">Skip to content</a>
+<header class=site-header><div class=inner>
+<a class=site-logo href="#top" aria-label="em-tee, home"><svg class="lw20" role=img aria-label="em-tee" viewBox="0 0 354.6 76.5" fill="currentColor"><path d="M29.1 76.5Q14.9 76.5 7.45 68Q0 59.5 0 44.9Q0 35.1 3.35 28.1Q6.7 21.1 13.15 17.3Q19.6 13.5 28.9 13.5Q42.3 13.5 49.45 21.6Q56.6 29.7 56.6 45.4V48.8H15.8Q16.3 56.4 19.75 60.75Q23.2 65.1 29.1 65.1Q33.8 65.1 36.65 62.3Q39.5 59.5 40.4 55.8H55.8Q54.9 61.3 51.8 66Q48.7 70.7 43.1 73.6Q37.5 76.5 29.1 76.5ZM15.8 38.6H40.8Q40.4 31.8 37.4 28.05Q34.4 24.3 28.8 24.3Q23.3 24.3 19.95 27.85Q16.6 31.4 15.8 38.6ZM65.5 75V15H80.5V24H82.9Q84.6 19.7 88.3 16.6Q92 13.5 99 13.5Q105.2 13.5 109.35 16.25Q113.5 19 115.7 24H118.1Q119.9 19.5 123.7 16.5Q127.5 13.5 134.2 13.5Q143.9 13.5 148.7 19.8Q153.5 26.1 153.5 36.9V75H137.3V39.6Q137.3 33.5 135.3 30.1Q133.3 26.7 128.8 26.7Q123.3 26.7 120.45 31.3Q117.6 35.9 117.6 42.6V75H101.4V39.6Q101.4 33.5 99.4 30.1Q97.4 26.7 92.9 26.7Q87.5 26.7 84.6 31.3Q81.7 35.9 81.7 42.6V75H65.5ZM209 75V26.4H164.1V15H209V0H224.9V15H234.6V26.4H224.9V75H209ZM266.1 76.5Q251.9 76.5 244.45 68Q237 59.5 237 44.9Q237 35.1 240.35 28.1Q243.7 21.1 250.15 17.3Q256.6 13.5 265.9 13.5Q279.3 13.5 286.45 21.6Q293.6 29.7 293.6 45.4V48.8H252.8Q253.3 56.4 256.75 60.75Q260.2 65.1 266.1 65.1Q270.8 65.1 273.65 62.3Q276.5 59.5 277.4 55.8H292.8Q291.9 61.3 288.8 66Q285.7 70.7 280.1 73.6Q274.5 76.5 266.1 76.5ZM252.8 38.6H277.8Q277.4 31.8 274.4 28.05Q271.4 24.3 265.8 24.3Q260.3 24.3 256.95 27.85Q253.6 31.4 252.8 38.6ZM327.1 76.5Q312.9 76.5 305.45 68Q298 59.5 298 44.9Q298 35.1 301.35 28.1Q304.7 21.1 311.15 17.3Q317.6 13.5 326.9 13.5Q340.3 13.5 347.45 21.6Q354.6 29.7 354.6 45.4V48.8H313.8Q314.3 56.4 317.75 60.75Q321.2 65.1 327.1 65.1Q331.8 65.1 334.65 62.3Q337.5 59.5 338.4 55.8H353.8Q352.9 61.3 349.8 66Q346.7 70.7 341.1 73.6Q335.5 76.5 327.1 76.5ZM313.8 38.6H338.8Q338.4 31.8 335.4 28.05Q332.4 24.3 326.8 24.3Q321.3 24.3 317.95 27.85Q314.6 31.4 313.8 38.6Z"/></svg></a>
+<nav class=site-nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a class=button href="#contact">Start a project</a></nav>
+<button class="icon-button menu-button" aria-label="Open menu" aria-haspopup=dialog><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<dialog class=menu-drawer aria-label="Menu"><button class=icon-button aria-label="Close menu"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="round" stroke-width="1.8"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button><nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a></nav><a class="button large" href="#contact">Start a project</a></dialog>
+
+<main class=page id=main>
+<section class=hero id=top aria-label="Introduction"><div class=inner><div>
+<h1>Digital design, from the first idea to the working site.</h1><p>em-tee designs and builds websites, brands and app concepts for businesses that want one clear look everywhere they appear.</p>
+<a class="button large on-hero" href="#contact">Start a project</a></div><svg class=hero-art viewBox="0 0 480 320" aria-hidden="true"><path d="M40 0V96a128 128 0 0 0 128 128H240" fill="none" stroke="#CFA0E8" stroke-width="24"/><path d="M88 0V96a80 80 0 0 0 80 80H240" fill="none" stroke="#7B4A6C" stroke-width="24"/><path d="M136 0V96a32 32 0 0 0 32 32H240" fill="none" stroke="#CFA0E8" stroke-width="24"/><rect x="232" y="64" width="248" height="208" rx="8" fill="#C9D86A"/><path d="M240 64H472a8 8 0 0 1 8 8V96H232V72a8 8 0 0 1 8-8z" fill="#96A646"/><path d="M256 120H360V136H256zM256 152H336V160H256zM256 168H320V176H256zM256 200H312V224H256z" fill="#3B1030"/><path d="M384 120H456V224H384z" fill="#FFFFFF"/><path d="M256 240H456V248H256z" fill="#96A646"/></svg></div></section>
+
+<section class=inner id=work aria-labelledby=work-h><div class=section-head><h2 id=work-h>Selected work</h2></div>
+<ul class=work>
+<li><a href="/case-study"><div class="picture brand-cover"><svg aria-hidden=true viewBox="0 0 354.6 76.5" fill="currentColor"><path d="M29.1 76.5Q14.9 76.5 7.45 68Q0 59.5 0 44.9Q0 35.1 3.35 28.1Q6.7 21.1 13.15 17.3Q19.6 13.5 28.9 13.5Q42.3 13.5 49.45 21.6Q56.6 29.7 56.6 45.4V48.8H15.8Q16.3 56.4 19.75 60.75Q23.2 65.1 29.1 65.1Q33.8 65.1 36.65 62.3Q39.5 59.5 40.4 55.8H55.8Q54.9 61.3 51.8 66Q48.7 70.7 43.1 73.6Q37.5 76.5 29.1 76.5ZM15.8 38.6H40.8Q40.4 31.8 37.4 28.05Q34.4 24.3 28.8 24.3Q23.3 24.3 19.95 27.85Q16.6 31.4 15.8 38.6ZM65.5 75V15H80.5V24H82.9Q84.6 19.7 88.3 16.6Q92 13.5 99 13.5Q105.2 13.5 109.35 16.25Q113.5 19 115.7 24H118.1Q119.9 19.5 123.7 16.5Q127.5 13.5 134.2 13.5Q143.9 13.5 148.7 19.8Q153.5 26.1 153.5 36.9V75H137.3V39.6Q137.3 33.5 135.3 30.1Q133.3 26.7 128.8 26.7Q123.3 26.7 120.45 31.3Q117.6 35.9 117.6 42.6V75H101.4V39.6Q101.4 33.5 99.4 30.1Q97.4 26.7 92.9 26.7Q87.5 26.7 84.6 31.3Q81.7 35.9 81.7 42.6V75H65.5ZM209 75V26.4H164.1V15H209V0H224.9V15H234.6V26.4H224.9V75H209ZM266.1 76.5Q251.9 76.5 244.45 68Q237 59.5 237 44.9Q237 35.1 240.35 28.1Q243.7 21.1 250.15 17.3Q256.6 13.5 265.9 13.5Q279.3 13.5 286.45 21.6Q293.6 29.7 293.6 45.4V48.8H252.8Q253.3 56.4 256.75 60.75Q260.2 65.1 266.1 65.1Q270.8 65.1 273.65 62.3Q276.5 59.5 277.4 55.8H292.8Q291.9 61.3 288.8 66Q285.7 70.7 280.1 73.6Q274.5 76.5 266.1 76.5ZM252.8 38.6H277.8Q277.4 31.8 274.4 28.05Q271.4 24.3 265.8 24.3Q260.3 24.3 256.95 27.85Q253.6 31.4 252.8 38.6ZM327.1 76.5Q312.9 76.5 305.45 68Q298 59.5 298 44.9Q298 35.1 301.35 28.1Q304.7 21.1 311.15 17.3Q317.6 13.5 326.9 13.5Q340.3 13.5 347.45 21.6Q354.6 29.7 354.6 45.4V48.8H313.8Q314.3 56.4 317.75 60.75Q321.2 65.1 327.1 65.1Q331.8 65.1 334.65 62.3Q337.5 59.5 338.4 55.8H353.8Q352.9 61.3 349.8 66Q346.7 70.7 341.1 73.6Q335.5 76.5 327.1 76.5ZM313.8 38.6H338.8Q338.4 31.8 335.4 28.05Q332.4 24.3 326.8 24.3Q321.3 24.3 317.95 27.85Q314.6 31.4 313.8 38.6Z"/></svg></div><h3>em-tee design system</h3><p class="muted small">Logo, brand and one design system for every future project</p></a></li>
+<li><a href="https://merneldesign.dev/case-studies/house-of-retrievers-ph"><div class=picture><img src="/images/house-of-retrievers.jpg" width=1400 height=875 loading=lazy alt="House of Retrievers PH home page, with the headline Good dogs. Good people. Greater Good."></div><h3>House of Retrievers PH</h3><p class="muted small">Website and event admin for a non-profit of dog owners</p></a></li>
+<li><a href="https://merneldesign.dev/case-studies/maybahaba-flood-reports"><div class=picture><img src="/images/maybahaba.jpg" width=1400 height=788 loading=lazy alt="Three MayBahaBa phone screens: search a street, read a flood report, send a report"></div><h3>MayBahaBa</h3><p class="muted small">Flood reports for Metro Manila drivers</p></a></li>
+</ul></section>
+
+<section class=inner id=services aria-labelledby=services-h><div class=section-head><h2 id=services-h>Services</h2></div>
+<ul class=services>
+<li><h3>Web design and development</h3><div><p>A website that explains what you do, works on a phone, and is built from the same design you approved.</p><p class=gets>You get: page designs, the finished site, and a short guide to updating it.</p></div></li>
+<li><h3>Branding</h3><div><p>A logo, colors, type and tone that hold together from a business card to an app screen.</p><p class=gets>You get: logo files, a color and type set, and written rules for using them.</p></div></li>
+<li><h3>Multimedia</h3><div><p>Motion, graphics and presentation pieces in your brand, ready for the places you post them.</p><p class=gets>You get: finished files in the sizes each channel needs, plus the editable originals.</p></div></li>
+<li><h3>Digital transformation</h3><div><p>Paper forms, spreadsheets and chat threads turned into one clear online process.</p><p class=gets>You get: a map of how the work runs today, the new flow, and the screens to run it.</p></div></li>
+<li><h3>App concepts</h3><div><p>An idea turned into screens you can tap through, so you can test it before paying to build it.</p><p class=gets>You get: a clickable prototype and the design files behind it.</p></div></li>
+</ul></section>
+
+<section class=inner id=process aria-labelledby=process-h><div class=section-head><h2 id=process-h>How a project runs</h2></div>
+<ol class=steps>
+<li><h3>Talk</h3><p>You explain the problem and who it is for. We agree what will be made and what will not.</p></li><li><h3>Direction</h3><p>You see one clear direction with the reasons behind it, and we adjust it together.</p></li><li><h3>Design</h3><p>Real pages with your real content, including the empty, error and phone versions.</p></li><li><h3>Hand over</h3><p>You get the finished work, the editable files and the rules that keep it consistent.</p></li>
+</ol></section>
+
+
+
+<section class=inner id=about aria-labelledby=about-h><div class=about><div class="picture about-art"><svg viewBox="0 0 480 320" aria-hidden="true"><circle cx="96" cy="132" r="36" fill="var(--il-bar)"/><path d="M32 320V248a64 64 0 0 1 128 0V320z" fill="var(--il-bar)"/><circle cx="384" cy="132" r="36" fill="var(--il-two)"/><path d="M320 320V248a64 64 0 0 1 128 0V320z" fill="var(--il-two)"/><path d="M160 260H320" fill="none" stroke="var(--il-bar)" stroke-width="24"/><path d="M210 152H258L276 170V242a6 6 0 0 1 -6 6H210a6 6 0 0 1 -6 -6V158a6 6 0 0 1 6 -6z" fill="var(--il-focus)"/><path d="M258 152V170H276z" fill="var(--il-shade)"/><path d="M216 182H264M216 194.5H264M216 207H240" stroke="var(--il-ink)" stroke-width="5"/></svg></div><div class=prose>
+<h2 id=about-h>About em-tee</h2><p>em-tee is the design practice of Mernel Tusoy, a product designer with more than ten years in software.</p><p>Every project starts from the same tested base: spacing, components, states and accessibility are already worked out. The time goes into what should be different about you.</p><p><a href="https://merneldesign.dev/about">More about Mernel</a></p>
+</div></div></section>
+
+<section class="inner two-column" aria-labelledby=questions-h><div class=section-head><h2 id=questions-h>Questions</h2></div><div class=questions>
+<details><summary>Do you design, build, or both?</summary><p>Both. A website can be designed and built here. For an app, you get a prototype and files a developer can build from.</p></details><details><summary>We already have a brand. Can you work with it?</summary><p>Yes. The base has no colors or fonts of its own, so your brand goes on top of it. Nothing of em-tee’s look ends up in your project.</p></details><details><summary>Will it work on phones and in dark mode?</summary><p>Phones always. Dark mode is ready in the base, so it is a choice and not a rebuild.</p></details><details><summary>How do you handle accessibility?</summary><p>Text contrast is measured for every color pair, controls work from a keyboard, and nothing depends on color alone.</p></details>
+</div></section>
+
+<section class="inner two-column" id=contact aria-labelledby=contact-h><div class=section-head><h2 id=contact-h>Start a project</h2><p class=muted>Say what you need and when. The message goes straight to Mernel, who replies by email.</p></div>
+<div class=contact-links><a class="button large" href="https://merneldesign.dev/contact">Write to Mernel</a><p class="muted small">Opens the contact form on merneldesign.dev.</p></div></section>
+</main>
+<footer class=site-footer><div class=inner>
+<div><span class=site-logo><svg class="lw20" role=img aria-label="em-tee" viewBox="0 0 354.6 76.5" fill="currentColor"><path d="M29.1 76.5Q14.9 76.5 7.45 68Q0 59.5 0 44.9Q0 35.1 3.35 28.1Q6.7 21.1 13.15 17.3Q19.6 13.5 28.9 13.5Q42.3 13.5 49.45 21.6Q56.6 29.7 56.6 45.4V48.8H15.8Q16.3 56.4 19.75 60.75Q23.2 65.1 29.1 65.1Q33.8 65.1 36.65 62.3Q39.5 59.5 40.4 55.8H55.8Q54.9 61.3 51.8 66Q48.7 70.7 43.1 73.6Q37.5 76.5 29.1 76.5ZM15.8 38.6H40.8Q40.4 31.8 37.4 28.05Q34.4 24.3 28.8 24.3Q23.3 24.3 19.95 27.85Q16.6 31.4 15.8 38.6ZM65.5 75V15H80.5V24H82.9Q84.6 19.7 88.3 16.6Q92 13.5 99 13.5Q105.2 13.5 109.35 16.25Q113.5 19 115.7 24H118.1Q119.9 19.5 123.7 16.5Q127.5 13.5 134.2 13.5Q143.9 13.5 148.7 19.8Q153.5 26.1 153.5 36.9V75H137.3V39.6Q137.3 33.5 135.3 30.1Q133.3 26.7 128.8 26.7Q123.3 26.7 120.45 31.3Q117.6 35.9 117.6 42.6V75H101.4V39.6Q101.4 33.5 99.4 30.1Q97.4 26.7 92.9 26.7Q87.5 26.7 84.6 31.3Q81.7 35.9 81.7 42.6V75H65.5ZM209 75V26.4H164.1V15H209V0H224.9V15H234.6V26.4H224.9V75H209ZM266.1 76.5Q251.9 76.5 244.45 68Q237 59.5 237 44.9Q237 35.1 240.35 28.1Q243.7 21.1 250.15 17.3Q256.6 13.5 265.9 13.5Q279.3 13.5 286.45 21.6Q293.6 29.7 293.6 45.4V48.8H252.8Q253.3 56.4 256.75 60.75Q260.2 65.1 266.1 65.1Q270.8 65.1 273.65 62.3Q276.5 59.5 277.4 55.8H292.8Q291.9 61.3 288.8 66Q285.7 70.7 280.1 73.6Q274.5 76.5 266.1 76.5ZM252.8 38.6H277.8Q277.4 31.8 274.4 28.05Q271.4 24.3 265.8 24.3Q260.3 24.3 256.95 27.85Q253.6 31.4 252.8 38.6ZM327.1 76.5Q312.9 76.5 305.45 68Q298 59.5 298 44.9Q298 35.1 301.35 28.1Q304.7 21.1 311.15 17.3Q317.6 13.5 326.9 13.5Q340.3 13.5 347.45 21.6Q354.6 29.7 354.6 45.4V48.8H313.8Q314.3 56.4 317.75 60.75Q321.2 65.1 327.1 65.1Q331.8 65.1 334.65 62.3Q337.5 59.5 338.4 55.8H353.8Q352.9 61.3 349.8 66Q346.7 70.7 341.1 73.6Q335.5 76.5 327.1 76.5ZM313.8 38.6H338.8Q338.4 31.8 335.4 28.05Q332.4 24.3 326.8 24.3Q321.3 24.3 317.95 27.85Q314.6 31.4 313.8 38.6Z"/></svg></span><p>Digital design by Mernel Tusoy.</p></div>
+<nav aria-label="Footer"><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="/">Design system</a></li><li><a href="https://merneldesign.dev">merneldesign.dev</a></li></ul></nav>
+</div></footer>
+<script>const drawer = document.querySelector('.menu-drawer');
+document.querySelector('.menu-button').onclick = () => drawer.showModal();
+drawer.onclick = e => { if (e.target === drawer || e.target.closest('a, button')) drawer.close(); };
+
+const form = document.querySelector('.enquiry');
+if (form) form.onsubmit = e => {
+  e.preventDefault();
+  const sent = form.querySelector('.sent');
+  sent.textContent = '';
+  let first;
+  for (const field of form.querySelectorAll('[required]')) {
+    const ok = field.type === 'email' ? /^\S+@\S+\.\S+$/.test(field.value) : field.value.trim();
+    field.setAttribute('aria-invalid', !ok);
+    document.getElementById(field.id + '-e').textContent = ok ? '' : field.dataset.error;
+    if (!ok) first ??= field;
+  }
+  if (first) return first.focus();
+  sent.textContent = 'This is a preview, so nothing was sent.';
+  sent.focus();
+};
+</script></html>
