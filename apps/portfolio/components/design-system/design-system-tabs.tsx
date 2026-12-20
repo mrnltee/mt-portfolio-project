@@ -6,9 +6,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export function DesignSystemTabs({
   portfolioSystem,
   mtDesign,
+  emTee,
 }: {
   portfolioSystem: ReactNode;
   mtDesign: ReactNode;
+  emTee: ReactNode;
 }) {
   return (
     <Tabs defaultValue="portfolio" className="w-full">
@@ -27,6 +29,12 @@ export function DesignSystemTabs({
                 <span className="text-caption font-normal text-text-tertiary">v2</span>
               </span>
             </TabsTrigger>
+            <TabsTrigger value="em-tee" className="px-0 py-200 sm:py-250">
+              <span className="flex items-baseline gap-100">
+                em-tee
+                <span className="text-caption font-normal text-text-tertiary">v1</span>
+              </span>
+            </TabsTrigger>
           </TabsList>
         </div>
       </div>
@@ -36,6 +44,9 @@ export function DesignSystemTabs({
       </TabsContent>
       <TabsContent value="mt-design" className="mt-0 outline-none">
         {mtDesign}
+      </TabsContent>
+      <TabsContent value="em-tee" className="mt-0 outline-none">
+        {emTee}
       </TabsContent>
     </Tabs>
   );

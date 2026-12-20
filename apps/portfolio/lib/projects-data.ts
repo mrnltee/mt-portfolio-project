@@ -1,4 +1,5 @@
 import type { CaseStudy, Category } from "@/types/project";
+import { EM_TEE_LIVE, EM_TEE_URL } from "@/lib/site";
 
 /** Canonical filter order. A category only shows as a chip when a project uses it. */
 export const CATEGORIES: Category[] = [
@@ -23,6 +24,7 @@ const AUTOSWEEP = img("autosweep-companion-app");
 const SWIRL = img("coffee-bean-swirl-rewards");
 const EPORTAL = img("e-portal-employee-portal");
 const GMAPS_TOLLS = img("google-maps-ph-tolls");
+const EM_TEE = img("em-tee-design-system");
 
 /** Full-screen and embed links that open the Swirl Rewards Figma prototype on a given start screen. */
 const swirlProto = (nodeId: string) => {
@@ -469,6 +471,71 @@ export const caseStudies: CaseStudy[] = [
     outcome: {
       summary:
         "Reviewers spend their time on the fields that need judgment, see the rule behind each warning, and finish without switching tools. Leads share one view of queue health and quality. The automation is easier to trust because its limits and evidence stay visible.",
+    },
+  },
+  {
+    slug: "em-tee-design-system",
+    title: "em-tee: Brand & Design System",
+    role: "Designer (own practice)",
+    timeframe: "2026",
+    category: "Design Systems",
+    tools: ["Claude Code", "HTML & CSS", "Design tokens"],
+    platforms: ["Web"],
+    summary:
+      "The brand for my design practice, and a design system in two layers: a base I can reuse for any client, with em-tee's look on top.",
+    coverLabel: "em-tee home page: \"Digital design, from the first idea to the working site.\"",
+    websiteUrl: EM_TEE_LIVE ? EM_TEE_URL : undefined,
+    cover: `${EM_TEE}/home.png`,
+    tone: 1,
+    featured: false,
+    tint: "violet",
+    problem: [
+      "em-tee is for web design and development, branding, multimedia, digital transformation and app concepts. Each client brings a different brand. Starting from an empty file repeats work, and starting from the last client's file carries their look into the next one.",
+      "I worked on it with Claude Code, and early versions looked generated: a darker line under every button, and spacing and corners that didn't belong together. I wanted a system that holds up without those habits.",
+    ],
+    process: [
+      {
+        heading: "A hyphen that becomes the crossbar",
+        body: "The hyphen in em-tee runs into the t and becomes its crossbar. In the small mark the same bar curves down into the m. I marked up a draft to point at the arches of the m and the t as one shape, and that became the logo.",
+        imageLabel: "The em-tee wordmark on plum, beside the small mark made from the m, the hyphen and the t",
+        image: `${EM_TEE}/logo.png`,
+      },
+      {
+        heading: "An animation where the letters stay solid",
+        body: "The animation shows how the mark is made: the hyphen joins the t, the letters close up, and the e's step back. One version faded part of the m and the change was harder to follow, so I went back. The rule now is that the m, the hyphen and the t never fade.",
+        imageLabel: "Four moments of the logo animation, from \"em-tee\" with a hyphen to the joined mark between faded e's",
+        image: `${EM_TEE}/logo-motion.png`,
+      },
+      {
+        heading: "Buttons without the extra line",
+        body: "The dark edge under each button went first. After that, sizes, spacing and corner radius were set again as one group. Type shows how important a button is, and size depends on where it sits.",
+        imageLabel: "em-tee buttons: four types in each state, and three sizes",
+        image: `${EM_TEE}/buttons.png`,
+      },
+      {
+        heading: "Splitting the base from the brand",
+        body: "The base holds spacing, components, icons, loading and error states, and accessibility rules. It has no colors, fonts or names. The brand adds those. I tested the split with a plain grey brand: the same components, and nothing of em-tee left in them.",
+        imageLabel: "The same cards and list in the plain starter brand and in em-tee",
+        image: `${EM_TEE}/two-brands.png`,
+      },
+    ],
+    solution: {
+      body: "One small script joins the base and a brand into written rules, a live component page and website pages. If a color is missing, or text would be too faint to read, it stops and names the color.",
+      gallery: [
+        { label: "Cards and lists", caption: "Cards are for objects and tasks. Everything else sits in the open.", image: `${EM_TEE}/cards-light.png`, imageDark: `${EM_TEE}/cards-dark.png` },
+        { label: "Icons", caption: "35 icons, each drawn in combined, outline and solid styles.", image: `${EM_TEE}/icons.png` },
+        { label: "Illustration", caption: "The bar from the logo runs through each picture. Green marks what it is about.", image: `${EM_TEE}/illustration.png` },
+        { label: "Website sections", caption: "Services as rows: what each one does, and what the client gets.", image: `${EM_TEE}/services.png` },
+      ],
+    },
+    outcome: {
+      summary:
+        "em-tee's own website is built from the system. A new client project starts by copying the plain brand and adding the client's colors, fonts and logo. No client has used it yet. A Figma library and ready-made app components are the next pieces.",
+      metrics: [
+        { label: "layers: a shared base and a brand", value: "2" },
+        { label: "color pairs checked for contrast, in light and dark", value: "37" },
+        { label: "icons, each in three styles", value: "35" },
+      ],
     },
   },
   {

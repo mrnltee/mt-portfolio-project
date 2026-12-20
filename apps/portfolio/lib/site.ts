@@ -7,6 +7,11 @@ export const SITE_NAME = "Mernel Tusoy";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/merneltusoy";
 
+/** em-tee, the owner's design practice. Its pages live in apps/em-tee and deploy as their own Pages project. */
+export const EM_TEE_URL = "https://em-tee-solutions.merneldesign.dev";
+/** Set to true once EM_TEE_URL is online. Until then, nothing on this site links to it. */
+export const EM_TEE_LIVE: boolean = false;
+
 export const EMAIL = "mbtusoy@gmail.com";
 
 export const CV_URL = "/MTusoy_Product_Designer_CV.pdf";

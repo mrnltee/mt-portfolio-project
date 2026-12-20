@@ -13,6 +13,7 @@ import { overlays } from "@mt/tokens";
 import { COMPONENT_TOC } from "@/components/design-system/component-toc";
 import { DesignSystemOverview } from "@/components/design-system/overview";
 import { DesignSystemTabs } from "@/components/design-system/design-system-tabs";
+import { EmTeeOverview } from "@/components/design-system/em-tee-overview";
 import { MtDesignOverview } from "@/components/design-system/mt-design-overview";
 
 export const metadata: Metadata = {
@@ -113,7 +114,7 @@ export default function DesignSystemPage() {
         />
       </Section>
 
-      <DesignSystemTabs portfolioSystem={<PortfolioDesignSystem />} mtDesign={<MtDesignOverview />} />
+      <DesignSystemTabs portfolioSystem={<PortfolioDesignSystem />} mtDesign={<MtDesignOverview />} emTee={<EmTeeOverview />} />
     </>
   );
 }
