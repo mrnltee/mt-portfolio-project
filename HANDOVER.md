@@ -151,7 +151,7 @@ code.** These are what a quick review found, from most to least likely to be wor
   Files: `lib/image-mode.tsx`, `components/ui/image-mode-toggle.tsx`, `components/ui/themed-image.tsx`,
   `components/sections/case-study-template.tsx`; `FrameLabel` now truncates beside the switch. Open question for the
   owner: should "System" follow the site's header toggle instead of the browser? It's one line in `ThemedImage`.
-  Today Autosweep shows 2 switches and Extractly 6; screenshots with no dark file (e.g. Autosweep's low-balance Home)
+  Today Autosweep shows 2 switches and Extractify 10; screenshots with no dark file (e.g. Autosweep's low-balance Home)
   show none. Add an `imageDark`/`coverDark` file to give them one.
 
 - #13 Refreshed the House of Retrievers screenshots from the live site

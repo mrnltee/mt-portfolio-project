@@ -16,7 +16,7 @@ export const CATEGORIES: Category[] = [
  */
 const img = (slug: string) => `/images/case-studies/${slug}`;
 
-const EXTRACTLY = img("extractly-document-ai");
+const EXTRACTIFY = img("extractify-document-ai");
 const MAYBAHABA = img("maybahaba-flood-reports");
 const HOR = img("house-of-retrievers-ph");
 const HOR_APP = img("house-of-retrievers-ph-app");
@@ -405,72 +405,107 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: "extractly-document-ai",
-    title: "Extractly: Document AI",
+    slug: "extractify-document-ai",
+    title: "Extractify: Document AI",
     role: "Lead Product Designer",
     timeframe: "2025 – 2026",
     category: "AI Products",
-    tools: ["Figma", "FigJam", "Dovetail", "Linear"],
+    tools: ["Figma", "FigJam", "Dovetail", "Linear", "React"],
+    platforms: ["Web (Desktop & Responsive)"],
     summary:
-      "A platform for teams that process high volumes of financial documents, covering intake, extraction, exceptions and posting.",
-    coverLabel: "Extractly operations dashboard: queue health, pipeline status, and work that needs attention",
-    cover: `${EXTRACTLY}/dashboard-light.png`,
-    coverDark: `${EXTRACTLY}/dashboard.png`,
+      "A document AI platform for finance teams: DocOps extraction and review, Client AP approvals, and Autonomous AR on shared evidence.",
+    coverLabel: "Extractify operations dashboard: queue health, pipeline status, and work that needs attention",
+    websiteUrl: "https://extractify-case-study.merneldesign.dev",
+    figmaFileUrl: "https://www.figma.com/design/SobYu7NSNFoKXgdj1DXPQN/MT-DocThread",
+    cover: `${EXTRACTIFY}/dashboard-light.png`,
+    coverDark: `${EXTRACTIFY}/dashboard.png`,
     tone: 3,
     featured: true,
-    tint: "violet",
+    tint: "blue",
     band: {
       media: "browser",
-      images: [{ src: `${EXTRACTLY}/dashboard-light.png`, srcDark: `${EXTRACTLY}/dashboard.png`, label: "Extractly operations dashboard: queue health, pipeline status, and work that needs attention" }],
-      highlight: { label: "What I designed", value: "The work queue, the review screen and shared quality analytics" },
+      images: [{ src: `${EXTRACTIFY}/dashboard-light.png`, srcDark: `${EXTRACTIFY}/dashboard.png`, label: "Extractify operations dashboard: queue health, pipeline status, and work that needs attention" }],
+      highlight: { label: "What I designed", value: "DocOps triage, explainable review, Client AP governance, and Autonomous AR" },
     },
+    contribution: [
+      "Reconstructed an NDA-safe enterprise document AI suite around real Philippine financial forms: Sales Invoices, Official Receipts, Statements of Account, Purchase Orders, Bills of Lading, and BIR Form 2307.",
+      "Designed the DocOps triage queue, keyboard-first 4-pane review workspace, rule engine, and shared quality analytics so human verification stays fast and auditable.",
+      "Extended the same evidence-and-rule pattern across two downstream portals: Client AP (3-way match exceptions and policy governance) and Autonomous AR (collections, PDCs, cash application, and bilateral netting).",
+      "Refined the visual system into a restrained ledger palette in light and dark mode—with tabular figures, high-contrast hierarchy, and a live interactive React prototype.",
+    ],
     problem: [
-      "Extractly is an NDA-safe reconstruction of a client project: names, data and proprietary flows are replaced, and the design problem is real. Back-office teams keyed thousands of invoices, receipts and BIR forms into other systems by hand each month. One mistyped TIN could break reconciliation.",
-      "The automation already existed, but people didn't trust it. The work was to show what the model read, explain why a field needs a check, and record every human decision from intake to posting.",
+      "Extractify is an NDA-safe reconstruction of a client platform: names, records, and proprietary rules are replaced, while the operational problem is real. Finance and BPO teams keyed thousands of invoices, receipts, SOAs, and BIR Form 2307 certificates into ERPs by hand each month, where a single mistyped TIN or missing BIR EOPT detail could break reconciliation.",
+      "OCR automation already existed, but teams did not trust it—and every handoff after extraction split into emails and spreadsheets across DocOps reviewers, client AP controllers, and AR collections. The real design problem was not making AI look automatic; it was keeping the model's limits, source evidence, and governing business rule visible at the exact moment a person signs off.",
     ],
     process: [
       {
-        heading: "Designing the work queue",
-        body: "I organized the product around what operators decide before opening a document: what's waiting, why it stopped, who owns it, and how close it is to its SLA. Saved views, filters, bulk actions and confidence states turn the documents table into a work queue.",
-        imageLabel: "Extractly document queue with saved views, layered filters, bulk actions, and confidence states",
-        image: `${EXTRACTLY}/documents-light.png`,
-        imageDark: `${EXTRACTLY}/documents.png`,
+        heading: "Turning a document table into a work queue",
+        body: "Operators decide what matters before opening a file: what's waiting, why it stopped, who owns it, and how close it is to SLA. Saved views, layered filters, bulk assignment, and intake countering—catching missing BIR EOPT fields and duplicates early—turn a flat table into a triage queue.",
+        imageLabel: "Extractify document queue with saved views, layered filters, bulk actions, and confidence states",
+        image: `${EXTRACTIFY}/documents-light.png`,
+        imageDark: `${EXTRACTIFY}/documents.png`,
       },
       {
-        heading: "Explaining why a review is needed",
-        body: "The review screen keeps the source, extracted fields, business rules and history together. Reviewers jump to the fields that need attention and see the rule behind each warning before they confirm or correct it. Duplicates, comments and escalation stay on the same screen.",
-        imageLabel: "Extractly review workspace with source document, explainable field checks, rules, and activity",
-        image: `${EXTRACTLY}/review-light.png`,
-        imageDark: `${EXTRACTLY}/review.png`,
+        heading: "Putting source evidence next to the rule",
+        body: "Black-box extraction fails audit trust when reviewers cannot see why a value was flagged. The 4-pane workspace pairs the page rail, clickable OCR boxes, extracted fields, and rule inspector side by side. Keyboard shortcuts jump to low-confidence checks, and Verify unlocks once every flag is resolved.",
+        imageLabel: "Extractify review workspace with source document, explainable field checks, rules, and activity",
+        image: `${EXTRACTIFY}/review-light.png`,
+        imageDark: `${EXTRACTIFY}/review.png`,
       },
       {
-        heading: "Shared quality analytics",
-        body: "Analytics moved from personal stats to a shared view. Leads compare first-pass verification, exceptions, queue age, reviewer throughput, accuracy by document type and SLA health without exporting to a spreadsheet.",
-        imageLabel: "Extractly analytics overview with quality, exception, queue-age, and reviewer signals",
-        image: `${EXTRACTLY}/performance-light.png`,
-        imageDark: `${EXTRACTLY}/performance.png`,
+        heading: "A calmer ledger system and shared analytics",
+        body: "Finance teams read dense numbers all day, so the visual overhaul trades SaaS indigo for ledger paper, dark graphite, Deep Audit Cobalt focus states, and tabular monospace figures. Shared analytics replace personal stats so leads compare first-pass verification, exceptions, queue age, and reviewer throughput without spreadsheets.",
+        imageLabel: "Extractify analytics overview with quality, exception, queue-age, and reviewer signals",
+        image: `${EXTRACTIFY}/performance-light.png`,
+        imageDark: `${EXTRACTIFY}/performance.png`,
+      },
+      {
+        heading: "Extending the same trust model to Client AP",
+        body: "Extraction is only half the check; client controllers still own 3-way match variances, tier ceilings, and tax rules. Client AP reuses the same evidence pattern so approvers resolve variances in context while policy owners edit live tolerances and sign off on versioned rule changes.",
+        imageLabel: "Extractify Client AP policy and rules screen with editable tolerance thresholds, tax codes, and rule governance",
+        image: `${EXTRACTIFY}/client-policy-light.png`,
+        imageDark: `${EXTRACTIFY}/client-policy.png`,
+      },
+      {
+        heading: "Closing the loop with Autonomous AR and netting",
+        body: "Receivables fail for the same reason payables do: scattered evidence. Autonomous AR brings collections, post-dated checks, cash application with BIR 2307 credits, and bilateral AR–AP netting into one view—showing exact mutual offsets, net cash transfers, and BIR gross withholding impact before both ledgers post.",
+        imageLabel: "Extractify Autonomous AR bilateral netting proposal calculating undisputed receivables against controlled payables",
+        image: `${EXTRACTIFY}/ar-netting-light.png`,
+        imageDark: `${EXTRACTIFY}/ar-netting.png`,
       },
     ],
     solution: {
-      body: "Intake catches failures and duplicates early. The queue routes work by status, confidence, owner and SLA. The review screen puts the evidence next to the rule, and analytics show leads where work slows down. Client approvers get the same model for their exceptions and approvals.",
+      body: "One coherent architecture connects all three portals. Intake filters out bad scans and duplicates early; DocOps routes exceptions by confidence, owner, and SLA into an explainable 4-pane workspace; Client AP governs match overrides and live policy thresholds; and Autonomous AR reconciles incoming cheques, 2307 certificates, and bilateral netting. The live prototype includes a persona switcher so reviewers can walk through all three roles end to end.",
       gallery: [
         {
-          label: "Extractly dashboard",
-          caption: "Urgent work, pipeline health, recent activity, SLA risk and each reviewer's next task on one screen.",
-          image: `${EXTRACTLY}/dashboard-light.png`,
-          imageDark: `${EXTRACTLY}/dashboard.png`,
+          label: "Extractify operations dashboard",
+          caption: "Urgent work, pipeline health, recent activity, SLA risk, and each reviewer's next task on one screen.",
+          image: `${EXTRACTIFY}/dashboard-light.png`,
+          imageDark: `${EXTRACTIFY}/dashboard.png`,
         },
         {
-          label: "Extractly sign-in",
+          label: "Client AP exception queue",
+          caption: "Scoped approval view for client controllers handling 3-way match variances, EWT holds, and tier ceilings.",
+          image: `${EXTRACTIFY}/client-ap-light.png`,
+          imageDark: `${EXTRACTIFY}/client-ap.png`,
+        },
+        {
+          label: "Autonomous AR cash application",
+          caption: "Remittance matching across open invoices with cheque evidence, BIR 2307 withholding checks, and live customer credit position.",
+          image: `${EXTRACTIFY}/ar-cash-app-light.png`,
+          imageDark: `${EXTRACTIFY}/ar-cash-app.png`,
+        },
+        {
+          label: "Extractify sign-in",
           caption: "Password and single sign-on for connected organizations.",
-          image: `${EXTRACTLY}/login-light.png`,
-          imageDark: `${EXTRACTLY}/login.png`,
+          image: `${EXTRACTIFY}/login-light.png`,
+          imageDark: `${EXTRACTIFY}/login.png`,
         },
       ],
     },
     outcome: {
       summary:
-        "Reviewers spend their time on the fields that need judgment, see the rule behind each warning, and finish without switching tools. Leads share one view of queue health and quality. The automation is easier to trust because its limits and evidence stay visible.",
+        "Built as a fully interactive three-portal prototype rather than static mockups, so product, engineering, and finance stakeholders can test every workflow directly—from keyboard field confirmation and BIR EOPT countering to NetSuite reconnection, Client AP policy updates, and bilateral AR ↔ AP netting. Automation becomes easier to trust when every team works from the same visible evidence, rules, and audit trail.",
     },
   },
   {

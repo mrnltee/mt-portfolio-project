@@ -301,7 +301,7 @@ export default function Example() {
       items={[
         { label: "Home", href: "/" },
         { label: "Case studies", href: "/case-studies" },
-        { label: "Extractly — Document AI" },
+        { label: "Extractify — Document AI" },
       ]}
     />
   );

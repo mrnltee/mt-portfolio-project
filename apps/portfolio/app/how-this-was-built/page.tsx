@@ -33,7 +33,7 @@ export default function HowThisWasBuiltPage() {
             Vercel.
           </p>
           <p>
-            The work shown here is real. Extractly is a sanitized, NDA-safe reconstruction of a client
+            The work shown here is real. Extractify is a sanitized, NDA-safe reconstruction of a client
             engagement: the design problem and the decisions behind it are intact, the client&apos;s data and
             branding are not. More case studies are in progress.
           </p>

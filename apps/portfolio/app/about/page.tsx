@@ -48,7 +48,7 @@ const SELECTED_WORK: {
     meta: "Actimai · 2021 – 2026",
     highlight: "Cron scheduling, rebuilt around a calendar people already understand",
     body: "Almost five years as the only designer on an enterprise platform spanning three portals: research, information architecture, workflow design, the design system, usability testing, and handoff. One example. The platform needed scheduled document runs, and the logic underneath was cron, which only engineers can read. I studied how existing scheduling tools handled it, found that Apple Calendar had the clearest mental model, and rebuilt that logic into something an operations user could set up without thinking about cron at all.",
-    caseStudy: { href: "/case-studies/extractly-document-ai", label: "Extractly: Document AI case study" },
+    caseStudy: { href: "/case-studies/extractify-document-ai", label: "Extractify: Document AI case study" },
     wide: true,
   },
   {
