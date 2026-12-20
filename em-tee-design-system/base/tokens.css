@@ -1,0 +1,36 @@
+/* Base tokens: the same in every project. Colors and fonts come from the brand. */
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-40: 40px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* A brand may change these three. Keep small < control < card. */
+  --radius-small: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+
+  --dur-press: 120ms;
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-run: cubic-bezier(0.6, 0, 0.1, 1);
+  --shift: 8px;
+}
+
+:root, [data-theme=light] {
+  --shadow-field: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-menu: 0 8px 16px rgba(0,0,0,.15);
+  --shadow-modal: 0 0 36px rgba(0,0,0,.1);
+}
+
+[data-theme=dark] {
+  --shadow-field: none;
+  --shadow-menu: none;
+  --shadow-modal: none;
+}
