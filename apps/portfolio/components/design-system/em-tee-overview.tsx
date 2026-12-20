@@ -51,7 +51,7 @@ export function EmTeeOverview() {
           </p>
           <div className="mt-350 flex flex-wrap items-center gap-x-300 gap-y-150">
             {EM_TEE_LIVE && (
-              <ButtonLink href={`${EM_TEE_URL}/design-system`} target="_blank" rel="noreferrer" size="md">
+              <ButtonLink href={EM_TEE_URL} target="_blank" rel="noreferrer" size="md">
                 Open the em-tee system
                 <ArrowUpRight aria-hidden="true" className="size-icon-sm" />
                 <span className="sr-only">(opens in a new tab)</span>

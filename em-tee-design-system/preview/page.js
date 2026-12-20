@@ -17,7 +17,7 @@ const draw=()=>{const W=g.clientWidth;if(!W)return;const X=i=>48+i*(W-64)/5,Y=v=
 g.innerHTML=[0,50,100].map(v=>`<line x1=36 x2=${W} y1=${Y(v)} y2=${Y(v)} style="stroke:var(--color-divider)"/><text x=28 y=${Y(v)+5} text-anchor=end>${v}</text>`).join('')+M.map((m,i)=>`<text x=${X(i)} y=232 text-anchor=middle>${m}</text>`).join('')+D.map((r,k)=>`<polyline fill=none style="stroke:var(--chart-${k+1})" stroke-width=2 stroke-linejoin=round points="${r.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><circle cx=${X(5)} cy=${Y(r[5])} r=4 style="fill:var(--chart-${k+1})"/>`).join('')};
 new ResizeObserver(draw).observe(g);draw()});
 
-const V=document.getElementById('v'),B=document.querySelector('.bar');document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{V.dataset.v=b.dataset.set;B.dataset.theme=b.dataset.set=='d'?'dark':'light';document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+const V=document.getElementById('v'),B=document.querySelectorAll('.bar,.pages-end');document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{V.dataset.v=b.dataset.set;B.forEach(x=>x.dataset.theme=b.dataset.set=='d'?'dark':'light');document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
 
 const RM=matchMedia('(prefers-reduced-motion:reduce)'),RUN='cubic-bezier(.6,0,.1,1)',OUT='cubic-bezier(.22,1,.36,1)';
 const go=(e,k,o)=>{e.getAnimations().forEach(a=>a.cancel());return RM.matches?e.animate({opacity:[0,1]},150):e.animate(k,{fill:'backwards',easing:RUN,...o})};
