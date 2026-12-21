@@ -135,6 +135,13 @@ code.** These are what a quick review found, from most to least likely to be wor
 
 ## 7. Recent history (newest first)
 
+- **em-tee dark screenshots**: the em-tee case study's cover and all eight figures now have a dark file
+  (`<name>-dark.png` in `public/images/case-studies/em-tee-design-system/`), so each gets the System / Light / Dark switch;
+  the design-system tab's em-tee overview uses them too. The website shots come from the em-tee pages' own dark theme. The
+  two-brands pair is the Cards group of the built `_starter` and `em-tee` component pages at 582 CSS px wide and 1.2x, on
+  each brand's divider colour (light) or canvas colour (dark); the light one was retaken the same way so the pair lines up.
+  The logo board's dark version keeps the plum half and shows the white mark on the dark canvas (BRAND.md: white on dark).
+
 - **Contact form** on `/contact` that emails the owner through Resend, guarded by Cloudflare Turnstile and a honeypot.
   Files: `components/sections/contact-form.tsx`, `lib/contact.ts`, `functions/api/contact.ts`, `tests/`. Setup was done
   in Dec 2026 (domain verified, sending-only key, Turnstile widget, site key set). To redo it on a new account:

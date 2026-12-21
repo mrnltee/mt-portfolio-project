@@ -27,10 +27,10 @@ const LAYERS = [
 ];
 
 const PREVIEWS = [
-  { src: "logo", title: "Logo", detail: "The hyphen runs into the t, and the small mark joins all three.", alt: "The em-tee wordmark on plum, beside the small mark" },
+  { src: "logo", dark: "logo-dark", title: "Logo", detail: "The hyphen runs into the t, and the small mark joins all three.", alt: "The em-tee wordmark on plum, beside the small mark" },
   { src: "cards-light", dark: "cards-dark", title: "Components", detail: "Cards are for objects and tasks, and everything else sits in the open.", alt: "em-tee cards and a project list" },
-  { src: "icons", title: "Icons", detail: "Combined by default, outline for dense tables, solid for selected items.", alt: "em-tee icons in combined, outline and solid styles" },
-  { src: "illustration", title: "Illustration", detail: "The bar from the logo carries the work through each picture.", alt: "Four em-tee illustrations built from bars, pages and people" },
+  { src: "icons", dark: "icons-dark", title: "Icons", detail: "Combined by default, outline for dense tables, solid for selected items.", alt: "em-tee icons in combined, outline and solid styles" },
+  { src: "illustration", dark: "illustration-dark", title: "Illustration", detail: "The bar from the logo carries the work through each picture.", alt: "Four em-tee illustrations built from bars, pages and people" },
 ];
 
 const MOCKUPS = [
@@ -123,6 +123,7 @@ export function EmTeeOverview() {
           <ImagePlaceholder
             label="The same cards and list in the plain starter brand and in em-tee"
             src={`${IMG}/two-brands.png`}
+            srcDark={`${IMG}/two-brands-dark.png`}
             zoomable
             sizes="(max-width: 768px) 100vw, 1152px"
           />
