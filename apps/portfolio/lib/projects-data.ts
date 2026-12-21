@@ -416,7 +416,7 @@ export const caseStudies: CaseStudy[] = [
       "A document AI platform for finance teams: DocOps extraction and review, Client AP approvals, and Autonomous AR on shared evidence.",
     coverLabel: "Extractify operations dashboard: queue health, pipeline status, and work that needs attention",
     websiteUrl: "https://extractify-case-study.merneldesign.dev",
-    figmaFileUrl: "https://www.figma.com/design/SobYu7NSNFoKXgdj1DXPQN/MT-DocThread",
+    figmaFileUrl: "https://www.figma.com/design/SobYu7NSNFoKXgdj1DXPQN/Extractify",
     cover: `${EXTRACTIFY}/dashboard-light.png`,
     coverDark: `${EXTRACTIFY}/dashboard.png`,
     tone: 3,
