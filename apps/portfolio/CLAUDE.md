@@ -181,10 +181,13 @@ route, so never put tests or helpers in it) and `tests/` holds their `node --tes
   to three) puts a project on the home page and needs `band` (media + one `highlight`, which may only
   restate a fact the study makes). `tint` picks the screenshot panel colour; `contribution` adds the
   "What I did" list. Copy shared by pages (What I bring, employers) lives in `lib/content.ts`.
-- **About page** (`app/about/page.tsx`): opening + "At a glance" facts (each restates the page or the owner's CV), Selected
-  work cards (dates, a highlight that restates the body, a case-study link where one exists), Working with engineers
-  (a callout), the career timeline (`EMPLOYERS[].years`, from the CV), Tools, then What I'm looking
-  for beside Personal. Every fact on the page comes from the owner or their CV; nothing is invented.
+- **About page** (`app/about/page.tsx`): told as a career timeline (Dec 2026, direction C of the Figma "About — redesign
+  directions" page). Opening: headline, the one-line summary, four facts and Download CV / Email me. An overview bar
+  sizes the three chapters by how long they lasted and links to each. `CHAPTERS` (in the page) then runs oldest first
+  on one spine: each has its years, story, roles (looked up by name in `EMPLOYERS`), one selected-work block (no card,
+  since only a case-study link is clickable) and, in chapter 3, the QA engineer's line as plain large type. A hollow
+  "Next" chapter holds What I'm looking for. Tools and Personal close the page. Every fact comes from the owner or
+  their CV; nothing is invented.
 - **About → Tools I use / Skills**: `DAILY_TOOLS` (the short "Every day" row, chosen by the owner) is shown first; the full `TOOL_GROUPS` and `SKILLS` in `lib/content.ts` sit behind a "Show all"
   disclosure, rendered by `ToolsGrid` (static, grouped; it replaced the marquee once the list grew past ~20). A tool's `icon`
   is a `<symbol id>` in `public/tool-logos.svg` (Simple Icons paths, CC0); use `mark` (a short
