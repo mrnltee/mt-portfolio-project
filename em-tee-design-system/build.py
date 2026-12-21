@@ -103,12 +103,12 @@ def main(brand):
         themed = re.search(r"<!--themes-->(.*?)<!--/themes-->", page, re.S)
         body = fill(page[:themed.start()]) + fill(themed[1]) + fill(themed[1], "dark") + fill(page[themed.end():].replace("@@", re.search(r"<!--part system-links-->.*?<!--/part-->", page, re.S)[0]))
         styles = [read("base/tokens.css"), css, read("preview/page.css"), part("preview.css") or ""]
-        return document(title, styles, body, (part("preview.js") or "") + "\n" + read("preview/page.js"), extra)
+        return document(title, styles, body, (part("preview.js") or "") + "\n" + read("preview/page.js") + "\n" + (part("header.js") or ""), extra)
 
     def website(kind, title, extra="", bar=True):
         styles = [read("base/tokens.css"), css, read("base/website.css"), part("website.css") or ""]
         top = fill(read("preview/website-bar.html")).replace(f'href="{brand}-{kind}.html"', f'href="{brand}-{kind}.html" aria-current=page')
-        return document(title, styles, (top if bar else "") + fill(read(f"preview/{kind}.html")), read("preview/website.js"), extra)
+        return document(title, styles, (top if bar else "") + fill(read(f"preview/{kind}.html")), read("preview/website.js") + "\n" + (part("header.js") or ""), extra)
 
     html = preview(f"{name} design preview")
     site = {"website": website("website", name), "case-study": website("case-study", f"Case study, {name}")}
