@@ -49,6 +49,21 @@ const MOCKUPS = [
   { src: "tablet", title: "Tablet", detail: "The em-tee services page on a tablet.", alt: "A tablet showing the em-tee services page with its plum hero and pear button" },
 ];
 
+const PHOTOS = [
+  { src: "woven-label", title: "Neck label", detail: "The wordmark woven in white on a plum label.", alt: "A plum woven label with the white em-tee wordmark, sewn inside the neck of an off-white T-shirt" },
+  { src: "bomber", title: "Jacket", detail: "The small mark in white below the collar.", alt: "The back of a dark plum bomber jacket with the white em-tee mark below the collar" },
+  { src: "business-cards", title: "Business cards", detail: "The wordmark on the plum front, the bar on the back.", alt: "Two business cards on stone: a plum front with the em-tee wordmark, and a cream back with a placeholder name and the plum bar" },
+  { src: "stationery", title: "Letterhead, envelope and folder", detail: "The wordmark on the paper, the bar on the plum folder.", alt: "A letterhead, an envelope and a plum folder on a wooden desk, the paper with the em-tee wordmark and the folder with a white bar" },
+  { src: "mug", title: "Mug", detail: "The bar in white, running across a plum mug and turning down.", alt: "A matte plum mug on a wooden table with the white em-tee bar running across it and turning down" },
+  { src: "umbrella", title: "Umbrella", detail: "The wordmark on a plum umbrella, on a wet street at dusk.", alt: "A person on a wet street at dusk holding a plum umbrella with the white em-tee wordmark" },
+  { src: "small-merch", title: "Badge, key fob and tags", detail: "The mark on the badge and fob, the wordmark and the bar on the tags.", alt: "A round badge with the em-tee mark, a plum leather key fob, and two cream swing tags, one with the wordmark and one with the bar" },
+  { src: "laptop", title: "Laptop skin", detail: "The mark large and centered on a plum skin.", alt: "A laptop with a plum skin and a large white em-tee mark in the middle of the lid" },
+  { src: "welcome-kit", title: "Welcome kit", detail: "A box, a tee, a notebook, an ID card, stickers and a bottle.", alt: "A welcome kit laid out on linen: a plum box, a white tee, a notebook, an ID card on a lanyard, stickers and a bottle, each with an em-tee logo" },
+  { src: "shopping-bags", title: "Shopping bags", detail: "The wordmark on white, the mark pressed into plum.", alt: "A white paper bag with the plum em-tee wordmark beside a plum bag with the mark pressed into it" },
+  { src: "delivery-van", title: "Delivery van", detail: "A plum panel with the wordmark at the back, the rest left white.", alt: "A white delivery van with a plum panel at the rear carrying the white em-tee wordmark" },
+  { src: "reception", title: "Reception", detail: "The wordmark in raised plum letters above the desk.", alt: "A pale reception wall with the em-tee wordmark in raised plum letters above a light wood desk" },
+];
+
 const sectionClass = "border-t border-border-default py-600 sm:py-800";
 const h3 = "font-display text-h2 font-bold text-text-primary";
 
@@ -156,6 +171,30 @@ export function EmTeeOverview() {
               />
               <h4 className="mt-150 font-display text-h4 font-semibold text-text-primary">{m.title}</h4>
               <p className="mt-50 text-body-sm text-text-secondary">{m.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="em-tee-photos" className={sectionClass}>
+        <h3 id="em-tee-photos" className={h3}>
+          The brand in photos
+        </h3>
+        <p className="mt-150 max-w-measure text-body text-text-secondary">
+          Concept photos. I generated each scene, then placed the real logo files on it, so the products are made up but
+          the logo is exact.
+        </p>
+        <ul className="mt-400 grid gap-x-300 gap-y-500 sm:grid-cols-2 lg:grid-cols-3">
+          {PHOTOS.map((p) => (
+            <li key={p.src}>
+              <ImagePlaceholder
+                label={p.alt}
+                src={`${IMG}/brand/photos/${p.src}.jpg`}
+                zoomable
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 368px"
+              />
+              <h4 className="mt-150 font-display text-h4 font-semibold text-text-primary">{p.title}</h4>
+              <p className="mt-50 text-body-sm text-text-secondary">{p.detail}</p>
             </li>
           ))}
         </ul>
