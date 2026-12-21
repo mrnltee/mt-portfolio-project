@@ -38,6 +38,7 @@ async function verifyTurnstile(token: string, secret: string, ip: string | null,
   if (ip) form.set("remoteip", ip);
   try {
     const res = await fetchFn(TURNSTILE_URL, { method: "POST", body: form });
+    if (!res.ok) return false;
     const data = (await res.json()) as { success?: boolean };
     return data.success === true;
   } catch {
@@ -69,6 +70,7 @@ export async function handleContact(
   const token = typeof raw.token === "string" ? raw.token : "";
   const verified =
     token !== "" &&
+    token.length <= 2048 &&
     (await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, request.headers.get("CF-Connecting-IP"), fetchFn));
   if (!verified) {
     // The hidden trap field never blocks on its own (browser autofill can fill it for a real visitor); it only

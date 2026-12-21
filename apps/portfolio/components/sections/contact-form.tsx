@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,15 +10,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CONTACT_LIMITS, CONTACT_PURPOSES, contactPurpose, validateContact, validateField } from "@/lib/contact";
 import type { ContactField, ContactInput } from "@/lib/contact";
 import { EMAIL } from "@/lib/site";
+import { createTurnstileController, loadTurnstile } from "@/lib/turnstile";
+import type { TurnstileApi, TurnstileController, TurnstileState, TurnstileTheme } from "@/lib/turnstile";
 
 type Status = "idle" | "sending" | "sent" | "error";
+type ErrorKind = "send" | "verification" | "blocked";
 type Errors = Partial<Record<ContactField, string>>;
 
-interface TurnstileApi {
-  render: (el: HTMLElement, options: Record<string, unknown>) => string;
-  reset: (widgetId: string) => void;
-  remove: (widgetId: string) => void;
-}
 declare global {
   interface Window {
     turnstile?: TurnstileApi;
@@ -27,22 +25,9 @@ declare global {
 
 const EMPTY_VALUES: ContactInput = { name: "", email: "", company: "", purpose: "", message: "" };
 
-const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-
-/** Loads Turnstile's script once per page. */
-function loadTurnstile(): Promise<TurnstileApi> {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-  return new Promise((resolve, reject) => {
-    let script = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
-    if (!script) {
-      script = document.createElement("script");
-      script.src = TURNSTILE_SRC;
-      script.async = true;
-      document.head.appendChild(script);
-    }
-    script.addEventListener("load", () => (window.turnstile ? resolve(window.turnstile) : reject()));
-    script.addEventListener("error", () => reject());
-  });
+function currentTheme(): TurnstileTheme {
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
 /** A status message: a small coloured icon in a plain, neutral box (the owner's rule for status UI). */
@@ -72,35 +57,120 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
   const [values, setValues] = useState<ContactInput>(EMPTY_VALUES);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [errorKind, setErrorKind] = useState<ErrorKind>("send");
+  const [interactivePrompt, setInteractivePrompt] = useState(false);
   const [sentName, setSentName] = useState("");
-  const tokenRef = useRef("");
-  const widgetRef = useRef<string | null>(null);
+
+  const controllerRef = useRef<TurnstileController | null>(null);
+  const apiRef = useRef<TurnstileApi | null>(null);
   const turnstileEl = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const sendingRef = useRef(false);
+  const submittingRef = useRef(false);
+  const pendingSubmitRef = useRef<ContactInput | null>(null);
+
+  const sendWithToken = useCallback(
+    async (contactValues: ContactInput, token: string) => {
+      if (sendingRef.current) return;
+      sendingRef.current = true;
+      setStatus("sending");
+      setInteractivePrompt(false);
+
+      let tokenConsumed = true;
+      let promoteVisible = false;
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...contactValues, botcheck: honeypotRef.current?.value ?? "", token }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Errors };
+        if (res.ok && data.ok) {
+          setSentName(contactValues.name.split(/\s+/)[0]);
+          setValues(EMPTY_VALUES);
+          setStatus("sent");
+          return;
+        }
+        if (data.error === "invalid" && data.fields && Object.keys(data.fields).length) {
+          tokenConsumed = false;
+          setErrors(data.fields);
+          setStatus("idle");
+          return;
+        }
+        if (data.error === "config") {
+          tokenConsumed = false;
+          setErrorKind("send");
+          setStatus("error");
+          return;
+        }
+        if (data.error === "verification") {
+          promoteVisible = true;
+          setErrorKind("verification");
+          setStatus("error");
+          return;
+        }
+        setErrorKind("send");
+        setStatus("error");
+      } catch {
+        setErrorKind("send");
+        setStatus("error");
+      } finally {
+        sendingRef.current = false;
+        const ctrl = controllerRef.current;
+        if (promoteVisible && ctrl && turnstileEl.current && apiRef.current) {
+          // Show the widget explicitly on retry so visitors can see or complete any interactive check.
+          ctrl.retryVisible(turnstileEl.current, apiRef.current, { siteKey, theme: currentTheme() });
+        } else if (tokenConsumed && ctrl) {
+          ctrl.consumeAndReset();
+        }
+      }
+    },
+    [siteKey],
+  );
 
   useEffect(() => {
     let cancelled = false;
+    const controller = createTurnstileController({
+      onStateChange: (nextState: TurnstileState) => {
+        if (cancelled) return;
+        if (nextState === "ready") setInteractivePrompt(false);
+      },
+      onToken: (token: string) => {
+        if (cancelled) return;
+        setInteractivePrompt(false);
+        setStatus((current) => (current === "error" ? "idle" : current));
+        const pending = pendingSubmitRef.current;
+        if (pending) {
+          pendingSubmitRef.current = null;
+          void sendWithToken(pending, token);
+        }
+      },
+    });
+    controllerRef.current = controller;
+
     loadTurnstile()
       .then((api) => {
-        if (cancelled || !turnstileEl.current || widgetRef.current) return;
-        widgetRef.current = api.render(turnstileEl.current, {
-          sitekey: siteKey,
+        if (cancelled || !turnstileEl.current) return;
+        apiRef.current = api;
+        controller.mount(turnstileEl.current, api, {
+          siteKey,
+          theme: currentTheme(),
           appearance: "interaction-only",
-          callback: (token: string) => (tokenRef.current = token),
-          "expired-callback": () => (tokenRef.current = ""),
-          "error-callback": () => (tokenRef.current = ""),
         });
       })
       .catch(() => {
-        // Blocked (e.g. an ad blocker): the server refuses without a token and the error box offers the email.
+        // Blocked (e.g. an ad blocker) or offline: retry once on submit, then show a clear recovery message.
       });
+
     return () => {
       cancelled = true;
-      if (widgetRef.current && window.turnstile) window.turnstile.remove(widgetRef.current);
-      widgetRef.current = null;
+      pendingSubmitRef.current = null;
+      controller.destroy();
+      controllerRef.current = null;
+      apiRef.current = null;
     };
-  }, [siteKey]);
+  }, [siteKey, sendWithToken]);
 
   // Move focus to the message that appears, so screen readers and keyboards land on it.
   useEffect(() => {
@@ -109,6 +179,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
 
   const update = (field: ContactField) => (e: { target: { value: string } }) => {
     const value = e.target.value;
+    pendingSubmitRef.current = null;
     setValues((v) => ({ ...v, [field]: value }));
     // Starting a new message clears the last confirmation.
     if (status === "sent") setStatus("idle");
@@ -118,40 +189,87 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "sending") return;
+    if (submittingRef.current || sendingRef.current || status === "sending") return;
     const result = validateContact(values);
     setErrors(result.errors);
     if (Object.keys(result.errors).length) return;
 
+    const ctrl = controllerRef.current;
+    if (!ctrl || !turnstileEl.current) {
+      setErrorKind("blocked");
+      setStatus("error");
+      return;
+    }
+
+    submittingRef.current = true;
+    setInteractivePrompt(false);
     setStatus("sending");
+
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...result.values, botcheck: honeypotRef.current?.value ?? "", token: tokenRef.current }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Errors };
-      if (res.ok && data.ok) {
-        setSentName(result.values.name.split(/\s+/)[0]);
-        setValues(EMPTY_VALUES);
-        setStatus("sent");
+      // If the Turnstile script didn't load earlier (transient offline or paused blocker), retry loading now.
+      if (!ctrl.isMounted()) {
+        try {
+          const api = await loadTurnstile();
+          if (controllerRef.current !== ctrl || !turnstileEl.current) return;
+          apiRef.current = api;
+          ctrl.mount(turnstileEl.current, api, {
+            siteKey,
+            theme: currentTheme(),
+            appearance: "always",
+          });
+        } catch {
+          setErrorKind("blocked");
+          setStatus("error");
+          return;
+        }
+      } else if (ctrl.getState() === "error" && apiRef.current) {
+        // A previous invisible check failed before submit: re-render visibly once and wait for a fresh token.
+        ctrl.retryVisible(turnstileEl.current, apiRef.current, { siteKey, theme: currentTheme() });
+      }
+
+      const tokenResult = await ctrl.getToken();
+      if (controllerRef.current !== ctrl) return;
+
+      if (tokenResult.ok) {
+        await sendWithToken(result.values, tokenResult.token);
         return;
       }
-      if (data.error === "invalid" && data.fields && Object.keys(data.fields).length) {
-        setErrors(data.fields);
+
+      if (tokenResult.reason === "interactive") {
+        // Keep the visible Turnstile check intact (do not reset it) and auto-send once the visitor completes it.
+        pendingSubmitRef.current = result.values;
+        setInteractivePrompt(true);
         setStatus("idle");
         return;
       }
-      setStatus("error");
-    } catch {
+
+      if (tokenResult.reason === "unmounted") return;
+
+      // The invisible check errored or timed out: surface the widget visibly so the visitor can see or retry it.
+      if (turnstileEl.current && apiRef.current && ctrl.getAppearance() !== "always") {
+        ctrl.retryVisible(turnstileEl.current, apiRef.current, { siteKey, theme: currentTheme() });
+      }
+      setErrorKind("verification");
       setStatus("error");
     } finally {
-      tokenRef.current = "";
-      if (widgetRef.current && window.turnstile) window.turnstile.reset(widgetRef.current);
+      submittingRef.current = false;
     }
   }
 
   const sending = status === "sending";
+  const errorTitle =
+    errorKind === "blocked"
+      ? "The spam check couldn't load."
+      : errorKind === "verification"
+        ? "The spam check didn't finish."
+        : "Your message didn't send.";
+  const errorLead =
+    errorKind === "blocked"
+      ? "Pause any script blocker on this page and try again, or email me at"
+      : errorKind === "verification"
+        ? "Complete the check above and try again, or email me at"
+        : "Try again, or email me at";
+
   return (
     <form noValidate onSubmit={onSubmit} aria-labelledby="contact-form-heading" className="flex flex-col gap-250">
       <h2 id="contact-form-heading" className="font-display text-h3 font-semibold text-text-primary">
@@ -206,9 +324,15 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
 
       <div ref={turnstileEl} />
 
+      {interactivePrompt && (
+        <p role="status" className="text-body-sm text-text-secondary">
+          Complete the check above to send your message.
+        </p>
+      )}
+
       {status === "error" && (
-        <StatusBox tone="error" title="Your message didn't send." boxRef={boxRef}>
-          Try again, or email me at{" "}
+        <StatusBox tone="error" title={errorTitle} boxRef={boxRef}>
+          {errorLead}{" "}
           <a href={`mailto:${EMAIL}`} className="focus-ring rounded-inline text-text-link underline underline-offset-25">
             {EMAIL}
           </a>

@@ -95,6 +95,30 @@ test("Turnstile fails or token missing → 403 verification, no Resend call", as
   }
 });
 
+test("oversized Turnstile token → 403 verification without calling siteverify or Resend", async () => {
+  const { fn, calls } = stubFetch({ verified: true });
+  const res = await handleContact(post({ ...VALID, token: "a".repeat(2049) }), ENV, fn);
+  assert.equal(res.status, 403);
+  assert.equal((await res.json()).error, "verification");
+  assert.equal(calls.length, 0);
+});
+
+test("non-2xx Turnstile siteverify response → 403 verification, no Resend call", async () => {
+  const calls: Call[] = [];
+  const fn = (async (input: string | URL | Request, init?: RequestInit) => {
+    const url = String(input);
+    calls.push({ url, init });
+    if (url === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+      return Response.json({ success: true }, { status: 502 });
+    }
+    throw new Error(`unexpected fetch ${url}`);
+  }) as typeof fetch;
+  const res = await handleContact(post(VALID), ENV, fn);
+  assert.equal(res.status, 403);
+  assert.equal((await res.json()).error, "verification");
+  assert.equal(resendCall(calls), undefined);
+});
+
 test("missing secrets → 500 config, no fetch calls", async () => {
   const { fn, calls } = stubFetch();
   const res = await handleContact(post(VALID), { TURNSTILE_SECRET_KEY: "ts_test" }, fn);
