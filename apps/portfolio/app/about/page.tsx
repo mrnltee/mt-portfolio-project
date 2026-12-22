@@ -12,7 +12,7 @@ import { CV_URL, EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const DESCRIPTION =
-  "Product designer with 10+ years in enterprise SaaS, AI document tools and cinema booking, working closely with engineers.";
+  "10+ years in tech, the last several focused on product design for enterprise SaaS and AI tools. I work closely with engineers, so what gets built matches the design.";
 
 export const metadata: Metadata = {
   title: "About — Mernel Tusoy",
