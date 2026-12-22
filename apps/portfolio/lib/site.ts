@@ -21,7 +21,7 @@ export const CV_URL = "/MTusoy_Product_Designer_CV.pdf";
  * Share → copy the link). Paste it here and "Book a call" appears on the Contact page and in the
  * closing contact band. Leave it empty to hide the button everywhere.
  */
-export const BOOKING_URL: string = "";
+export const BOOKING_URL: string = "https://calendar.app.google/BAXvXJriyZkeT4329";
 
 /**
  * SITE SETTING — the contact form's Cloudflare Turnstile site key (public; Cloudflare → Turnstile →

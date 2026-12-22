@@ -6,7 +6,7 @@ import { DEFAULT_IMAGE_MODE, ImageModeProvider, type ImageMode } from "@/lib/ima
 import { cn } from "@/lib/utils";
 
 const OPTIONS: { value: ImageMode; label: string; Icon: typeof Sun }[] = [
-  { value: "system", label: "Match system", Icon: Monitor },
+  { value: "system", label: "Match site", Icon: Monitor },
   { value: "light", label: "Light", Icon: Sun },
   { value: "dark", label: "Dark", Icon: Moon },
 ];
