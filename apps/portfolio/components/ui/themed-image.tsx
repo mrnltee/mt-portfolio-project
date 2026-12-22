@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useMounted } from "@/lib/use-mounted";
-import { useImageMode, usePrefersDark } from "@/lib/image-mode";
+import { useImageMode } from "@/lib/image-mode";
 
 /**
  * A next/image that swaps its source with the active theme. Renders a single
@@ -12,7 +12,7 @@ import { useImageMode, usePrefersDark } from "@/lib/image-mode";
  * loads the other variant instead of leaving a hidden image blank.
  *
  * Inside an `ImageModeScope` (case study screenshots) the visitor's per-image choice wins:
- * System follows the browser's colour scheme, Light/Dark pin a variant.
+ * the default (`system` / "Match site") follows the site's light/dark toggle, while Light/Dark pin a variant.
  */
 export function ThemedImage({
   src,
@@ -33,9 +33,8 @@ export function ThemedImage({
   const mounted = useMounted();
 
   const imageMode = useImageMode();
-  const prefersDark = usePrefersDark();
 
-  const wantsDark = imageMode === null ? resolvedTheme === "dark" : imageMode === "dark" || (imageMode === "system" && prefersDark);
+  const wantsDark = imageMode === "dark" || (imageMode !== "light" && resolvedTheme === "dark");
   const showDark = mounted && wantsDark && Boolean(srcDark);
 
   return (

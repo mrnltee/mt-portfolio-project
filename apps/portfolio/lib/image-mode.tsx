@@ -1,10 +1,10 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 /**
  * Per-image theme for case study screenshots that ship in light and dark.
- * - `system`: follow the visitor's browser/OS colour scheme (prefers-color-scheme)
+ * - `system`: follow the site's light/dark theme toggle ("Match site")
  * - `light` / `dark`: pin that variant
  * Outside an `ImageModeProvider` (mode `null`), images follow the site theme as before.
  */
@@ -21,21 +21,4 @@ export function ImageModeProvider({ mode, children }: { mode: ImageMode; childre
 
 export function useImageMode(): ImageMode | null {
   return useContext(ImageModeContext);
-}
-
-const QUERY = "(prefers-color-scheme: dark)";
-
-function subscribe(onChange: () => void) {
-  const mql = window.matchMedia(QUERY);
-  mql.addEventListener("change", onChange);
-  return () => mql.removeEventListener("change", onChange);
-}
-
-/** True when the browser/OS prefers dark. False on the server and during hydration. */
-export function usePrefersDark(): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(QUERY).matches,
-    () => false,
-  );
 }

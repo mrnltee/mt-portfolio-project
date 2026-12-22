@@ -153,11 +153,11 @@ code.** These are what a quick review found, from most to least likely to be wor
      encrypted secrets for Production (and Preview if wanted).
   5. Paste the Turnstile **site key** (public) into `TURNSTILE_SITE_KEY` in `lib/site.ts` and push.
 
-- Per-image **System / Light / Dark switch** on case-study screenshots that have both a light and a dark file
-  (cover, Process figures, Solution gallery; the enlarged view follows it). System = the browser/OS colour scheme.
+- Per-image **Match site / Light / Dark switch** on case-study screenshots that have both a light and a dark file
+  (cover, Process figures, Solution gallery; the enlarged view follows it). Default (`Match site`) follows the site's
+  header light/dark toggle.
   Files: `lib/image-mode.tsx`, `components/ui/image-mode-toggle.tsx`, `components/ui/themed-image.tsx`,
-  `components/sections/case-study-template.tsx`; `FrameLabel` now truncates beside the switch. Open question for the
-  owner: should "System" follow the site's header toggle instead of the browser? It's one line in `ThemedImage`.
+  `components/sections/case-study-template.tsx`; `FrameLabel` now truncates beside the switch.
   Today Autosweep shows 2 switches and Extractify 10; screenshots with no dark file (e.g. Autosweep's low-balance Home)
   show none. Add an `imageDark`/`coverDark` file to give them one.
 

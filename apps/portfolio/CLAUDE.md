@@ -161,7 +161,7 @@ lib/
   content.ts                Copy shared by pages (What I bring, employers, About tools + skills)
   site.ts                   Site settings: URL, email, CV path, time zone, SITE_ACCENT, BOOKING_URL, TURNSTILE_SITE_KEY
   contact.ts                Contact form field rules, shared by the form and the Pages Function
-  image-mode.tsx            Per-image System/Light/Dark context for case-study screenshots + usePrefersDark()
+  image-mode.tsx            Per-image Match-site/Light/Dark context for case-study screenshots
   use-mounted.ts            useMounted(): false on the server/hydration, true after (theme-dependent UI)
   original-prompt.ts        Verbatim scaffolding prompt shown on /how-this-was-built
 
@@ -198,9 +198,9 @@ route, so never put tests or helpers in it) and `tests/` holds their `node --tes
   `MediaPanel`) with a decorative `FrameLabel`. Card-wide links put the link on the title and stretch
   it with `after:absolute after:inset-0` (never an `aria-label` that differs from the visible text).
 - **Screenshot theme switch (case studies)**: any case-study image with both a light and a dark file (`cover`+`coverDark`,
-  `image`+`imageDark`) gets its own System / Light / Dark switch in the top-right corner (`ImageModeScope` in
+  `image`+`imageDark`) gets its own Match site / Light / Dark switch in the top-right corner (`ImageModeScope` in
   `components/ui/image-mode-toggle.tsx`, wired in `case-study-template.tsx`). An image with only one file gets no switch.
-  **System follows the browser/OS colour scheme** (`prefers-color-scheme`), not the site's header toggle; the default is
+  **The default (`Match site`) follows the site's header light/dark toggle**; the default is
   `DEFAULT_IMAGE_MODE` in `lib/image-mode.tsx`. The enlarged view follows the same choice. The choice is per image and
   isn't saved. Outside a scope (home page, cards), `ThemedImage` still follows the site theme. A `FrameLabel` beside the
   switch truncates with "…" so they never overlap.
