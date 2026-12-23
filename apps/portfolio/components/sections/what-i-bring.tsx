@@ -7,7 +7,7 @@ export function WhatIBring({ headingId = "what-i-bring-heading", eyebrow = true 
     <div>
       {eyebrow && <p className="mb-150 text-overline uppercase text-text-link">How I work</p>}
       <h2 id={headingId} className="font-display text-h2 font-bold text-text-primary">
-        What I bring
+        What changes when I join a team
       </h2>
       <ol className="mt-400 grid grid-cols-1 gap-300 md:grid-cols-3">
         {WHAT_I_BRING.map((item, i) => (

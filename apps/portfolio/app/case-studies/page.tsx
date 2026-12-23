@@ -7,7 +7,7 @@ import { caseStudies } from "@/lib/projects-data";
 export const metadata: Metadata = {
   title: "Work — Mernel Tusoy",
   description:
-    "Product design case studies: client projects, independent concepts and products I designed and built.",
+    "Product design case studies: client projects, independent concepts, and products I designed and built.",
 };
 
 export default function CaseStudiesPage() {
@@ -18,7 +18,7 @@ export default function CaseStudiesPage() {
         id="case-studies-heading"
         eyebrow="Work"
         title="Case studies & projects"
-        description="Client projects, independent concepts and products I designed and built."
+        description="Client projects, independent concepts, and products I designed and built."
         className="mb-500"
       />
       <ProjectGrid projects={caseStudies} />

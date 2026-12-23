@@ -44,18 +44,18 @@ export function Hero() {
         <div className={`${card} flex flex-col items-start justify-center gap-250 p-300 sm:p-500 lg:min-h-panel-2xl lg:p-600`}>
           <p className="inline-flex items-center gap-100 rounded-pill border border-border-default px-150 py-75 text-caption text-text-primary">
             <span aria-hidden="true" className="h-100 w-100 rounded-pill bg-feedback-success" />
-            Open to product design roles
+            Open to full-time &amp; contract roles
           </p>
-          <p className="text-overline uppercase text-text-link">Product Designer</p>
+          <p className="text-overline uppercase text-text-link">Product Designer · 10+ years in software</p>
           <h1 id="hero-heading" className="text-balance font-display text-h1 font-bold tracking-tight text-text-primary sm:text-display">
-            I design complex software that&apos;s easy to use.
+            I design complex software that holds up in code.
           </h1>
           <p className="max-w-measure text-body text-text-secondary sm:text-body-lg">
-            I work on enterprise and SaaS products: the research, the UX and the design systems behind them. I work closely
-            with engineers, so what gets built matches what we designed.
+            Enterprise and SaaS products, from research to design systems. With a background in front-end development, I
+            work with engineers early so edge cases get solved before handoff.
           </p>
           <div className="mt-100 flex w-full flex-col gap-150 sm:w-auto sm:flex-row">
-            <ButtonLink href="/case-studies">View my work</ButtonLink>
+            <ButtonLink href="#selected-work">See selected work</ButtonLink>
             <ButtonLink href={CV_URL} variant="secondary" download>
               Download CV
             </ButtonLink>
@@ -73,12 +73,12 @@ export function Hero() {
               <LocalTime className="mt-50 block font-display text-h3 font-bold text-text-primary sm:text-h2" />
               <p className="mt-50 text-caption text-text-secondary">Philippines · GMT+8</p>
             </div>
-            <p className="border-t border-border-subtle pt-150 text-body-sm text-text-primary">Open to remote work and relocation</p>
+            <p className="border-t border-border-subtle pt-150 text-body-sm text-text-primary">Remote work &amp; relocation</p>
           </div>
           <div className={`${card} col-span-2 flex items-center justify-between gap-200 p-200 sm:p-300`}>
             <div>
-              <p className="font-display text-h4 font-semibold text-text-primary">Curious about the box?</p>
-              <p className="mt-50 text-body-sm text-text-secondary">Click to find out.</p>
+              <p className="font-display text-h4 font-semibold text-text-primary">Why the box is empty</p>
+              <p className="mt-50 text-body-sm text-text-secondary">Read the story behind the mark.</p>
             </div>
             <BrandMark compact />
           </div>
