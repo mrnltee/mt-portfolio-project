@@ -16,17 +16,17 @@ export default function Home() {
       <Hero />
       <TeamsStrip />
 
-      <section aria-labelledby="selected-work-heading" className="pt-1000 sm:pt-1400">
+      <section id="selected-work" aria-labelledby="selected-work-heading" className="scroll-mt-400 pt-1000 sm:pt-1400">
         <Container>
           <div className="mb-400 flex flex-col gap-200 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mb-150 text-overline uppercase text-text-link">Selected work</p>
               <h2 id="selected-work-heading" className="text-balance font-display text-h2 font-bold text-text-primary">
-                Three projects, from problem to final design
+                Three projects in detail
               </h2>
             </div>
             <Link href="/case-studies" className="focus-ring inline-flex shrink-0 items-center gap-75 rounded-field font-display text-body-sm font-semibold text-text-link underline-offset-50 hover:underline">
-              See all {caseStudies.length} projects <ArrowRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
+              See all {caseStudies.length} case studies <ArrowRight className="h-icon-sm w-icon-sm" aria-hidden="true" />
             </Link>
           </div>
           <div className="space-y-300">

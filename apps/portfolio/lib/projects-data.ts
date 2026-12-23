@@ -84,7 +84,7 @@ export const caseStudies: CaseStudy[] = [
     band: {
       media: "browser",
       images: [{ src: `${EXTRACTIFY}/dashboard-light.png`, srcDark: `${EXTRACTIFY}/dashboard.png`, label: "Extractify operations dashboard: queue health, pipeline status, and work that needs attention" }],
-      highlight: { label: "What I designed", value: "The review queue, a side-by-side review screen, client approvals and collections" },
+      highlight: { label: "What I designed", value: "The review queue, a side-by-side review screen, client approvals, and collections" },
     },
     contribution: [
       "Rebuilt, under NDA, the AI document platform I designed for almost five years as its only designer, with sample Philippine invoices, receipts and tax forms.",
@@ -171,13 +171,13 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "autosweep-companion-app",
     title: "Autosweep: Toll App Redesign",
-    role: "Product Designer & UX Researcher (independent case study)",
+    role: "Product Designer & UX Researcher",
     timeframe: "2026",
     category: "Mobile",
     tools: ["Figma", "Heuristic audit", "Design tokens", "Prototyping"],
     platforms: ["iOS", "Responsive web"],
     summary:
-      "An independent audit and redesign of the Autosweep toll app that puts the balance, charges and reloads on the first screen.",
+      "An independent audit and redesign of the Autosweep toll app that puts the balance, charges, and reloads on the first screen.",
     coverLabel: "Redesigned Autosweep Home: balance-first vehicle card, sticker status, reload, recent activity",
     coverAspect: "portrait",
     cover: `${AUTOSWEEP}/home-light.png`,
@@ -192,7 +192,10 @@ export const caseStudies: CaseStudy[] = [
         { src: `${AUTOSWEEP}/before-home.png`, label: "The original Autosweep Home screen, with no balance shown", tag: "Before" },
         { src: `${AUTOSWEEP}/home-light.png`, srcDark: `${AUTOSWEEP}/home.png`, label: "The redesigned Home screen, leading with the balance", tag: "After" },
       ],
-      highlight: { label: "Result, measured in the design files", value: "Balance 2 taps → 0 · Reload 7 decisions → 3 · Contrast failures 31+ → 0" },
+      highlight: {
+        label: "Design-file results",
+        value: "Balance check: 2 taps → 0 · Reload: 7 decisions → 3 · Contrast failures: 31+ → 0",
+      },
     },
     contribution: [
       "Audited 41 screens and wrote up 32 findings, each with severity, evidence and a recommendation.",
@@ -670,7 +673,7 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Figma", "Next.js", "Postgres"],
     platforms: ["Web", "Admin on desktop & phone"],
     summary:
-      "The public website and volunteer-run admin of a Filipino furparent non-profit, from the homepage to event check-in.",
+      "The public website and volunteer-run admin for a Filipino dog-owner non-profit, from member sign-ups to event check-in.",
     coverLabel: "House of Retrievers PH hero: \"Good dogs. Good people. Greater Good.\"",
     websiteUrl: "https://www.houseofretrieversph.org/",
     cover: `${HOR}/hero.jpg`,
@@ -680,7 +683,10 @@ export const caseStudies: CaseStudy[] = [
     band: {
       media: "image",
       images: [{ src: `${HOR}/hero.jpg`, label: "House of Retrievers PH hero: \"Good dogs. Good people. Greater Good.\"" }],
-      highlight: { label: "The ask", value: "Join first as a member, volunteer or partner. Donations come second." },
+      highlight: {
+        label: "What I built",
+        value: "Public site and mobile-ready volunteer admin for registrations, payment checks, sponsor tracking, and QR check-in",
+      },
     },
     problem: [
       "House of Retrievers PH turns a community of dog owners into volunteer outreach, care learning and fundraising gatherings. The name says where the group started, but any dog owner is welcome, and the site has to make that clear.",

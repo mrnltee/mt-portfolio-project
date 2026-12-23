@@ -8,15 +8,15 @@ export type Principle = { title: string; body: string };
 export const WHAT_I_BRING: Principle[] = [
   {
     title: "I answer the open questions before handoff.",
-    body: "Every question a design file leaves open gets answered anyway, by an engineer working alone with less context than me. So I answer them first: empty states, failure states, what happens at zero rows and at five hundred.",
+    body: "Every question a design file leaves open gets answered anyway, by an engineer working alone without the full context. So I answer them first: empty states, failure states, and what happens at zero rows and at five hundred.",
   },
   {
     title: "I've done the job I design for.",
-    body: "Before I designed the document validation workflow on an AI document-processing platform, I did that job: hours of checking whether a model read a document correctly. I know which parts of that day are tedious.",
+    body: "Before I designed the validation workflow on an AI document-processing platform, I did that job myself: hours of checking whether a model read each file correctly. I know which parts of that day are tedious.",
   },
   {
     title: "I design for the stack that exists.",
-    body: "My engineers build in React, so I design with React's patterns in mind. A design that fights the framework gets cut down in the build, and then nobody gets the good version.",
+    body: "I've built interfaces in React myself, so I design with component and state patterns in mind. A design that fights the framework gets cut down in the build, and then nobody gets the good version.",
   },
 ];
 

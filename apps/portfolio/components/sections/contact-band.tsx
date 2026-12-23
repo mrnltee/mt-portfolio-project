@@ -2,8 +2,7 @@ import { CalendarDays, Mail } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
-import { LinkedInIcon } from "@/components/ui/icons";
-import { BOOKING_URL, CV_URL, EMAIL, LINKEDIN_URL } from "@/lib/site";
+import { BOOKING_URL, CV_URL, EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -21,10 +20,10 @@ export function ContactBand({ className, headingLevel = "h2" }: { className?: st
           <div className="flex-1">
             <p className="text-overline uppercase text-text-inverse/80">Let&apos;s talk</p>
             <Heading id="contact-band-heading" className="mt-100 text-balance font-display text-h2 font-bold text-text-inverse">
-              Looking for a product designer?
+              Hiring for complex product work?
             </Heading>
             <p className="mt-150 max-w-measure-narrow text-body-lg text-text-inverse/80">
-              Open to full-time and contract product design roles, remote or relocation. I usually reply within a couple of days.
+              Open to full-time and contract roles, remote or relocation. I usually reply within two business days.
             </p>
           </div>
           <div className="flex flex-col gap-200 lg:items-end">
@@ -32,9 +31,8 @@ export function ContactBand({ className, headingLevel = "h2" }: { className?: st
               <Mail className="h-icon-md w-icon-md" aria-hidden="true" />
               {EMAIL}
             </a>
-            {/* With the booking button there are four; two rows of two keep the heading from being squeezed. */}
-            <div className={cn("flex flex-col gap-150 sm:flex-row sm:flex-wrap", BOOKING_URL && "lg:grid lg:grid-cols-2")}>
-              <ButtonLink href={`mailto:${EMAIL}`}>Email me</ButtonLink>
+            <div className="flex flex-col gap-150 sm:flex-row sm:flex-wrap lg:justify-end">
+              <ButtonLink href="/contact">Send a message</ButtonLink>
               {BOOKING_URL && (
                 <ButtonLink href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="on-dark">
                   <CalendarDays className="h-icon-sm w-icon-sm" aria-hidden="true" />
@@ -44,11 +42,6 @@ export function ContactBand({ className, headingLevel = "h2" }: { className?: st
               )}
               <ButtonLink href={CV_URL} download variant="on-dark">
                 Download CV
-              </ButtonLink>
-              <ButtonLink href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" variant="on-dark">
-                <LinkedInIcon className="h-icon-sm w-icon-sm" />
-                LinkedIn
-                <span className="sr-only">(opens in a new tab)</span>
               </ButtonLink>
             </div>
           </div>
