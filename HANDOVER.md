@@ -1,6 +1,6 @@
 # Handover — for the next AI agent (any platform)
 
-Written 26 Nov 2026 (last updated 23 Dec 2026, through #51) so another AI agent (or person) can review this repo and carry on with a
+Written 26 Nov 2026 (last updated 23 Dec 2026, through #55) so another AI agent (or person) can review this repo and carry on with a
 **refactor**. The owner is a product designer; work with them through plain-language summaries
 and screenshots, not only diffs.
 
@@ -140,6 +140,16 @@ code.** These are what a quick review found, from most to least likely to be wor
 
 Each entry is one merged PR, or a few on the same subject. The longer entries are the ones a later agent most often needs.
 
+- #55 This file and `apps/portfolio/CLAUDE.md` brought up to date through #51
+- #54 Home page copy: hero and positioning reworded, the selected-work button jumps to `#selected-work` on the page,
+  the closing `ContactBand` offers Send a message (to `/contact`), Book a call and Download CV (Email me and LinkedIn
+  removed), and the teams strip shows the newest employer first. Small wording edits to the Autosweep and House of
+  Retrievers summaries and highlights
+- #53 Site review: Extractify moved first and rewritten in plain words (role "Sole product designer (title: UI/UX
+  Designer)", visible `[REPLACE]` for real results), About intro reworded, and a **link-preview image**
+  (`app/opengraph-image.tsx`, drawn at build time with the TTF fonts in `assets/fonts/`; `public/_headers` serves
+  `/opengraph-image` as a PNG because the static export writes it without an extension)
+- #52 em-tee: a "Checking the logo on everyday objects" step and a gallery of brand mockup photos
 - #51 `BOOKING_URL` set (a 30-minute Google Meet booking page), which turns on the Video call card on `/contact` and
   Book a call in `ContactBand`; the screenshot switch's default became **Match site** (see #16)
 - #50 About page told as a career timeline (three chapters on one spine, then a "Next" chapter; see CLAUDE.md → About page)

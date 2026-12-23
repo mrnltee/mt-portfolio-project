@@ -267,6 +267,10 @@ route, so never put tests or helpers in it) and `tests/` holds their `node --tes
   text, not just a code comment.
 - **Images**: `components/ui/image-placeholder.tsx` renders a labeled box; swap each
   `<ImagePlaceholder />` for `next/image` when you have real assets, with a real `alt`.
+- **Link-preview image** (Open Graph): `app/opengraph-image.tsx` draws one image for every page at build time. Its
+  fonts are the TTF files in `assets/fonts/` (the renderer can't use the `next/font` web fonts). The static export
+  writes it as `/opengraph-image` with no extension, so `public/_headers` tells Cloudflare it is a PNG; keep that rule
+  if you move or rename the image.
 - **Components**: variant/size APIs use `class-variance-authority` (see `button.tsx`, `tag.tsx`).
   Add variants there, not ad hoc `className` strings. Form fields flag errors with
   `aria-invalid` — the Input's `aria-invalid:*` classes plus the `.focus-ring[aria-invalid]`
