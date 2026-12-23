@@ -545,6 +545,12 @@ export const caseStudies: CaseStudy[] = [
         imageDark: `${EM_TEE}/logo-motion-dark.png`,
       },
       {
+        heading: "Checking the logo on everyday objects",
+        body: "To see where the logo rules hold, I placed it on concept mockups: stationery, clothing, mugs, vehicles and signs. The photos are generated blanks with the real logo file on top. Each one follows the same rules: one color, clear space around it, and the small mark where the full name won't fit.",
+        imageLabel: "A person on a wet street at dusk holding a plum umbrella with the white em-tee wordmark",
+        image: `${EM_TEE}/brand/photos/umbrella.jpg`,
+      },
+      {
         heading: "Buttons without the extra line",
         body: "The dark edge under each button went first. After that, sizes, spacing and corner radius were set again as one group. Type shows how important a button is, and size depends on where it sits.",
         imageLabel: "em-tee buttons: four types in each state, and three sizes",
@@ -566,6 +572,8 @@ export const caseStudies: CaseStudy[] = [
         { label: "Icons", caption: "35 icons, each drawn in combined, outline and solid styles.", image: `${EM_TEE}/icons.png`, imageDark: `${EM_TEE}/icons-dark.png` },
         { label: "Illustration", caption: "The bar from the logo runs through each picture, and green marks what it is about.", image: `${EM_TEE}/illustration.png`, imageDark: `${EM_TEE}/illustration-dark.png` },
         { label: "Website sections", caption: "Services as rows: what each one does, and what the client gets.", image: `${EM_TEE}/services.png`, imageDark: `${EM_TEE}/services-dark.png` },
+        { label: "Stationery", caption: "The wordmark on the plum front and the bar from the logo on the back.", image: `${EM_TEE}/brand/photos/business-cards.jpg` },
+        { label: "Welcome kit", caption: "One logo per object, in plum or white.", image: `${EM_TEE}/brand/photos/welcome-kit.jpg` },
       ],
     },
     outcome: {
