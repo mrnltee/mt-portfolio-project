@@ -1,0 +1,4 @@
+# Cloudflare Pages response headers.
+# The link-preview image is written without a file extension by the static export, so say it is a PNG.
+/opengraph-image
+  Content-Type: image/png

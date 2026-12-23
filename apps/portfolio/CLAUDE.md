@@ -144,11 +144,20 @@ app/                        Routes (App Router)
   globals.css               Base styles + .focus-ring utility (colors come from @mt, not here)
 
 components/
-  ui/                       Design-system primitives (Button, Input, Card, Tag, NavLink,
-                             Avatar, SectionHeading, Divider, ThemeToggle, ImagePlaceholder)
+  ui/                       Design-system primitives (48, Radix + cva):
+                             actions: Button, ButtonGroup, IconButton, Toolbar, SegmentedControl
+                             forms: Input, SearchField, Select, Combobox, Checkbox, Radio, Switch, Slider,
+                               DatePicker, FileUpload, FormField
+                             feedback: Alert, Banner, Toast, Progress, Spinner, Skeleton, EmptyState
+                             overlays: Dialog, Popover, Tooltip, DropdownMenu
+                             navigation: NavLink, SideNav, Tabs, Breadcrumb, Pagination, Stepper, LinkList
+                             display: Card, Tag, Badge, Avatar, Divider, SectionHeading, Icons, MaterialIcon
+                             site: ThemeToggle, FrameLabel, ImagePlaceholder, ImageZoom, ThemedImage,
+                               ImageModeToggle
   layout/                   Header, Footer, Container, Section
   sections/                 Page composites (Hero, TeamsStrip, WorkBand, WhatIBring, ContactBand, ToolsGrid,
-                             ProjectCard, ProjectGrid, CaseStudyTemplate, project-media,
+                             ProjectCard, ProjectGrid, CaseStudyTemplate, project-media, ComparePhone,
+                             PrototypeEmbed, ContactForm, BrandStory, LocalTime,
                              BrandMark — the interactive 3D Morse-wireframe hero mark)
   design-system/            Sections for the /design-system page (color/type/spacing/component)
   how-it-was-built/         PromptPanel + CopyButton for /how-this-was-built
@@ -177,7 +186,9 @@ route, so never put tests or helpers in it) and `tests/` holds their `node --tes
 ## Conventions
 
 - **Editing project content**: change `lib/projects-data.ts` only — it drives the home work bands,
-  the case-studies index, filter tags, and every `/case-studies/[slug]` page. `featured: true` (keep it
+  the case-studies index, filter tags, and every `/case-studies/[slug]` page. The footer link row shows
+  `websiteUrl` (live site or live prototype), `prototypeUrl` (labelled as a prototype) and `figmaFileUrl`
+  ("View the Figma file", for a design file); `prototypeEmbedUrl` embeds a Figma prototype (`prototype-embed.tsx`). `featured: true` (keep it
   to three) puts a project on the home page and needs `band` (media + one `highlight`, which may only
   restate a fact the study makes). `tint` picks the screenshot panel colour; `contribution` adds the
   "What I did" list. Copy shared by pages (What I bring, employers) lives in `lib/content.ts`.

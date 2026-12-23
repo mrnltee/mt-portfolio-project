@@ -1,6 +1,6 @@
 # Handover — for the next AI agent (any platform)
 
-Written 26 Nov 2026 (last updated 27 Nov 2026) so another AI agent (or person) can review this repo and carry on with a
+Written 26 Nov 2026 (last updated 23 Dec 2026, through #51) so another AI agent (or person) can review this repo and carry on with a
 **refactor**. The owner is a product designer; work with them through plain-language summaries
 and screenshots, not only diffs.
 
@@ -32,16 +32,20 @@ directory `.`. The files are generated from `em-tee-design-system/` (`python3 bu
 `built/em-tee-site`), so change the source, build, and replace the folder instead of editing it.
 The Pages project is `em-tee-solutions`. `EM_TEE_LIVE` in `apps/portfolio/lib/site.ts` shows or hides the links to it.
 
-## 2. Baseline health (checked 26 Nov 2026, on `f135299`)
+## 2. Baseline health (checked 23 Dec 2026, on `ae87fd8`)
 
 | Check | Command (from the repo root) | Result |
 | --- | --- | --- |
 | Install | `npm ci` | ✅ |
-| Token validation | `npm run validate` | ✅ 907 tokens, 51 files, 6 permutations, 36 accent variants; WCAG AA holds |
+| Token validation | `npm run validate` | ✅ 1031 tokens, 61 files, 6 permutations, 36 overlay variants; WCAG AA holds |
 | Typecheck | `cd apps/portfolio && npx tsc --noEmit` | ✅ no errors |
 | Lint | `cd apps/portfolio && npm run lint` | ✅ no warnings |
-| Static build | `npm run portfolio:build` | not re-run for this handover; CI builds it on every PR |
+| Static build | `npm run portfolio:build` | ✅ all routes, nine case studies |
+| Pages Function tests | `npm test` | ✅ 41 pass |
 | Scroll-restore e2e | `npm run portfolio:test:scroll` (after a build) | runs in CI (`.github/workflows/scroll-check.yml`) |
+
+If the typecheck or build fails on a file under `out/source/` or `public/source/`, those are old generated copies of
+`components/ui` from an earlier build. Delete `apps/portfolio/out` and build again; they are git-ignored.
 
 **A refactor must leave every row green.** Run all of them before you call the work done.
 
@@ -80,7 +84,7 @@ packages/tokens/
   scripts/build.ts, build-consumer.ts, validate.ts       build + 11 validation checks (incl. WCAG)
 apps/portfolio/
   app/                 routes: home, about, contact, case-studies (+ [slug]), design-system, how-this-was-built
-  components/ui/       ~45 design-system primitives (Radix + cva)
+  components/ui/       48 design-system primitives (Radix + cva)
   components/sections/ page composites (Hero, WorkBand, CaseStudyTemplate, ProjectCard, BrandMark, …)
   components/design-system/  the live /design-system documentation page
   components/motion/   PageTransition, SmoothScroll
@@ -94,14 +98,14 @@ apps/portfolio/
 The owner has not yet set the scope of the refactor. **Agree the goal with them before you change
 code.** These are what a quick review found, from most to least likely to be worth it:
 
-1. **`components/design-system/component-library.tsx` (662 lines)** is the biggest file. It holds
+1. **`components/design-system/component-library.tsx` (783 lines)** is the biggest file. It holds
    every demo for `/design-system` in one component, with local helpers (`Category`, `Demo`, `Field`,
    `ToastDemo`) and icon arrays. It could be split into one demo file per category, with the TOC in
    `component-toc.ts` kept in sync.
-2. **`lib/projects-data.ts` (475 lines)** holds all the case-study content in one array. It could be
+2. **`lib/projects-data.ts` (932 lines, nine studies)** holds all the case-study content in one array. It could be
    split into one file per study (e.g. `lib/projects/<slug>.ts`) with an index that keeps the order.
    The `CaseStudy` type in `types/project.ts` must stay the contract.
-3. **`components/sections/case-study-template.tsx` (~280 lines)** could be broken into smaller
+3. **`components/sections/case-study-template.tsx` (~330 lines)** could be broken into smaller
    section components.
 4. **Hardcoded values: done and enforced (Dec 2026).** Spacing, sizes, radius, borders, shadow, colour and blur
    come from `@mt/tokens`; `tailwind.config.ts` replaces Tailwind's own scales and `npm run lint` fails on a class
@@ -113,8 +117,7 @@ code.** These are what a quick review found, from most to least likely to be wor
    is empty" dialog behind the hero box), the About page renders `CareerTimeline`, and `LinkList` is a
    design-system primitive shown on /design-system and importable in the sandbox. Search for the file name
    (`brand-story`), not only the component name, before calling anything unused.
-6. **The CLAUDE.md folder list for `components/ui/`** names about 10 primitives, but there are now
-   about 45. Update the doc as part of any refactor.
+6. **The CLAUDE.md folder list for `components/ui/`**: done (Dec 2026). It now names all 48 primitives by group.
 7. **Future package `@mt/react`** (noted in the root README): moving `components/ui/` into a
    workspace package. This is a large change. Only do it if the owner asks.
 
@@ -135,14 +138,36 @@ code.** These are what a quick review found, from most to least likely to be wor
 
 ## 7. Recent history (newest first)
 
-- **em-tee dark screenshots**: the em-tee case study's cover and all eight figures now have a dark file
-  (`<name>-dark.png` in `public/images/case-studies/em-tee-design-system/`), so each gets the System / Light / Dark switch;
+Each entry is one merged PR, or a few on the same subject. The longer entries are the ones a later agent most often needs.
+
+- #51 `BOOKING_URL` set (a 30-minute Google Meet booking page), which turns on the Video call card on `/contact` and
+  Book a call in `ContactBand`; the screenshot switch's default became **Match site** (see #16)
+- #50 About page told as a career timeline (three chapters on one spine, then a "Next" chapter; see CLAUDE.md → About page)
+- #49 **em-tee dark screenshots**: the em-tee case study's cover and all eight figures now have a dark file
+  (`<name>-dark.png` in `public/images/case-studies/em-tee-design-system/`), so each gets the Match site / Light / Dark switch;
   the design-system tab's em-tee overview uses them too. The website shots come from the em-tee pages' own dark theme. The
   two-brands pair is the Cards group of the built `_starter` and `em-tee` component pages at 582 CSS px wide and 1.2x, on
   each brand's divider colour (light) or canvas colour (dark); the light one was retaken the same way so the pair lines up.
   The logo board's dark version keeps the plum half and shows the white mark on the dark canvas (BRAND.md: white on dark).
-
-- **Contact form** on `/contact` that emails the owner through Resend, guarded by Cloudflare Turnstile and a honeypot.
+- #48 Contact form: fixed a Turnstile verification race and a widget reset loop
+- #47 em-tee: concept photo gallery on the brand overview
+- #46 Extractify: screenshots retaken, Figma link moved to the renamed file
+- #45 em-tee: system page aligned with the portfolio, logo in the header, brand mockups
+- #44 **Extractly renamed Extractify** everywhere (routes, labels, About, demos). The old URL 301-redirects through
+  `apps/portfolio/public/_redirects`. Links the live prototype (`extractify-case-study.merneldesign.dev`) and the Figma file
+- #43, #42 Google Maps PH Tolls and em-tee copy trimmed to the case-study word limits
+- #41, #40 em-tee design system source added (`em-tee-design-system/`, build with `python3 build.py em-tee`); the system
+  page is the em-tee site's first page
+- #39 **em-tee** case study, an em-tee tab on `/design-system` and the static site in `apps/em-tee` (see §1)
+- #38 Google Maps PH Tolls refreshed from the cleaned-up Figma file: copy, all light/dark screenshots, a before/after
+  slider on step 01, the Figma prototype embed (iOS/Android, seven flows) and the live prototype
+  (`google-ph-tolls-case-study.merneldesign.dev`) as `websiteUrl`
+- #37 MayBahaBa screenshots retaken after its UI overhaul
+- #36 **Before/after slider** (`compare-phone.tsx`, a process step's `compareWith`), first used on Autosweep step 01
+- #35 Shorter case studies and plainer copy; headings no longer leave an empty half column beside them
+- #34, #33, #32, #31 Contact form: required "What's this about?" dropdown, optional company field, the form stays after a
+  send, header button renamed "Let's talk", and the trap field can no longer drop a real message
+- #30 **Contact form** on `/contact` that emails the owner through Resend, guarded by Cloudflare Turnstile and a honeypot.
   Files: `components/sections/contact-form.tsx`, `lib/contact.ts`, `functions/api/contact.ts`, `tests/`. Setup was done
   in Dec 2026 (domain verified, sending-only key, Turnstile widget, site key set). To redo it on a new account:
   1. Verify `merneldesign.dev` in Resend (added to the owner's account Dec 2026; approve the Cloudflare DNS link Resend
@@ -152,15 +177,24 @@ code.** These are what a quick review found, from most to least likely to be wor
   4. In the Pages project → Settings → Variables and Secrets, add `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` as
      encrypted secrets for Production (and Preview if wanted).
   5. Paste the Turnstile **site key** (public) into `TURNSTILE_SITE_KEY` in `lib/site.ts` and push.
-
-- Per-image **Match site / Light / Dark switch** on case-study screenshots that have both a light and a dark file
+- #29 Design context (`.impeccable.md`) and **tokens only**: spacing, sizes, radius, borders, shadow and motion onto
+  `@mt/tokens`, enforced by lint (see §5 item 4)
+- #27 `figmaFileUrl` on a case study: a "View the Figma file" link in the footer row, beside the website and prototype
+  links. Use it for a design file; `prototypeUrl` is labelled as a prototype
+- #26 **Google Maps PH Tolls** concept case study (toll estimates and Easytrip/Autosweep RFID readiness, TRB toll matrices)
+- #25 E-Portal employee portal case study
+- #24 About page: scannable opening, dated evidence, less repetition
+- #23 `/design-system`: Preview/Code cards, search, sandbox, source downloads, playgrounds and the MT Design tab
+- #22, #21, #20, #19, #18 Swirl Rewards Figma prototype embed (`prototype-embed.tsx`, `prototypeEmbedUrl`): flow picker,
+  device-accurate phone frames, iOS/Android switch, Uptown BGC screenshots
+- #17 Coffee Bean & Tea Leaf Swirl Rewards case study
+- #16 Per-image **Match site / Light / Dark switch** on case-study screenshots that have both a light and a dark file
   (cover, Process figures, Solution gallery; the enlarged view follows it). Default (`Match site`) follows the site's
-  header light/dark toggle.
+  header light/dark toggle (since #51).
   Files: `lib/image-mode.tsx`, `components/ui/image-mode-toggle.tsx`, `components/ui/themed-image.tsx`,
   `components/sections/case-study-template.tsx`; `FrameLabel` now truncates beside the switch.
-  Today Autosweep shows 2 switches and Extractify 10; screenshots with no dark file (e.g. Autosweep's low-balance Home)
-  show none. Add an `imageDark`/`coverDark` file to give them one.
-
+  A screenshot with no dark file shows no switch; add an `imageDark`/`coverDark` file to give it one.
+- #14 This handover file and `AGENTS.md`
 - #13 Refreshed the House of Retrievers screenshots from the live site
 - #12 House of Retrievers PH featured on the home page, replacing MayBahaBa
 - #11, #10 Scroll-restore check (`test:scroll`) and its GitHub Actions workflow

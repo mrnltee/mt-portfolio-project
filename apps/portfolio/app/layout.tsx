@@ -38,9 +38,11 @@ export const metadata: Metadata = {
   // "./" resolves to each page's own URL, so every page gets a self-referencing canonical.
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_PH" },
+  // The preview image itself comes from app/opengraph-image.tsx (file-based, applies to every page).
+  twitter: { card: "summary_large_image" },
   title: "Mernel Tusoy — Product Designer",
   description:
-    "Product designer with ten-plus years in software, designing complex enterprise and SaaS tools that stay easy to use, built for the stack engineers actually work in.",
+    "Product designer with 10+ years in tech, the last several focused on complex enterprise and SaaS tools that stay easy to use, designed closely with engineers.",
 };
 
 const PERSON_JSON_LD = {

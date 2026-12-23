@@ -46,7 +46,7 @@ export function Hero() {
             <span aria-hidden="true" className="h-100 w-100 rounded-pill bg-feedback-success" />
             Open to full-time &amp; contract roles
           </p>
-          <p className="text-overline uppercase text-text-link">Product Designer · 10+ years in software</p>
+          <p className="text-overline uppercase text-text-link">Product Designer · 10+ years in tech</p>
           <h1 id="hero-heading" className="text-balance font-display text-h1 font-bold tracking-tight text-text-primary sm:text-display">
             I design complex software that holds up in code.
           </h1>
