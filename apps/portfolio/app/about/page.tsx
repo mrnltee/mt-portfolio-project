@@ -195,6 +195,7 @@ export default function AboutPage() {
             src="/mernel-avatar-head.png"
             alt=""
             size={56}
+            loading="eager"
             className="bg-action-accent-subtle ring ring-border-default"
           />
           <div>

@@ -5,11 +5,12 @@ interface AvatarProps {
   src?: string;
   alt: string;
   size?: number;
+  loading?: "eager" | "lazy";
   className?: string;
 }
 
 /** Pass `src` for a headshot; falls back to initials on the @mt accent-subtle token. */
-export function Avatar({ src, alt, size = 96, className }: AvatarProps) {
+export function Avatar({ src, alt, size = 96, loading, className }: AvatarProps) {
   if (!src) {
     const initials = alt
       .split(" ")
@@ -38,6 +39,7 @@ export function Avatar({ src, alt, size = 96, className }: AvatarProps) {
       alt={alt}
       width={size}
       height={size}
+      loading={loading}
       className={cn("rounded-pill object-cover", className)}
     />
   );
