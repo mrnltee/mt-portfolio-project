@@ -16,7 +16,7 @@ export function ContactBand({ className, headingLevel = "h2" }: { className?: st
     <section aria-labelledby="contact-band-heading" className={cn("py-600 sm:py-800", className)}>
       <Container>
         <div className="flex flex-col gap-400 rounded-container bg-background-inverse p-350 text-text-inverse sm:p-500 lg:flex-row lg:items-center lg:gap-600 lg:p-700">
-          <Avatar src="/mernel-avatar-head.png" alt="" size={96} className="h-1000 w-1000 shrink-0 bg-background-surface-subtle sm:h-1200 sm:w-1200" />
+          <Avatar src="/mernel-avatar-head.png" alt="" size={96} loading="eager" className="h-1000 w-1000 shrink-0 bg-background-surface-subtle sm:h-1200 sm:w-1200" />
           <div className="flex-1">
             <p className="text-overline uppercase text-text-inverse/80">Let&apos;s talk</p>
             <Heading id="contact-band-heading" className="mt-100 text-balance font-display text-h2 font-bold text-text-inverse">
